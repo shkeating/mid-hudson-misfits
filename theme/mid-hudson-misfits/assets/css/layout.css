@@ -206,3 +206,20 @@ a.mhm-cta{display:inline-block;background:var(--wp--preset--color--brand);color:
 .mhm-stage .mhm-a-sticker{margin:10vw 0 0 5vw}
 .wp-block-loginout.mhm-cta a{padding:9px 12px;font-size:.875rem;box-shadow:4px 4px 0 0 var(--wp--preset--color--brand-deep)}
 }
+
+/* ---------- Style guide page (patterns/style-guide.php) ---------- */
+.mhm-sg-lede{font-size:var(--wp--preset--font-size--body-lg)}
+.mhm-sg-toc a{white-space:nowrap}
+.mhm-sg-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.mhm-sg-swatch{display:flex;flex-direction:column;gap:2px;padding:20px 16px;min-height:120px;justify-content:flex-end;border:2px solid var(--wp--preset--color--paper);border-radius:6px;color:var(--wp--preset--color--paper)}
+.mhm-sg-swatch.is-light{color:var(--wp--preset--color--ink)}
+.mhm-sg-swatch code{background:none;color:inherit;font-size:.8125rem;padding:0}
+.mhm-sg-shadows{display:flex;flex-wrap:wrap;gap:32px}
+.mhm-sg-shadow{display:flex;flex-direction:column;gap:4px;padding:24px;min-width:200px;background:var(--wp--preset--color--ink-soft);border:3px solid var(--wp--preset--color--paper);border-radius:6px}
+.mhm-sg-shadow code{background:none;color:var(--wp--preset--color--grey);padding:0}
+.mhm-sg-spaces{display:flex;flex-direction:column;gap:10px}
+.mhm-sg-space{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:12px}
+.mhm-sg-space code{background:none;color:var(--wp--preset--color--grey);padding:0}
+.mhm-sg-bar{display:block;height:16px;background:var(--wp--preset--color--brand-glow);border-radius:3px;max-width:100%}
+.mhm-sg-space .mhm-sg-bar{grid-column:2}
+.mhm-sg-band{padding:var(--wp--preset--spacing--md)}
