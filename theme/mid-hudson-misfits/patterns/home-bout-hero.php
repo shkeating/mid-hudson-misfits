@@ -3,12 +3,12 @@
  * Title: Home: bout hero
  * Slug: mid-hudson-misfits/home-bout-hero
  * Categories: mhm-home
- * Description: Panels, skater drawing, sticker and the next bout card from Zeffy. Placed from the 1440px Figma comp; stacks on mobile.
+ * Description: Panels, skater drawing, sticker and the next bout card from Zeffy. Hidden when there is no upcoming event. Placed from the 1440px Figma comp; stacks on mobile.
  */
 $mhm = get_theme_file_uri( 'assets/images/' );
 ?>
-<!-- wp:group {"className":"mhm-band","layout":{"type":"default"}} -->
-<div class="wp-block-group mhm-band">
+<!-- wp:group {"className":"mhm-band mhm-next-bout","layout":{"type":"default"}} -->
+<div class="wp-block-group mhm-band mhm-next-bout">
 <!-- wp:group {"className":"mhm-stage mhm-stage--a","layout":{"type":"default"}} -->
 <div class="wp-block-group mhm-stage mhm-stage--a">
 <!-- wp:group {"className":"mhm-panels mhm-panels--a","layout":{"type":"default"}} -->

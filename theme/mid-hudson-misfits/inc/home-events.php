@@ -7,8 +7,8 @@
  * blocks only call the snippet's functions and lay the results out, so a change
  * to which event is picked, or how recordings are matched, is made in one place.
  *
- * Without the snippet, or when Zeffy returns nothing, the next bout card is left
- * out and the last bout block shows the theme photo.
+ * With no upcoming event (or without the snippet) the whole next bout section is
+ * hidden. With no past event the last bout block shows the theme photo.
  *
  * @package mid-hudson-misfits
  */
@@ -96,6 +96,24 @@ function mhm_render_next_bout() {
 		. mhm_home_button( $event['url'], __( 'Get tickets', 'mid-hudson-misfits' ), ' for ' . $event['title'] )
 		. '</div></div>';
 }
+
+/**
+ * Leave out the whole next bout section when there is no upcoming event: the
+ * group with the class "mhm-next-bout", including its photos and sticker.
+ *
+ * @param string $content Rendered group.
+ * @param array  $block   Parsed block.
+ * @return string
+ */
+function mhm_hide_next_bout_section( $content, $block ) {
+	$classes = explode( ' ', $block['attrs']['className'] ?? '' );
+	if ( ! in_array( 'mhm-next-bout', $classes, true ) ) {
+		return $content;
+	}
+	$event = mhm_home_events()['next'];
+	return $event && ! empty( $event['start_date'] ) ? $content : '';
+}
+add_filter( 'render_block_core/group', 'mhm_hide_next_bout_section', 10, 2 );
 
 /**
  * Recap of the most recent bout: recording if there is one, otherwise the banner.
