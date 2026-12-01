@@ -95,11 +95,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"fontSize":"h3","fontFamily":"houndcats"} -->
-<p class="has-h3-font-size has-houndcats-font-family">Heading 3 size (h3)</p>
+<p class="has-h-3-font-size has-houndcats-font-family">Heading 3 size (h3)</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"fontSize":"h2","fontFamily":"houndcats"} -->
-<p class="has-h2-font-size has-houndcats-font-family">Heading 2 size (h2)</p>
+<p class="has-h-2-font-size has-houndcats-font-family">Heading 2 size (h2)</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"fontSize":"display","fontFamily":"houndcats"} -->
@@ -111,11 +111,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"fontFamily":"houndcats","fontSize":"h3"} -->
-<p class="has-houndcats-font-family has-h3-font-size">Houndcats PB font family</p>
+<p class="has-houndcats-font-family has-h-3-font-size">Houndcats PB font family</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"fontFamily":"dm-sans","fontSize":"h3"} -->
-<p class="has-dm-sans-font-family has-h3-font-size">DM Sans font family</p>
+<p class="has-dm-sans-font-family has-h-3-font-size">DM Sans font family</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:separator -->
@@ -373,7 +373,7 @@ Line breaks are kept.</pre>
 
 <!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/last-game.webp' ) ); ?>","dimRatio":50,"minHeight":260} -->
 <div class="wp-block-cover" style="min-height:260px"><span aria-hidden="true" class="wp-block-cover__background has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/last-game.webp' ) ); ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container"><!-- wp:paragraph {"align":"center","fontSize":"h3","fontFamily":"houndcats"} -->
-<p class="has-text-align-center has-houndcats-font-family has-h3-font-size">Cover block with text</p>
+<p class="has-text-align-center has-houndcats-font-family has-h-3-font-size">Cover block with text</p>
 <!-- /wp:paragraph --></div></div>
 <!-- /wp:cover -->
 
