@@ -206,11 +206,9 @@ main a:not(.wp-element-button):hover{text-decoration-thickness:3px}
 
 /* ---------- Zeffy events: next bout card and last bout recap (inc/home-events.php) ---------- */
 .mhm-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.mhm-stage--a:not(:has(.mhm-score)) .mhm-a-sticker{display:none}
 .mhm-score.mhm-score .mhm-score__day{font-size:max(.75rem,3.08cqw)}
 .mhm-score.mhm-score .mhm-score__meta{font-size:max(.8125rem,3.8cqw);line-height:1.25;overflow-wrap:break-word}
 .mhm-score .wp-block-buttons{display:flex;justify-content:center;margin-top:2cqw}
-.mhm-stage--a:not(:has(.mhm-score)) .mhm-a-row{grid-template-columns:minmax(0,60%);justify-content:center}
 .mhm-score .wp-block-button__link{font-size:max(.875rem,3.6cqw);padding:max(8px,2.4cqw) max(12px,4cqw)}
 .mhm-recap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;width:100%;position:relative;z-index:1}
 .mhm-recap>*{margin:0}
