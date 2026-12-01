@@ -8,7 +8,8 @@
  * to which event is picked, or how recordings are matched, is made in one place.
  *
  * With no upcoming event (or without the snippet) the whole next bout section is
- * hidden. With no past event the last bout block shows the theme photo.
+ * hidden. With no past event the last bout block shows "Our last game!" and the
+ * theme photo.
  *
  * @package mid-hudson-misfits
  */
@@ -116,14 +117,16 @@ function mhm_hide_next_bout_section( $content, $block ) {
 add_filter( 'render_block_core/group', 'mhm_hide_next_bout_section', 10, 2 );
 
 /**
- * Recap of the most recent bout: recording if there is one, otherwise the banner.
+ * Recap of the most recent bout, with the event title in the pink box, then the
+ * recording if there is one, otherwise the banner.
  *
  * @return string
  */
 function mhm_render_last_bout() {
 	$event = mhm_home_events()['last'];
 	if ( ! $event ) {
-		return '<figure class="wp-block-image size-full mhm-abs mhm-c-image"><img src="'
+		return '<p class="mhm-abs mhm-c-sticker mhm-sticker">' . esc_html__( 'Our last game!', 'mid-hudson-misfits' ) . '</p>'
+			. '<figure class="wp-block-image size-full mhm-abs mhm-c-image"><img src="'
 			. esc_url( get_theme_file_uri( 'assets/images/last-game.webp' ) ) . '" alt="'
 			. esc_attr__( 'Wide shot of the Misfits and their opponents lined up after the last bout', 'mid-hudson-misfits' )
 			. '"/></figure>';
@@ -131,7 +134,8 @@ function mhm_render_last_bout() {
 	$start  = (int) $event['start_date'];
 	$videos = function_exists( 'mhm_zeffy_recordings' ) ? mhm_zeffy_recordings( $start ) : array();
 
-	$html = '<div class="mhm-recap"><h2 class="wp-block-heading">' . esc_html( $event['title'] ) . '</h2><div class="mhm-recap__text">';
+	$html = '<h2 class="wp-block-heading mhm-abs mhm-c-sticker mhm-sticker mhm-sticker--title">' . esc_html( $event['title'] ) . '</h2>'
+		. '<div class="mhm-recap"><div class="mhm-recap__text">';
 	if ( $start ) {
 		$html .= '<p><strong>' . esc_html( mhm_home_date( 'F j, Y', $start ) ) . '</strong></p>';
 	}

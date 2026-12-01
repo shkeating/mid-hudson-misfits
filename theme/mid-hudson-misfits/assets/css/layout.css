@@ -93,11 +93,6 @@ main a:not(.wp-element-button):hover{text-decoration-thickness:3px}
 .mhm-b-copy p{margin:0}
 
 /* Section C newsletter card */
-.mhm-c-news{container-type:inline-size;background:var(--wp--preset--color--paper);color:var(--wp--preset--color--ink);border-radius:18px;padding:6%;margin:0}
-.mhm-c-news h2{font-family:var(--wp--preset--font-family--dm-sans);font-weight:700;letter-spacing:normal;text-transform:none;font-size:9.9cqw;line-height:1.2;color:var(--wp--preset--color--ink);margin:0 0 8cqw}
-.mhm-c-news .wp-block-buttons{margin:0}
-.mhm-c-news .wp-block-button,.mhm-c-news .wp-block-button__link{width:100%;text-align:center;box-sizing:border-box}
-.mhm-c-news .wp-block-button__link{padding:4cqw;font-size:max(1.125rem,6cqw)}
 
 /* ---------- Desktop: absolute composition ---------- */
 @media (min-width:782px){
@@ -141,7 +136,6 @@ main a:not(.wp-element-button):hover{text-decoration-thickness:3px}
 .mhm-b-l6{left:-0.267%;top:37.017%;width:101.646%;transform:rotate(6.59deg)}
 .mhm-c-sticker{left:8.889%;top:8.942%;width:32.986%;transform:rotate(-3deg);}
 .mhm-c-image{left:18.611%;top:18.659%;width:68.056%;}
-.mhm-c-news{left:55.278%;top:50.989%;width:35.139%;transform:rotate(3deg);}
 }
 
 /* ---------- Mobile: single column, same motifs, smaller angles ---------- */
@@ -182,11 +176,9 @@ main a:not(.wp-element-button):hover{text-decoration-thickness:3px}
 .mhm-b-copy .wp-block-buttons{margin-top:20px;flex-direction:column;align-items:flex-start;gap:14px}
 .mhm-b-copy .wp-block-button__link{font-size:.9375rem;padding:12px 18px}
 
-/* C: last game and newsletter */
+/* C: last game */
 .mhm-stage--c{padding:10vw 5vw 12vw;display:grid;gap:7vw}
 .mhm-c-sticker{display:inline-block;justify-self:start;padding:5vw 6vw;font-size:clamp(2rem,10.3vw,2.75rem);transform:rotate(-3deg);box-shadow:6px 6px 0 0 var(--wp--preset--color--paper)}
-.mhm-c-news{max-width:520px;width:100%;justify-self:center;transform:rotate(1.5deg);padding:7%}
-.mhm-c-news h2{font-size:clamp(1.75rem,9vw,2.5rem)}
 }
 
 /* ---------- Desktop fixes: flatten wrappers so children place against the stage ---------- */
@@ -212,7 +204,8 @@ main a:not(.wp-element-button):hover{text-decoration-thickness:3px}
 .mhm-score .wp-block-button__link{font-size:max(.875rem,3.6cqw);padding:max(8px,2.4cqw) max(12px,4cqw)}
 .mhm-recap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;width:100%;position:relative;z-index:1}
 .mhm-recap>*{margin:0}
-.mhm-recap h2{overflow-wrap:anywhere}
+/* The event title sits in the pink box and wraps when it is long. */
+.mhm-stage .mhm-sticker--title{white-space:normal;height:auto;max-width:100%;line-height:1;letter-spacing:normal;text-transform:none;overflow-wrap:break-word}
 .mhm-recap__text>:first-child{margin-top:0}
 .mhm-recap__text>:last-child{margin-bottom:0}
 .mhm-recap__text .wp-block-buttons{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
@@ -224,14 +217,17 @@ main a:not(.wp-element-button):hover{text-decoration-thickness:3px}
    higher than in the comp, and the sticker moves left to stay clear of it. */
 .mhm-stage--a .mhm-a-score{top:24%}
 .mhm-stage--a .mhm-a-sticker{left:17.5%}
-/* With a recap the section flows top to bottom, so nothing covers the video controls. */
+/* With a recap the section flows top to bottom: title, then text beside the media. */
 .mhm-stage--c:has(.mhm-recap){aspect-ratio:auto;display:flex;flex-direction:column;gap:3.5cqw;padding:6% 8.9% 7%}
 .mhm-stage--c:has(.mhm-recap) .mhm-abs{position:static}
-.mhm-stage--c:has(.mhm-recap) .mhm-c-sticker{align-self:flex-start}
-.mhm-stage--c:has(.mhm-recap) .mhm-c-news{align-self:flex-end}
-.mhm-recap{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;column-gap:40px}
-.mhm-recap h2{grid-column:1/-1}
+.mhm-stage--c:has(.mhm-recap) .mhm-c-sticker{align-self:flex-start;width:auto}
+.mhm-recap{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start;column-gap:40px}
 .mhm-recap__text:last-child{grid-column:1/-1}
+/* Photo only (no past event): a shorter section than the comp, which had a
+   newsletter card under the photo. */
+.mhm-stage--c:not(:has(.mhm-recap)){aspect-ratio:1440/880}
+.mhm-stage--c:not(:has(.mhm-recap)) .mhm-c-sticker{top:11.8%}
+.mhm-stage--c:not(:has(.mhm-recap)) .mhm-c-image{top:24.7%}
 }
 
 /* ---------- Style guide page (patterns/style-guide.php) ---------- */

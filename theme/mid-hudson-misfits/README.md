@@ -24,8 +24,8 @@ Edit on staging or locally, commit to `main`, deploy to staging first. Do not us
 - Colours, fonts and shadows come from `theme.json`. CSS holds geometry only.
 - Components: block styles in `styles/blocks/` (shapes in `assets/css/components.css`) and patterns in the "Misfits components" category. Add each new one to `patterns/style-guide.php`.
 - Placeholder copy: home page image alt text. Replace with real content.
-- Next bout card and last bout recap: the `next-bout` and `last-bout` blocks in `inc/home-events.php`. They call the "Zeffy latest campaign shortcode" snippet (Code Snippets plugin), which picks the events and matches YouTube recordings; `MHM_ZEFFY_API_KEY` stays in `wp-config.php`. Keep that snippet active. With no upcoming event the whole next bout section is hidden (the group with the class `mhm-next-bout`); with no past event the theme photo shows.
-- Newsletter signup is the league's Zeffy form in the footer; the home page card jumps to it.
+- Next bout card and last bout recap: the `next-bout` and `last-bout` blocks in `inc/home-events.php`. They call the "Zeffy latest campaign shortcode" snippet (Code Snippets plugin), which picks the events and matches YouTube recordings; `MHM_ZEFFY_API_KEY` stays in `wp-config.php`. Keep that snippet active. With no upcoming event the whole next bout section is hidden (the group with the class `mhm-next-bout`); the last event title shows in the pink box, and with no past event it reads "Our last game!" over the theme photo.
+- Newsletter signup is the league's Zeffy form in the footer.
 - The menu lives in `mhm_menu_blocks()` in `functions.php`. A page appears in the menu once published.
 - Pages that bring their own header use the "Page with its own header (no title)" template.
 - AI opt-out: `functions.php` adds `noai, noimageai` to the robots meta and an `X-Robots-Tag` header. These are requests only; Cloudflare rules (ADR-0001) do the enforcing. Images in `assets/images` are web-sized WebP with copyright metadata embedded.
