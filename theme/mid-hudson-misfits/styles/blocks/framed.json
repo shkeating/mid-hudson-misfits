@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Framed photo",
+	"slug": "framed",
+	"blockTypes": [
+		"core/image"
+	],
+	"styles": {
+		"border": {
+			"color": "var:preset|color|brand-glow",
+			"style": "solid",
+			"width": "3px"
+		}
+	}
+}

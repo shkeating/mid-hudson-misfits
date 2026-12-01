@@ -51,11 +51,11 @@ $mhm = get_theme_file_uri( 'assets/images/' );
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
-<!-- wp:button {"className":"mhm-btn-plum mhm-tilt-r"} -->
-<div class="wp-block-button mhm-btn-plum mhm-tilt-r"><a class="wp-block-button__link wp-element-button" href="/join/"><?php esc_html_e( 'Join the league', 'mid-hudson-misfits' ); ?></a></div>
+<!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( mhm_page_url( 'join-us' ) ?: home_url( '/get-involved/join-us/' ) ); ?>"><?php esc_html_e( 'Join the league', 'mid-hudson-misfits' ); ?></a></div>
 <!-- /wp:button -->
-<!-- wp:button {"className":"mhm-btn-ink mhm-tilt-l"} -->
-<div class="wp-block-button mhm-btn-ink mhm-tilt-l"><a class="wp-block-button__link wp-element-button" href="/bouts/"><?php esc_html_e( 'See the schedule', 'mid-hudson-misfits' ); ?></a></div>
+<!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( mhm_page_url( 'home-games-2026' ) ?: home_url( '/home-games-2026/' ) ); ?>"><?php esc_html_e( 'See the schedule', 'mid-hudson-misfits' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->

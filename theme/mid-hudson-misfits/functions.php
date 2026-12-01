@@ -28,6 +28,24 @@ add_action( 'wp_enqueue_scripts', 'mhm_enqueue_assets' );
 add_action( 'enqueue_block_editor_assets', 'mhm_enqueue_assets' );
 
 /**
+ * Component styles, on the front end and inside the editor canvas.
+ */
+function mhm_enqueue_components() {
+	wp_enqueue_style(
+		'mhm-components',
+		get_theme_file_uri( 'assets/css/components.css' ),
+		array(),
+		(string) filemtime( get_theme_file_path( 'assets/css/components.css' ) )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'mhm_enqueue_components' );
+
+function mhm_editor_styles() {
+	add_editor_style( 'assets/css/components.css' );
+}
+add_action( 'after_setup_theme', 'mhm_editor_styles' );
+
+/**
  * Preload the two self-hosted fonts used above the fold.
  */
 function mhm_preload_fonts() {
@@ -167,12 +185,16 @@ function mhm_menu_blocks() {
 }
 
 /**
- * Pattern category for the home page sections.
+ * Pattern categories for the home page sections and shared components.
  */
 function mhm_register_pattern_category() {
 	register_block_pattern_category(
 		'mhm-home',
 		array( 'label' => __( 'Misfits home page', 'mid-hudson-misfits' ) )
+	);
+	register_block_pattern_category(
+		'mhm-components',
+		array( 'label' => __( 'Misfits components', 'mid-hudson-misfits' ) )
 	);
 }
 add_action( 'init', 'mhm_register_pattern_category' );

@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Page header, slanted",
+	"slug": "header-slanted",
+	"blockTypes": [
+		"core/cover"
+	],
+	"styles": {
+		"color": {
+			"text": "var:preset|color|paper"
+		}
+	}
+}
