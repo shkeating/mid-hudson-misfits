@@ -22,6 +22,7 @@ Edit on staging or locally, commit to `main`, deploy to staging first. Do not us
 - `templates/front-page.html` stacks three patterns: `home-bout-hero`, `home-join`, `home-last-game`. Header, footer, logo and footer newsletter are template parts / patterns.
 - Layout lives in `assets/css/layout.css`. Desktop (782px and up): each section is a "stage" placed from the 1440px comp, in percentages, with type sized by container query units, so the collage scales as one piece. Mobile: the same pieces stack in one column with smaller tilts. Mobile sections below the hero are not designed yet; this is a reasoned reflow, to confirm with Jazmin.
 - Colours, fonts and shadows come from `theme.json`. CSS holds geometry only.
+- Components: block styles in `styles/blocks/` (shapes in `assets/css/components.css`) and patterns in the "Misfits components" category. Add each new one to `patterns/style-guide.php`.
 - Placeholder copy: bout date and "Doors ?pm", home page image alt text. Replace with real content.
 - Newsletter signup is the league's Zeffy form in the footer; the home page card jumps to it.
 - The menu lives in `mhm_menu_blocks()` in `functions.php`. A page appears in the menu once published.

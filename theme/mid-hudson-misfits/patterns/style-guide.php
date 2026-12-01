@@ -35,7 +35,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:html -->
-<div class="mhm-sg-swatches"><div class="mhm-sg-swatch" style="background:#df0882"><strong>Brand</strong><code>brand</code><code>#df0882</code></div><div class="mhm-sg-swatch" style="background:#a8065f"><strong>Brand deep</strong><code>brand-deep</code><code>#a8065f</code></div><div class="mhm-sg-swatch is-light" style="background:#fde3f1"><strong>Brand tint</strong><code>brand-tint</code><code>#fde3f1</code></div><div class="mhm-sg-swatch" style="background:#ff3fa4"><strong>Brand glow</strong><code>brand-glow</code><code>#ff3fa4</code></div><div class="mhm-sg-swatch" style="background:#a4258e"><strong>Accent</strong><code>accent</code><code>#a4258e</code></div><div class="mhm-sg-swatch" style="background:#000000"><strong>Ink</strong><code>ink</code><code>#000000</code></div><div class="mhm-sg-swatch" style="background:#222024"><strong>Ink soft</strong><code>ink-soft</code><code>#222024</code></div><div class="mhm-sg-swatch" style="background:#1a0610"><strong>Stage</strong><code>stage</code><code>#1a0610</code></div><div class="mhm-sg-swatch" style="background:#1a0116"><strong>Plum</strong><code>plum</code><code>#1a0116</code></div><div class="mhm-sg-swatch" style="background:#0a0a14"><strong>Rug ground</strong><code>rug-ground</code><code>#0a0a14</code></div><div class="mhm-sg-swatch" style="background:#e6138a"><strong>Brand bright</strong><code>brand-bright</code><code>#e6138a</code></div><div class="mhm-sg-swatch" style="background:#ff59c2"><strong>Brand soft</strong><code>brand-soft</code><code>#ff59c2</code></div><div class="mhm-sg-swatch is-light" style="background:#ffffff"><strong>Paper</strong><code>paper</code><code>#ffffff</code></div><div class="mhm-sg-swatch is-light" style="background:#b6b7ba"><strong>Grey</strong><code>grey</code><code>#b6b7ba</code></div></div>
+<div class="mhm-sg-swatches"><div class="mhm-sg-swatch" style="background:#df0882"><strong>Brand</strong><code>brand</code><code>#df0882</code></div><div class="mhm-sg-swatch" style="background:#a8065f"><strong>Brand deep</strong><code>brand-deep</code><code>#a8065f</code></div><div class="mhm-sg-swatch is-light" style="background:#fde3f1"><strong>Brand tint</strong><code>brand-tint</code><code>#fde3f1</code></div><div class="mhm-sg-swatch" style="background:#ff3fa4"><strong>Brand glow</strong><code>brand-glow</code><code>#ff3fa4</code></div><div class="mhm-sg-swatch" style="background:#a4258e"><strong>Accent</strong><code>accent</code><code>#a4258e</code></div><div class="mhm-sg-swatch" style="background:#000000"><strong>Ink</strong><code>ink</code><code>#000000</code></div><div class="mhm-sg-swatch" style="background:#222024"><strong>Ink soft</strong><code>ink-soft</code><code>#222024</code></div><div class="mhm-sg-swatch" style="background:#1a0610"><strong>Stage</strong><code>stage</code><code>#1a0610</code></div><div class="mhm-sg-swatch" style="background:#1a0116"><strong>Plum</strong><code>plum</code><code>#1a0116</code></div><div class="mhm-sg-swatch" style="background:#0a0a14"><strong>Rug ground</strong><code>rug-ground</code><code>#0a0a14</code></div><div class="mhm-sg-swatch" style="background:#e6138a"><strong>Brand bright</strong><code>brand-bright</code><code>#e6138a</code></div><div class="mhm-sg-swatch" style="background:#ff59c2"><strong>Brand soft</strong><code>brand-soft</code><code>#ff59c2</code></div><div class="mhm-sg-swatch is-light" style="background:#ffffff"><strong>Paper</strong><code>paper</code><code>#ffffff</code></div><div class="mhm-sg-swatch" style="background:#69429a"><strong>Mischiefs</strong><code>mischiefs-brand</code><code>#69429a</code></div><div class="mhm-sg-swatch" style="background:#4a2d73"><strong>Mischiefs deep</strong><code>mischiefs-brand-deep</code><code>#4a2d73</code></div><div class="mhm-sg-swatch is-light" style="background:#b6b7ba"><strong>Grey</strong><code>grey</code><code>#b6b7ba</code></div></div>
 <!-- /wp:html -->
 
 <!-- wp:separator -->
@@ -204,7 +204,7 @@ Line breaks are kept.</pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Two button styles in the Buttons block: the default (filled) and Outline.</p>
+<p>One button look everywhere: black fill, white line and a hard black shadow. Use the default style for the main action and Outline for a second one. Do not set colours on individual buttons. Point at a button to see hover, or press Tab to see keyboard focus. The header Log in link and search button match.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -226,8 +226,80 @@ Line breaks are kept.</pre>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Custom block styles from <code>styles/blocks/</code>. In the editor: select the block, then choose the style in the block sidebar under Styles.</p>
+<p>Custom block styles from <code>styles/blocks/</code>. In the editor: select the block, then choose the style in the block sidebar under Styles. Ready-made layouts are in the Inserter under Patterns, Misfits components. Changing a block style updates every block that uses it; changing a pattern only affects new copies. Wording that must match on several pages belongs in a synced pattern.</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Page header, slanted (Cover style)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Pattern: Page header, slanted. Used on the Skaters page. The patterns here show a level 1 heading because they start a page.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:pattern {"slug":"mid-hudson-misfits/page-header-slanted"} /-->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Page header, zigzag edge (Cover style)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Pattern: Page header, zigzag edge. Used on the Mischiefs and Youth skaters pages.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:pattern {"slug":"mid-hudson-misfits/page-header-zigzag"} /-->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Title label (Group style)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:pattern {"slug":"mid-hudson-misfits/title-label"} /-->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Title label, tilted (Group style)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The same label, tilted so it overlaps the section below.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"is-style-label-tilted","backgroundColor":"brand","layout":{"type":"constrained"}} -->
+<div class="wp-block-group is-style-label-tilted has-brand-background-color has-background"><!-- wp:heading {"style":{"typography":{"textAlign":"center"}}} -->
+<h2 class="wp-block-heading has-text-align-center">Tilted title</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:spacer {"height":"110px"} -->
+<div style="height:110px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Comic panel (Group style)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Pattern: Comic panel with title.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:pattern {"slug":"mid-hudson-misfits/comic-panel"} /-->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Framed photo (Image style)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:image {"width":"420px","sizeSlug":"large","linkDestination":"none","className":"is-style-framed"} -->
+<figure class="wp-block-image size-large is-resized is-style-framed"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/panel-1.webp' ) ); ?>" alt="Sample photo: skaters on the track" style="width:420px"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Skater roster (Gallery)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Pattern: Skater roster.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:pattern {"slug":"mid-hudson-misfits/roster"} /-->
 
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Sticker (Paragraph style)</h3>
@@ -265,6 +337,36 @@ Line breaks are kept.</pre>
 
 <!-- wp:pattern {"slug":"mid-hudson-misfits/scoreboard"} /-->
 
+<?php
+// Synced patterns live in the database, so list whichever ones exist.
+$mhm_synced = get_posts(
+	array(
+		'post_type'   => 'wp_block',
+		'post_status' => 'publish',
+		'numberposts' => -1,
+		'orderby'     => 'title',
+		'order'       => 'ASC',
+	)
+);
+$mhm_synced = array_filter(
+	$mhm_synced,
+	function ( $mhm_block ) {
+		return 'unsynced' !== get_post_meta( $mhm_block->ID, 'wp_pattern_sync_status', true );
+	}
+);
+foreach ( $mhm_synced as $mhm_block ) :
+	?>
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php echo esc_html( 'Shared content: ' . $mhm_block->post_title ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Synced pattern. Editing it changes every page that uses it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":<?php echo (int) $mhm_block->ID; ?>} /-->
+
+<?php endforeach; ?>
 <!-- wp:separator -->
 <hr class="wp-block-separator has-alpha-channel-opacity"/>
 <!-- /wp:separator -->
@@ -278,7 +380,7 @@ Line breaks are kept.</pre>
 <!-- /wp:paragraph -->
 
 <!-- wp:html -->
-<div class="mhm-sg-shadows"><div class="mhm-sg-shadow" style="box-shadow:var(--wp--preset--shadow--slap)">Slap (black)<code>slap</code></div><div class="mhm-sg-shadow" style="box-shadow:var(--wp--preset--shadow--slap-brand)">Slap (brand)<code>slap-brand</code></div><div class="mhm-sg-shadow" style="box-shadow:var(--wp--preset--shadow--slap-glow)">Slap (glow, large)<code>slap-glow</code></div></div>
+<div class="mhm-sg-shadows"><div class="mhm-sg-shadow" style="box-shadow:var(--wp--preset--shadow--slap)">Slap (black)<code>slap</code></div><div class="mhm-sg-shadow" style="box-shadow:var(--wp--preset--shadow--slap-brand)">Slap (brand)<code>slap-brand</code></div><div class="mhm-sg-shadow" style="box-shadow:var(--wp--preset--shadow--slap-glow)">Slap (glow, large)<code>slap-glow</code></div><div class="mhm-sg-shadow" style="box-shadow:var(--wp--preset--shadow--outlined)">Outlined<code>outlined</code></div></div>
 <!-- /wp:html -->
 
 <!-- wp:separator -->

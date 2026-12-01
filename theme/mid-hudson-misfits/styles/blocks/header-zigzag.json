@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Page header, zigzag edge",
+	"slug": "header-zigzag",
+	"blockTypes": [
+		"core/cover"
+	],
+	"styles": {
+		"spacing": {
+			"padding": {
+				"bottom": "90px"
+			}
+		}
+	}
+}

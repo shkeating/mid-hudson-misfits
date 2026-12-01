@@ -1,0 +1,47 @@
+/*
+ * Shapes for the block styles in styles/blocks/. Colours, borders and spacing
+ * live in those JSON files; only what theme.json cannot express lives here.
+ * Loaded on the front end and in the editor.
+ */
+
+/* Page header with a slanted bottom edge */
+.wp-block-cover.is-style-header-slanted{clip-path:polygon(0 0,100% 0,100% 90%,0 100%)}
+
+/* Page header with a zigzag bottom edge */
+.wp-block-cover.is-style-header-zigzag{padding-bottom:90px}
+.wp-block-cover.is-style-header-zigzag::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36px;background-image:linear-gradient(135deg,transparent 75%,#000 75%),linear-gradient(225deg,transparent 75%,#000 75%);background-size:48px 36px;background-repeat:repeat-x;pointer-events:none;z-index:3}
+
+/* Title label tilted over the content below it */
+.wp-block-group.is-style-label-tilted{position:relative;z-index:5;width:fit-content;max-width:90%;transform-origin:left center;transform:translateX(min(400px,28vw)) rotate(-7deg);margin-left:16px;margin-bottom:-80px}
+@media (max-width:782px){
+.wp-block-group.is-style-label-tilted{margin-left:0;margin-bottom:-14px;transform:rotate(-4deg)}
+}
+
+/*
+ * Buttons: one look everywhere (ink fill, white line, hard black shadow).
+ * Resting colours come from the button element in theme.json. The header
+ * "Log in" link is not a button block, so it is matched here as well.
+ */
+.wp-block-loginout.mhm-cta a{display:inline-block;background:var(--wp--preset--color--ink);color:var(--wp--preset--color--paper);border:3px solid var(--wp--preset--color--paper);border-radius:6px;box-shadow:var(--wp--preset--shadow--slap);padding:15px 25px;font-size:var(--wp--preset--font-size--button);font-weight:700;line-height:1;text-decoration:none}
+.mhm-header .wp-block-search__button{width:56px;height:56px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--wp--preset--color--ink);color:var(--wp--preset--color--paper)}
+.mhm-header .wp-block-search__button:hover{background:var(--wp--preset--color--brand-deep)}
+.mhm-header .wp-block-search__inside-wrapper{align-items:center}
+@media (max-width:781px){
+.wp-block-loginout.mhm-cta a{padding:8px 10px;font-size:.875rem;box-shadow:3px 3px 0 0 #000}
+.mhm-header .wp-block-search__button{width:40px;height:40px;box-shadow:3px 3px 0 0 #000}
+.mhm-header .wp-block-search__button svg{width:26px;height:26px}
+}
+.wp-element-button,.wp-block-loginout.mhm-cta a{cursor:pointer;transition:background-color .12s,color .12s,transform .12s,box-shadow .12s}
+
+/* Hover: darker fill, and the button presses toward its shadow */
+.wp-block-loginout.mhm-cta a:hover{background:var(--wp--preset--color--brand-deep);color:var(--wp--preset--color--paper)}
+:is(.wp-block-button:not(.is-style-outline) .wp-element-button,button.wp-element-button,input.wp-element-button,.wp-block-file__button,.wp-block-loginout.mhm-cta a):hover{transform:translate(2px,2px);box-shadow:4px 4px 0 0 #000}
+:is(.wp-block-button:not(.is-style-outline) .wp-element-button,button.wp-element-button,input.wp-element-button,.wp-block-file__button,.wp-block-loginout.mhm-cta a):active{transform:translate(5px,5px);box-shadow:1px 1px 0 0 #000}
+
+/* Keyboard focus: a white and black double ring that shows on any background */
+:is(.wp-block-button .wp-element-button,button.wp-element-button,input.wp-element-button,.wp-block-file__button,.wp-block-loginout.mhm-cta a):focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px #000}
+
+@media (prefers-reduced-motion:reduce){
+.wp-element-button,.wp-block-loginout.mhm-cta a{transition:none}
+:is(.wp-element-button,.wp-block-loginout.mhm-cta a):is(:hover,:active){transform:none!important}
+}

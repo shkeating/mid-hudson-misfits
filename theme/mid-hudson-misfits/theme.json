@@ -201,21 +201,22 @@
 			},
 			"button": {
 				"color": {
-					"background": "var:preset|color|brand",
+					"background": "var:preset|color|ink",
 					"text": "var:preset|color|paper"
 				},
 				"border": {
-					"style": "none",
-					"width": "0",
-					"radius": "0"
+					"color": "var:preset|color|paper",
+					"style": "solid",
+					"width": "3px",
+					"radius": "6px"
 				},
-				"shadow": "var:preset|shadow|outlined",
+				"shadow": "var:preset|shadow|slap",
 				"spacing": {
 					"padding": {
-						"top": "18px",
-						"bottom": "18px",
-						"left": "28px",
-						"right": "28px"
+						"top": "15px",
+						"bottom": "15px",
+						"left": "25px",
+						"right": "25px"
 					}
 				},
 				"typography": {
@@ -242,7 +243,6 @@
 		},
 		"blocks": {
 			"core/button": {
-				"color": { "background": "var:preset|color|ink" },
 				"variations": {
 					"outline": {
 						"color": {
@@ -253,15 +253,15 @@
 							"color": "currentColor",
 							"style": "solid",
 							"width": "3px",
-							"radius": "0"
+							"radius": "6px"
 						},
 						"shadow": "none",
 						"spacing": {
 							"padding": {
-								"top": "18px",
-								"bottom": "18px",
-								"left": "28px",
-								"right": "28px"
+								"top": "15px",
+								"bottom": "15px",
+								"left": "25px",
+								"right": "25px"
 							}
 						},
 						":hover": {
