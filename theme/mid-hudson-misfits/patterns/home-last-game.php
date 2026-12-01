@@ -3,7 +3,7 @@
  * Title: Home: last game and newsletter
  * Slug: mid-hudson-misfits/home-last-game
  * Categories: mhm-home
- * Description: "Our last game!" sticker, photo, and the newsletter signup card.
+ * Description: "Our last game!" sticker, photo, and a card that jumps to the footer newsletter signup.
  */
 $mhm = get_theme_file_uri( 'assets/images/' );
 ?>
@@ -22,13 +22,13 @@ $mhm = get_theme_file_uri( 'assets/images/' );
 <!-- wp:heading {"level":2} -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Get bout news in your inbox', 'mid-hudson-misfits' ); ?></h2>
 <!-- /wp:heading -->
-<!-- wp:html -->
-<form class="mhm-signup" action="#" method="post">
-<label for="mhm-home-email">Email address</label>
-<input id="mhm-home-email" type="email" name="email" placeholder="Email" autocomplete="email" required>
-<button type="submit">Submit</button>
-</form>
-<!-- /wp:html -->
+<!-- wp:buttons -->
+<div class="wp-block-buttons">
+<!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#newsletter"><?php esc_html_e( 'Sign up', 'mid-hudson-misfits' ); ?></a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
 </div>
 <!-- /wp:group -->
 </div>

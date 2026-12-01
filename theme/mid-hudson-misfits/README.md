@@ -11,8 +11,8 @@ Standalone block theme (no parent). Tokens come from the Foundations frame in th
 
 ## Open items
 - Houndcats PB is self-hosted (`assets/fonts/houndcats-pb.woff`, from the FontBros webfont). The license file still needs saving with the league records (#10).
-- Logo, star and photo assets need exporting from Figma.
-- Display text uses CSS uppercase on h1 and the site title, per the design. Revisit against the sentence-case guideline.
+- Header and footer use Jazmin's wordmark (`assets/images/wordmark.webp`).
+- H1 to H3 and the site title use CSS uppercase, per the design. Type the text in normal case so screen readers read ordinary words.
 
 ## Workflow
 Edit on staging or locally, commit to `main`, deploy to staging first. Do not use "Deploy all changes" in HostGator without checking the database diff.
@@ -22,7 +22,9 @@ Edit on staging or locally, commit to `main`, deploy to staging first. Do not us
 - `templates/front-page.html` stacks three patterns: `home-bout-hero`, `home-join`, `home-last-game`. Header, footer, logo and footer newsletter are template parts / patterns.
 - Layout lives in `assets/css/layout.css`. Desktop (782px and up): each section is a "stage" placed from the 1440px comp, in percentages, with type sized by container query units, so the collage scales as one piece. Mobile: the same pieces stack in one column with smaller tilts. Mobile sections below the hero are not designed yet; this is a reasoned reflow, to confirm with Jazmin.
 - Colours, fonts and shadows come from `theme.json`. CSS holds geometry only.
-- Placeholder copy: nav items, bout date and "Doors ?pm", footer text, image alt text. Replace with real content.
-- Newsletter forms post nowhere yet. Connect them to the league's mailing list tool.
+- Placeholder copy: bout date and "Doors ?pm", home page image alt text. Replace with real content.
+- Newsletter signup is the league's Zeffy form in the footer; the home page card jumps to it.
+- The menu lives in `mhm_menu_blocks()` in `functions.php`. A page appears in the menu once published.
+- Pages that bring their own header use the "Page with its own header (no title)" template.
 - AI opt-out: `functions.php` adds `noai, noimageai` to the robots meta and an `X-Robots-Tag` header. These are requests only; Cloudflare rules (ADR-0001) do the enforcing. Images in `assets/images` are web-sized WebP with copyright metadata embedded.
 - Open for Jazmin: Cabin font in nav and footer lists, footer texture asset, full-resolution photo originals, uppercase display text.

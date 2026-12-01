@@ -72,6 +72,101 @@ function mhm_ai_optout_header( $headers ) {
 add_filter( 'wp_headers', 'mhm_ai_optout_header' );
 
 /**
+ * Address of a published page, or an empty string while it is missing or a draft.
+ *
+ * @param string $slug Page slug.
+ * @return string
+ */
+function mhm_page_url( $slug ) {
+	// Matches the slug wherever the page sits, so moving it under a parent keeps the link.
+	$pages = get_posts(
+		array(
+			'post_type'      => 'page',
+			'post_status'    => 'publish',
+			'post_name__in'  => array( $slug ),
+			'posts_per_page' => 1,
+		)
+	);
+	return $pages ? get_permalink( $pages[0] ) : '';
+}
+
+/**
+ * Site menu as navigation block markup. A page appears once it is published,
+ * so the menu never links to a missing or unfinished page.
+ *
+ * @return string
+ */
+function mhm_menu_blocks() {
+	$menu = array(
+		array(
+			'About',
+			'about-us',
+			array(
+				'about-us'           => 'About Mid-Hudson Misfits',
+				'in-the-news'        => 'News articles',
+				'art-of-the-misfits' => 'Art of the Misfits',
+			),
+		),
+		array(
+			'Our teams',
+			'skaters',
+			array(
+				'mid-hudson-mischiefs'       => 'Mid-Hudson Mischiefs',
+				'skaters'                    => 'Mid-Hudson Misfits',
+				'skaters-of-previous-seasons' => 'Hall of Misfits',
+				'the-backbone'               => 'The Backbone',
+			),
+		),
+		array(
+			'Get in the pack',
+			'get-involved',
+			array(
+				'join-us'         => 'Adult skaters',
+				'youth-skaters'   => 'Youth skaters',
+				'refnsovolunteer' => 'Backbone crew',
+			),
+		),
+		array( 'Contact us', 'contact-us', array() ),
+		array( 'Events & tickets', 'home-games-2026', array() ),
+	);
+
+	$link = static function ( $label, $url ) {
+		return '<!-- wp:navigation-link ' . wp_json_encode(
+			array(
+				'label' => $label,
+				'url'   => $url,
+				'kind'  => 'custom',
+			),
+			JSON_HEX_TAG | JSON_HEX_AMP
+		) . ' /-->';
+	};
+
+	$out = '';
+	foreach ( $menu as list( $label, $slug, $children ) ) {
+		$items = '';
+		foreach ( $children as $child_slug => $child_label ) {
+			$url    = mhm_page_url( $child_slug );
+			$items .= $url ? $link( $child_label, $url ) : '';
+		}
+		$url = mhm_page_url( $slug );
+		if ( $items ) {
+			$attrs = wp_json_encode(
+				array(
+					'label' => $label,
+					'url'   => $url ? $url : '#',
+					'kind'  => 'custom',
+				),
+				JSON_HEX_TAG | JSON_HEX_AMP
+			);
+			$out  .= '<!-- wp:navigation-submenu ' . $attrs . ' -->' . $items . '<!-- /wp:navigation-submenu -->';
+		} elseif ( $url ) {
+			$out .= $link( $label, $url );
+		}
+	}
+	return $out;
+}
+
+/**
  * Pattern category for the home page sections.
  */
 function mhm_register_pattern_category() {
