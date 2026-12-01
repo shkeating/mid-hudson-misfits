@@ -12,6 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once get_theme_file_path( 'inc/home-events.php' );
+
 /**
  * Load the layout stylesheet on the front end and in the editor.
  */

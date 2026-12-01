@@ -23,7 +23,8 @@ Edit on staging or locally, commit to `main`, deploy to staging first. Do not us
 - Layout lives in `assets/css/layout.css`. Desktop (782px and up): each section is a "stage" placed from the 1440px comp, in percentages, with type sized by container query units, so the collage scales as one piece. Mobile: the same pieces stack in one column with smaller tilts. Mobile sections below the hero are not designed yet; this is a reasoned reflow, to confirm with Jazmin.
 - Colours, fonts and shadows come from `theme.json`. CSS holds geometry only.
 - Components: block styles in `styles/blocks/` (shapes in `assets/css/components.css`) and patterns in the "Misfits components" category. Add each new one to `patterns/style-guide.php`.
-- Placeholder copy: bout date and "Doors ?pm", home page image alt text. Replace with real content.
+- Placeholder copy: home page image alt text. Replace with real content.
+- Next bout card and last bout recap: the `next-bout` and `last-bout` blocks in `inc/home-events.php`. They call the "Zeffy latest campaign shortcode" snippet (Code Snippets plugin), which picks the events and matches YouTube recordings; `MHM_ZEFFY_API_KEY` stays in `wp-config.php`. Keep that snippet active. With no upcoming event the date card and sticker are hidden; with no past event the theme photo shows.
 - Newsletter signup is the league's Zeffy form in the footer; the home page card jumps to it.
 - The menu lives in `mhm_menu_blocks()` in `functions.php`. A page appears in the menu once published.
 - Pages that bring their own header use the "Page with its own header (no title)" template.

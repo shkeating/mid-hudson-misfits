@@ -3,7 +3,7 @@
  * Title: Home: bout hero
  * Slug: mid-hudson-misfits/home-bout-hero
  * Categories: mhm-home
- * Description: Panels, skater drawing, scoreboard and sticker for the next bout. Placed from the 1440px Figma comp; stacks on mobile.
+ * Description: Panels, skater drawing, sticker and the next bout card from Zeffy. Placed from the 1440px Figma comp; stacks on mobile.
  */
 $mhm = get_theme_file_uri( 'assets/images/' );
 ?>
@@ -45,25 +45,7 @@ $mhm = get_theme_file_uri( 'assets/images/' );
 <!-- /wp:image -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"mhm-abs mhm-a-score mhm-score","layout":{"type":"default"}} -->
-<div class="wp-block-group mhm-abs mhm-a-score mhm-score">
-<!-- wp:paragraph {"className":"mhm-score__day"} -->
-<p class="mhm-score__day"><?php esc_html_e( 'Sunday', 'mid-hudson-misfits' ); ?></p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph {"className":"mhm-score__num"} -->
-<p class="mhm-score__num"><?php esc_html_e( '13', 'mid-hudson-misfits' ); ?></p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph {"className":"mhm-score__month"} -->
-<p class="mhm-score__month"><?php esc_html_e( 'Dec', 'mid-hudson-misfits' ); ?></p>
-<!-- /wp:paragraph -->
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"mhm-score__stars"} -->
-<figure class="wp-block-image size-full mhm-score__stars"><img src="<?php echo esc_url( $mhm ); ?>star-row.svg" alt=""/></figure>
-<!-- /wp:image -->
-<!-- wp:paragraph {"className":"mhm-score__meta"} -->
-<p class="mhm-score__meta"><?php esc_html_e( 'Skate Time · Doors ?pm', 'mid-hudson-misfits' ); ?></p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
+<!-- wp:mid-hudson-misfits/next-bout /-->
 </div>
 <!-- /wp:group -->
 <!-- wp:paragraph {"className":"mhm-abs mhm-a-sticker mhm-sticker"} -->

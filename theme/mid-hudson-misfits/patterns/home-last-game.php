@@ -3,9 +3,8 @@
  * Title: Home: last game and newsletter
  * Slug: mid-hudson-misfits/home-last-game
  * Categories: mhm-home
- * Description: "Our last game!" sticker, photo, and a card that jumps to the footer newsletter signup.
+ * Description: "Our last game!" sticker, the last bout recap from Zeffy, and a card that jumps to the footer newsletter signup.
  */
-$mhm = get_theme_file_uri( 'assets/images/' );
 ?>
 <!-- wp:group {"className":"mhm-band","layout":{"type":"default"}} -->
 <div class="wp-block-group mhm-band">
@@ -14,9 +13,7 @@ $mhm = get_theme_file_uri( 'assets/images/' );
 <!-- wp:paragraph {"className":"mhm-abs mhm-c-sticker mhm-sticker"} -->
 <p class="mhm-abs mhm-c-sticker mhm-sticker"><?php esc_html_e( 'Our last game!', 'mid-hudson-misfits' ); ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"mhm-abs mhm-c-image"} -->
-<figure class="wp-block-image size-full mhm-abs mhm-c-image"><img src="<?php echo esc_url( $mhm ); ?>last-game.webp" alt="<?php echo esc_attr__( 'Wide shot of the Misfits and their opponents lined up after the last bout', 'mid-hudson-misfits' ); ?>"/></figure>
-<!-- /wp:image -->
+<!-- wp:mid-hudson-misfits/last-bout /-->
 <!-- wp:group {"className":"mhm-abs mhm-c-news","layout":{"type":"default"}} -->
 <div class="wp-block-group mhm-abs mhm-c-news">
 <!-- wp:heading {"level":2} -->
