@@ -13,29 +13,29 @@ $mhm = get_theme_file_uri( 'assets/images/' );
 <div class="wp-block-group mhm-stage mhm-stage--b">
 <!-- wp:group {"className":"mhm-panels mhm-panels--b","layout":{"type":"default"}} -->
 <div class="wp-block-group mhm-panels mhm-panels--b">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"mhm-abs mhm-b-panel3"} -->
-<figure class="wp-block-image size-full mhm-abs mhm-b-panel3"><img src="<?php echo esc_url( $mhm ); ?>panel-3.webp" alt="<?php echo esc_attr__( 'Misfits skaters celebrating together on the track', 'mid-hudson-misfits' ); ?>"/></figure>
-<!-- /wp:image -->
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"mhm-abs mhm-b-panel4"} -->
-<figure class="wp-block-image size-full mhm-abs mhm-b-panel4"><img src="<?php echo esc_url( $mhm ); ?>panel-4.webp" alt="<?php echo esc_attr__( 'Skater leaning into a turn during a jam', 'mid-hudson-misfits' ); ?>"/></figure>
-<!-- /wp:image -->
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"mhm-abs mhm-b-panel5"} -->
-<figure class="wp-block-image size-full mhm-abs mhm-b-panel5"><img src="<?php echo esc_url( $mhm ); ?>panel-5.webp" alt="<?php echo esc_attr__( 'Fans cheering at the edge of the track', 'mid-hudson-misfits' ); ?>"/></figure>
-<!-- /wp:image -->
+<!-- wp:group {"className":"mhm-abs mhm-shape mhm-b-panel3","style":{"background":{"backgroundImage":{"url":"<?php echo esc_url( $mhm ); ?>panel-3.webp","source":"file","title":"panel-3"},"backgroundSize":"cover","backgroundPosition":"50% 50%"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group mhm-abs mhm-shape mhm-b-panel3">
+<!-- wp:paragraph {"className":"mhm-sr"} -->
+<p class="mhm-sr"><?php esc_html_e( 'Misfits skaters in pink jerseys pushing forward as a pack', 'mid-hudson-misfits' ); ?></p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:separator {"className":"mhm-line mhm-abs mhm-b-l2","backgroundColor":"paper"} -->
-<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background has-paper-background-color has-paper-color mhm-line mhm-abs mhm-b-l2"/>
-<!-- /wp:separator -->
-<!-- wp:separator {"className":"mhm-line mhm-abs mhm-b-l5","backgroundColor":"paper"} -->
-<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background has-paper-background-color has-paper-color mhm-line mhm-abs mhm-b-l5"/>
-<!-- /wp:separator -->
-<!-- wp:separator {"className":"mhm-line mhm-abs mhm-b-l7","backgroundColor":"paper"} -->
-<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background has-paper-background-color has-paper-color mhm-line mhm-abs mhm-b-l7"/>
-<!-- /wp:separator -->
-<!-- wp:separator {"className":"mhm-line mhm-abs mhm-b-l6","backgroundColor":"paper"} -->
-<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background has-paper-background-color has-paper-color mhm-line mhm-abs mhm-b-l6"/>
-<!-- /wp:separator -->
+<!-- wp:group {"className":"mhm-abs mhm-shape mhm-b-panel4","style":{"background":{"backgroundImage":{"url":"<?php echo esc_url( $mhm ); ?>panel-4.webp","source":"file","title":"panel-4"},"backgroundSize":"cover","backgroundPosition":"50% 50%"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group mhm-abs mhm-shape mhm-b-panel4">
+<!-- wp:paragraph {"className":"mhm-sr"} -->
+<p class="mhm-sr"><?php esc_html_e( 'A referee in stripes watching the jam', 'mid-hudson-misfits' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"mhm-abs mhm-shape mhm-b-panel5","style":{"background":{"backgroundImage":{"url":"<?php echo esc_url( $mhm ); ?>panel-5.webp","source":"file","title":"panel-5"},"backgroundSize":"cover","backgroundPosition":"50% 50%"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group mhm-abs mhm-shape mhm-b-panel5">
+<!-- wp:paragraph {"className":"mhm-sr"} -->
+<p class="mhm-sr"><?php esc_html_e( 'Two Misfits skaters smiling with their MVP trophies', 'mid-hudson-misfits' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
 <!-- wp:group {"className":"mhm-abs mhm-b-pink","layout":{"type":"default"}} -->
 <div class="wp-block-group mhm-abs mhm-b-pink">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"mhm-abs mhm-b-patch"} -->
