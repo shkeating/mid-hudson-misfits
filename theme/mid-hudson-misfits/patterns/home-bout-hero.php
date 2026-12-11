@@ -13,22 +13,20 @@ $mhm = get_theme_file_uri( 'assets/images/' );
 <div class="wp-block-group mhm-stage mhm-stage--a">
 <!-- wp:group {"className":"mhm-panels mhm-panels--a","layout":{"type":"default"}} -->
 <div class="wp-block-group mhm-panels mhm-panels--a">
-<!-- wp:group {"className":"mhm-abs mhm-shape mhm-a-panel1","style":{"background":{"backgroundImage":{"url":"<?php echo esc_url( $mhm ); ?>panel-1.webp","source":"file","title":"panel-1"},"backgroundSize":"cover","backgroundPosition":"50% 50%"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group mhm-abs mhm-shape mhm-a-panel1">
-<!-- wp:paragraph {"className":"mhm-sr"} -->
-<p class="mhm-sr"><?php esc_html_e( 'A Misfits skater in a pink jersey crouched and ready on the track', 'mid-hudson-misfits' ); ?></p>
-<!-- /wp:paragraph -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"mhm-abs mhm-a-panel1"} -->
+<figure class="wp-block-image size-full mhm-abs mhm-a-panel1"><img src="<?php echo esc_url( $mhm ); ?>panel-1.webp" alt="<?php echo esc_attr__( 'Misfits skaters in a jam during a home bout', 'mid-hudson-misfits' ); ?>"/></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"mhm-abs mhm-a-panel2"} -->
+<figure class="wp-block-image size-full mhm-abs mhm-a-panel2"><img src="<?php echo esc_url( $mhm ); ?>panel-2.webp" alt="<?php echo esc_attr__( 'Skaters lined up on the track before the whistle', 'mid-hudson-misfits' ); ?>"/></figure>
+<!-- /wp:image -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"mhm-abs mhm-shape mhm-a-panel2","style":{"background":{"backgroundImage":{"url":"<?php echo esc_url( $mhm ); ?>panel-2.webp","source":"file","title":"panel-2"},"backgroundSize":"cover","backgroundPosition":"50% 50%"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group mhm-abs mhm-shape mhm-a-panel2">
-<!-- wp:paragraph {"className":"mhm-sr"} -->
-<p class="mhm-sr"><?php esc_html_e( 'Close-up of skaters’ quad skates lined up on the rink floor', 'mid-hudson-misfits' ); ?></p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-</div>
-<!-- /wp:group -->
+<!-- wp:separator {"className":"mhm-line mhm-abs mhm-a-l1","backgroundColor":"paper"} -->
+<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background has-paper-background-color has-paper-color mhm-line mhm-abs mhm-a-l1"/>
+<!-- /wp:separator -->
+<!-- wp:separator {"className":"mhm-line mhm-abs mhm-a-l3","backgroundColor":"paper"} -->
+<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background has-paper-background-color has-paper-color mhm-line mhm-abs mhm-a-l3"/>
+<!-- /wp:separator -->
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"mhm-abs mhm-a-fast"} -->
 <figure class="wp-block-image size-full mhm-abs mhm-a-fast"><img src="<?php echo esc_url( $mhm ); ?>fast-lines.svg" alt=""/></figure>
 <!-- /wp:image -->
