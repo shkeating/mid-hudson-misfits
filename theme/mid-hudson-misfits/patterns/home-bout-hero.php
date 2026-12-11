@@ -45,7 +45,11 @@ $mhm = get_theme_file_uri( 'assets/images/' );
 <!-- /wp:image -->
 </div>
 <!-- /wp:group -->
+<!-- wp:group {"className":"is-style-default","style":{"spacing":{"padding":{"right":"var:preset|spacing|xl"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-default" style="padding-right:var(--wp--preset--spacing--xl)">
 <!-- wp:mid-hudson-misfits/next-bout /-->
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
 <!-- wp:paragraph {"className":"mhm-abs mhm-a-sticker mhm-sticker"} -->
