@@ -45,3 +45,25 @@
 .wp-element-button,.wp-block-loginout.mhm-cta a{transition:none}
 :is(.wp-element-button,.wp-block-loginout.mhm-cta a):is(:hover,:active){transform:none!important}
 }
+
+/*
+ * Events list (Upcoming events block and the manual event row pattern):
+ * card rows with a date block, title and details, and a button.
+ */
+.mhm-event-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--wp--preset--spacing--sm)}
+.mhm-event-row{display:flex;align-items:center;gap:18px;background:var(--wp--preset--color--ink-soft);color:var(--wp--preset--color--paper);border:3px solid var(--wp--preset--color--brand);border-radius:6px;box-shadow:var(--wp--preset--shadow--slap-brand);padding:var(--wp--preset--spacing--sm);margin:0}
+.mhm-event-row__date{margin:0;flex:0 0 auto;min-width:3.5rem;text-align:center}
+.mhm-event-row__date time{display:flex;flex-direction:column}
+.mhm-event-row__day{font-family:var(--wp--preset--font-family--houndcats);color:var(--wp--preset--color--brand-glow);font-size:3.25rem;line-height:.9;letter-spacing:-.02em}
+.mhm-event-row__month{color:var(--wp--preset--color--grey);font-size:var(--wp--preset--font-size--label);font-weight:700;line-height:1}
+.mhm-event-row__text{flex:1 1 auto;min-width:0}
+.mhm-event-row__title{margin:0;font-family:inherit;font-size:1.25rem;font-weight:700;line-height:1.2;text-transform:none;color:inherit}
+.mhm-event-row__meta{margin:4px 0 0;color:var(--wp--preset--color--grey);font-size:var(--wp--preset--font-size--label)}
+.mhm-event-row__meta:empty{display:none}
+.mhm-event-row .wp-block-buttons{flex:0 0 auto;margin:0}
+.mhm-event-row .wp-element-button{font-size:var(--wp--preset--font-size--label);padding:12px 16px}
+.mhm-event-empty{margin:0;color:inherit}
+@media (max-width:600px){
+.mhm-event-row{flex-wrap:wrap}
+.mhm-event-row .wp-block-buttons{flex-basis:100%}
+}
