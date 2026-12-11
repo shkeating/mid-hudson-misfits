@@ -1,0 +1,18 @@
+{
+  "name": "Mid-Hudson Misfits theme",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "hostRequirements": { "cpus": 2, "memory": "4gb" },
+  "postCreateCommand": "npm install -g @wp-playground/cli@latest",
+  "forwardPorts": [9400],
+  "portsAttributes": {
+    "9400": { "label": "WordPress (Playground)", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "johnbillion.vscode-wordpress-hooks"
+      ]
+    }
+  }
+}
