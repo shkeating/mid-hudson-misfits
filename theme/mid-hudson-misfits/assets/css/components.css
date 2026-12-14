@@ -147,3 +147,7 @@ main .mhm-hero-skater:has(>.wp-block-post-featured-image)+.wp-block-post-content
 .mhm-hero-skater>.wp-block-cover{min-height:62vw;padding-top:11vw}
 .mhm-hero-skater>.wp-block-post-featured-image{width:84vw;margin:-20vw auto 0}
 }
+
+/* Galleries: a leftover photo in the last row stays the same size as the rest, centred. */
+main .wp-block-gallery.has-nested-images{justify-content:center}
+main .wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image){flex-grow:0}
