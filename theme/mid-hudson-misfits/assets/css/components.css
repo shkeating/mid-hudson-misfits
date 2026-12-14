@@ -69,6 +69,8 @@
 }
 
 /* ---------- Header: WCAG 2.1 AA ---------- */
+/* Keeps the header a row on any copy of the site whose Additional CSS still stacks every flex group on small screens. */
+.mhm-header .wp-block-group.is-layout-flex{flex-direction:row;align-items:center}
 
 /* Focus: a white ring with a black edge, visible on pink. */
 .mhm-header :is(a,button,input):focus-visible{outline:3px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 7px #000}
