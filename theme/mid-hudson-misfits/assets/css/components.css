@@ -68,9 +68,7 @@
 .mhm-event-row .wp-block-buttons{flex-basis:100%}
 }
 
-/* ---------- Header: one row at every width, and WCAG 2.1 AA ---------- */
-/* Keeps the header a row even where Additional CSS stacks flex groups on small screens. */
-.mhm-header .wp-block-group.is-layout-flex{flex-direction:row;align-items:center}
+/* ---------- Header: WCAG 2.1 AA ---------- */
 
 /* Focus: a white ring with a black edge, visible on pink. */
 .mhm-header :is(a,button,input):focus-visible{outline:3px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 7px #000}
