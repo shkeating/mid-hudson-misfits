@@ -98,3 +98,9 @@ main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-b-patch{top:25
 }
 /* MHM button hover */
 .mhm-b-copy .wp-block-buttons .wp-block-button .wp-block-button__link:is(:hover,:focus-visible){background-color:var(--wp--preset--color--brand-deep);color:var(--wp--preset--color--paper)}
+
+/* White rule along the bottom of the pink section, the same weight as the panel borders. */
+.mhm-stage--b .mhm-b-pink{border-bottom:max(4px,.7cqw) solid var(--wp--preset--color--paper)}
+@media (min-width:782px){
+.mhm-stage--b .mhm-b-pink::before{border-bottom:max(4px,.7cqw) solid var(--wp--preset--color--paper)}
+}
