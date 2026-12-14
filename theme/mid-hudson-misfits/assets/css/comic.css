@@ -115,3 +115,8 @@ main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b{aspect-ratio:1440/1
 @media (max-width:781px){
 .mhm-stage--b .mhm-b-copy .mhm-b-sub{margin-top:6px}
 }
+
+/* Wider text column than the comp, so the paragraph runs longer lines. */
+@media (min-width:782px){
+.mhm-stage.mhm-stage--b .mhm-b-copy{width:43%}
+}
