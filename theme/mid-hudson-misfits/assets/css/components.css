@@ -120,3 +120,8 @@ html{scroll-padding-top:82px}
 @media (max-height:480px){
 html{scroll-padding-top:0}
 }
+
+/* ---------- Buttons on black: accent fill ---------- */
+/* The page is black, so this is the default. Buttons on pink or white sections stay black. */
+.wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background):not(.mhm-b-copy *,.has-brand-background-color *,.has-brand-bright-background-color *,.has-brand-glow-background-color *,.has-brand-soft-background-color *,.has-brand-tint-background-color *,.has-paper-background-color *){background-color:var(--wp--preset--color--accent);color:var(--wp--preset--color--paper)}
+.wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background):not(.mhm-b-copy *,.has-brand-background-color *,.has-brand-bright-background-color *,.has-brand-glow-background-color *,.has-brand-soft-background-color *,.has-brand-tint-background-color *,.has-paper-background-color *):is(:hover,:focus-visible){background-color:var(--wp--preset--color--brand-deep)}
