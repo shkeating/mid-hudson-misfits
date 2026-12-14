@@ -10,7 +10,7 @@
 /* Page header with a zigzag bottom edge */
 .wp-block-cover.is-style-header-zigzag{padding-bottom:90px}
 /* One vector triangle per tile with clear space above and below, so tile edges never show as hairlines. */
-.wp-block-cover.is-style-header-zigzag::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='40'%3E%3Cpath d='M3 36L24 15 45 36Z'/%3E%3C/svg%3E") 24px 0/48px 40px repeat-x;pointer-events:none;z-index:3}
+.wp-block-cover.is-style-header-zigzag::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='40'%3E%3Cpath d='M0 36L24 12 48 36Z'/%3E%3C/svg%3E") 24px 0/48px 40px repeat-x;pointer-events:none;z-index:3}
 
 /* Title label tilted over the content below it */
 .wp-block-group.is-style-label-tilted{position:relative;z-index:5;width:fit-content;max-width:90%;transform-origin:left center;transform:translateX(min(400px,28vw)) rotate(-7deg);margin-left:16px;margin-bottom:-80px}
