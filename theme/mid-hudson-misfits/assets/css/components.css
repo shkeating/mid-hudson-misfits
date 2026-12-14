@@ -97,3 +97,5 @@
 /* The open search field drops below the header instead of widening the page. */
 .mhm-header .wp-block-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input{position:absolute;top:calc(100% + 8px);left:14px;right:14px;width:calc(100% - 28px)!important;height:48px;z-index:20;background:#fff;color:#000;border:3px solid #000;border-radius:6px}
 }
+/* White close icon on the accent menu background. */
+.mhm-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close{color:var(--wp--preset--color--paper)}
