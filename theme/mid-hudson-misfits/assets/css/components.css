@@ -99,3 +99,24 @@
 }
 /* White close icon on the accent menu background. */
 .mhm-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close{color:var(--wp--preset--color--paper)}
+
+/* ---------- Sticky header ---------- */
+/* Short screens and high zoom keep it in the page, so it never covers much of the view. */
+@media (min-height:481px){
+.wp-site-blocks>header.wp-block-template-part{position:sticky;top:0;z-index:100}
+.admin-bar .wp-site-blocks>header.wp-block-template-part{top:32px}
+/* Keeps anchor links and keyboard focus from landing under the header. */
+html{scroll-padding-top:130px}
+}
+@media (min-height:481px) and (max-width:782px){
+.admin-bar .wp-site-blocks>header.wp-block-template-part{top:46px}
+}
+@media (max-width:781px){
+html{scroll-padding-top:82px}
+}
+@media (max-width:600px){
+.admin-bar .wp-site-blocks>header.wp-block-template-part{top:0}
+}
+@media (max-height:480px){
+html{scroll-padding-top:0}
+}
