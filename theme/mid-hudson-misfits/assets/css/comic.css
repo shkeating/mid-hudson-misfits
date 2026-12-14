@@ -104,3 +104,8 @@ main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-b-patch{top:25
 @media (min-width:782px){
 .mhm-stage--b .mhm-b-pink::before{border-bottom:max(4px,.7cqw) solid var(--wp--preset--color--paper)}
 }
+
+/* Narrow desktop: text stops shrinking here, so the short section needs more height. */
+@media (min-width:782px) and (max-width:1099px){
+main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b{aspect-ratio:1440/1190}
+}
