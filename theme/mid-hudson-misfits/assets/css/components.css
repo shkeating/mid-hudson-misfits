@@ -155,9 +155,9 @@ main .wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-i
 
 /* Page header with two logos: on small screens the title leads and the logos sit small, side by side. */
 @media (max-width:781px){
-.wp-block-cover.is-style-header-slanted .wp-block-group.is-layout-flex:has(>.wp-block-group~.wp-block-group){display:grid;grid-template-columns:repeat(2,minmax(0,130px));justify-content:center;align-items:center;gap:16px 24px}
-.wp-block-cover.is-style-header-slanted .wp-block-group.is-layout-flex:has(>.wp-block-group~.wp-block-group)>h1{order:-1;grid-column:1/-1;margin:0;text-align:center}
-.wp-block-cover.is-style-header-slanted .wp-block-group.is-layout-flex:has(>.wp-block-group~.wp-block-group) figure{margin:0}
-.wp-block-cover.is-style-header-slanted .wp-block-group.is-layout-flex:has(>.wp-block-group~.wp-block-group) img{width:100%!important;height:auto!important}
-.wp-block-cover.is-style-header-slanted:has(.wp-block-group.is-layout-flex>.wp-block-group~.wp-block-group){min-height:0!important;padding-block:24px 36px}
+main .wp-block-cover .wp-block-group.is-layout-flex:has(>.wp-block-group~.wp-block-group){display:grid;grid-template-columns:repeat(2,minmax(0,130px));justify-content:center;align-items:center;gap:16px 24px}
+main .wp-block-cover .wp-block-group.is-layout-flex:has(>.wp-block-group~.wp-block-group)>h1{order:-1;grid-column:1/-1;margin:0;text-align:center}
+main .wp-block-cover .wp-block-group.is-layout-flex:has(>.wp-block-group~.wp-block-group) figure{margin:0}
+main .wp-block-cover .wp-block-group.is-layout-flex:has(>.wp-block-group~.wp-block-group) img{width:100%!important;height:auto!important}
+main .wp-block-cover:has(.wp-block-group.is-layout-flex>.wp-block-group~.wp-block-group){min-height:0!important;padding-block:24px 36px}
 }
