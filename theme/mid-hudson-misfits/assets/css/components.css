@@ -67,3 +67,35 @@
 .mhm-event-row{flex-wrap:wrap}
 .mhm-event-row .wp-block-buttons{flex-basis:100%}
 }
+
+/* ---------- Header: one row at every width, and WCAG 2.1 AA ---------- */
+/* Keeps the header a row even where Additional CSS stacks flex groups on small screens. */
+.mhm-header .wp-block-group.is-layout-flex{flex-direction:row;align-items:center}
+
+/* Focus: a white ring with a black edge, visible on pink. */
+.mhm-header :is(a,button,input):focus-visible{outline:3px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 7px #000}
+
+/* Menu and close buttons: 44px targets. */
+.mhm-header .wp-block-navigation__responsive-container-open,
+.mhm-header .wp-block-navigation__responsive-container-close{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+.mhm-header .wp-block-navigation__responsive-container-open svg,
+.mhm-header .wp-block-navigation__responsive-container-close svg{width:32px;height:32px}
+
+/* Open menu: left aligned list with submenus indented. */
+.mhm-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content,
+.mhm-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container,
+.mhm-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item{align-items:flex-start;justify-content:flex-start;text-align:left}
+.mhm-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container{gap:8px}
+.mhm-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content{display:flex;align-items:center;min-height:44px;padding-top:0;padding-bottom:0}
+.mhm-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container{padding-top:0;padding-left:20px;gap:0}
+
+@media (max-width:781px){
+.mhm-header{position:relative;padding-left:14px;padding-right:14px}
+.mhm-header .mhm-header__inner{min-height:68px;gap:8px}
+.mhm-header .mhm-header__tools{gap:8px}
+.mhm-header .mhm-logo__img{height:40px}
+.wp-block-loginout.mhm-cta a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
+.mhm-header .wp-block-search__button{width:44px;height:44px;margin-left:0}
+/* The open search field drops below the header instead of widening the page. */
+.mhm-header .wp-block-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input{position:absolute;top:calc(100% + 8px);left:14px;right:14px;width:calc(100% - 28px)!important;height:48px;z-index:20;background:#fff;color:#000;border:3px solid #000;border-radius:6px}
+}

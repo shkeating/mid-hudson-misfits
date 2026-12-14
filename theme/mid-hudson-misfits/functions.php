@@ -215,3 +215,19 @@ function mhm_register_pattern_category() {
 	);
 }
 add_action( 'init', 'mhm_register_pattern_category' );
+
+/**
+ * The header is pink, so it gets the wordmark with the black star. Done at render
+ * time so it also applies to a header that has been saved in the Site Editor.
+ *
+ * @param string $html  Rendered template part.
+ * @param array  $block Parsed block.
+ * @return string
+ */
+function mhm_header_wordmark( $html, $block ) {
+	if ( 'header' !== ( $block['attrs']['slug'] ?? '' ) ) {
+		return $html;
+	}
+	return str_replace( 'assets/images/wordmark.webp', 'assets/images/wordmark-on-pink.webp', $html );
+}
+add_filter( 'render_block_core/template-part', 'mhm_header_wordmark', 10, 2 );
