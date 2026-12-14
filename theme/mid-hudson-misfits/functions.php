@@ -161,6 +161,14 @@ function mhm_menu_blocks() {
 				'refnsovolunteer' => 'Referees & NSOs',
 			),
 		),
+		array(
+			'Member Resources',
+			'member-resources',
+			array(
+				'member-resources' => 'Member Resources',
+				'new'              => 'New Adults',
+			),
+		),
 		array( 'Contact us', 'contact-us', array() ),
 		array( 'Events & tickets', 'home-games-2026', array() ),
 	);
