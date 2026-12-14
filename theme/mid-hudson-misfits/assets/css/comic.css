@@ -109,3 +109,9 @@ main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-b-patch{top:25
 @media (min-width:782px) and (max-width:899px){
 main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b{aspect-ratio:1440/1190}
 }
+
+/* Body text sits close under the headline. */
+.mhm-stage--b .mhm-b-copy .mhm-b-sub{margin-top:.3cqw}
+@media (max-width:781px){
+.mhm-stage--b .mhm-b-copy .mhm-b-sub{margin-top:6px}
+}
