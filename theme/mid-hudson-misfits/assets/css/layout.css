@@ -21,7 +21,7 @@
 .mhm-header .wp-block-navigation:not(.has-background) .wp-block-navigation__submenu-container{color:var(--wp--preset--color--paper);background:var(--wp--preset--color--brand);border:3px solid var(--wp--preset--color--paper);border-radius:6px;padding:8px 0}
 .mhm-header .wp-block-navigation__responsive-container-open,
 .mhm-header .wp-block-navigation__responsive-container-close{color:var(--wp--preset--color--ink)}
-.mhm-header .wp-block-navigation:not(.has-background) .wp-block-navigation__responsive-container.is-menu-open{background:var(--wp--preset--color--brand);color:var(--wp--preset--color--paper)}
+.mhm-header .wp-block-navigation:not(.has-background) .wp-block-navigation__responsive-container.is-menu-open{background:var(--wp--preset--color--accent);color:var(--wp--preset--color--paper)}
 .mhm-header .wp-block-search__button svg{width:36px;height:36px;fill:currentColor}
 .mhm-header .wp-block-search{margin:0}
 
