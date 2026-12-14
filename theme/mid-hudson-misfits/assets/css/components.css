@@ -125,3 +125,7 @@ html{scroll-padding-top:0}
 /* The page is black, so this is the default. Buttons on pink or white sections stay black. */
 .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background):not(.mhm-b-copy *,.has-brand-background-color *,.has-brand-bright-background-color *,.has-brand-glow-background-color *,.has-brand-soft-background-color *,.has-brand-tint-background-color *,.has-paper-background-color *){background-color:var(--wp--preset--color--accent);color:var(--wp--preset--color--paper)}
 .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background):not(.mhm-b-copy *,.has-brand-background-color *,.has-brand-bright-background-color *,.has-brand-glow-background-color *,.has-brand-soft-background-color *,.has-brand-tint-background-color *,.has-paper-background-color *):is(:hover,:focus-visible){background-color:var(--wp--preset--color--brand-deep)}
+
+/* WordPress clips the collapsed search to the button's size, cutting off its shadow, hover press and focus ring. */
+.mhm-header .wp-block-search.wp-block-search__button-only,
+.mhm-header .wp-block-search.wp-block-search__button-only .wp-block-search__inside-wrapper{overflow:visible}
