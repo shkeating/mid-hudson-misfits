@@ -29,5 +29,6 @@ Edit on staging or locally, commit to `main`, deploy to staging first. Do not us
 - Newsletter signup is the league's Zeffy form in the footer.
 - The menu lives in `mhm_menu_blocks()` in `functions.php`. A page appears in the menu once published.
 - Pages that bring their own header use the "Page with its own header (no title)" template.
+- "Page with skater header" template: the page title is the heading and the featured image (a transparent cutout) is the skater. To have the first block sit beside the skater on wide screens, give it the CSS class `mhm-hero-intro`.
 - AI opt-out: `functions.php` adds `noai, noimageai` to the robots meta and an `X-Robots-Tag` header. These are requests only; Cloudflare rules (ADR-0001) do the enforcing. Images in `assets/images` are web-sized WebP with copyright metadata embedded.
 - Open for Jazmin: Cabin font in nav and footer lists, footer texture asset, full-resolution photo originals, uppercase display text.
