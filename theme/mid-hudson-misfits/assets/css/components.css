@@ -152,3 +152,12 @@ main .mhm-hero-skater:has(>.wp-block-post-featured-image)+.wp-block-post-content
 /* Galleries: a leftover photo in the last row stays the same size as the rest, centred. */
 main .wp-block-gallery.has-nested-images{justify-content:center}
 main .wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image){flex-grow:0}
+
+/* Page header with two logos: on small screens the title leads and the logos sit small, side by side. */
+@media (max-width:781px){
+.wp-block-cover.is-style-header-slanted .wp-block-group.is-layout-flex:has(>.wp-block-group~.wp-block-group){display:grid;grid-template-columns:repeat(2,minmax(0,130px));justify-content:center;align-items:center;gap:16px 24px}
+.wp-block-cover.is-style-header-slanted .wp-block-group.is-layout-flex:has(>.wp-block-group~.wp-block-group)>h1{order:-1;grid-column:1/-1;margin:0;text-align:center}
+.wp-block-cover.is-style-header-slanted .wp-block-group.is-layout-flex:has(>.wp-block-group~.wp-block-group) figure{margin:0}
+.wp-block-cover.is-style-header-slanted .wp-block-group.is-layout-flex:has(>.wp-block-group~.wp-block-group) img{width:100%!important;height:auto!important}
+.wp-block-cover.is-style-header-slanted:has(.wp-block-group.is-layout-flex>.wp-block-group~.wp-block-group){min-height:0!important;padding-block:24px 36px}
+}
