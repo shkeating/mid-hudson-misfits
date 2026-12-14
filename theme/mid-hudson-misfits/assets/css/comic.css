@@ -68,7 +68,7 @@ main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-panels.mhm-str
 main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-panels.mhm-strip figure.mhm-b-panel5 img{left:0;top:52.77%;width:100%;height:47.23%}
 main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-panels.mhm-strip figure.mhm-b-panel5 img[src*="/panel-5."]{left:-29.5%;top:41.623%;width:150%;height:111.247%}
 /* Shorter section. Tops are in cqw so they hold still if the height changes: 36.95cqw and 25.96cqw match 42% and 29.5% of the full height. */
-main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b{aspect-ratio:1440/1095}
+main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b{aspect-ratio:1440/1045}
 main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-b-copy{top:36.95cqw;left:46%}
 main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-b-patch{top:25.96cqw;left:4%}
 }
@@ -107,7 +107,7 @@ main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-b-patch{top:25
 
 /* Narrow desktop: text stops shrinking here, so the short section needs more height. */
 @media (min-width:782px) and (max-width:899px){
-main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b{aspect-ratio:1440/1190}
+main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b{aspect-ratio:1440/1130}
 }
 
 /* Body text sits close under the headline. */
