@@ -158,7 +158,7 @@ function mhm_menu_blocks() {
 			array(
 				'join-us'         => 'Adult skaters',
 				'youth-skaters'   => 'Youth skaters',
-				'refnsovolunteer' => 'Backbone crew',
+				'refnsovolunteer' => 'Referees & NSOs',
 			),
 		),
 		array( 'Contact us', 'contact-us', array() ),
