@@ -33,7 +33,7 @@
 }
 
 /* ---------- Footer ---------- */
-.mhm-footer{background:var(--wp--preset--color--ink) url(../images/footer-carpet.webp) 0 0/760px 413px repeat;color:var(--wp--preset--color--paper);position:relative}
+.mhm-footer{background:var(--wp--preset--color--ink) url(../images/footer-carpet.webp) 0 0/439px auto repeat;color:var(--wp--preset--color--paper);position:relative}
 .mhm-footer__main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start;padding:clamp(32px,5vw,66px) clamp(20px,5.9vw,85px) clamp(32px,4vw,56px)}
 .mhm-footer .mhm-logo{display:block;line-height:0;margin-bottom:24px}
 .mhm-footer .mhm-logo__img{display:block;width:261px;max-width:100%;height:auto}
