@@ -106,7 +106,7 @@ main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-b-patch{top:25
 }
 
 /* Narrow desktop: text stops shrinking here, so the short section needs more height. */
-@media (min-width:782px) and (max-width:899px){
+@media (min-width:782px) and (max-width:999px){
 main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b{aspect-ratio:1440/1130}
 }
 
