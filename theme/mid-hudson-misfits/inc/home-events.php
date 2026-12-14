@@ -117,7 +117,23 @@ function mhm_hide_next_bout_section( $content, $block ) {
 add_filter( 'render_block_core/group', 'mhm_hide_next_bout_section', 10, 2 );
 
 /**
- * Recap of the most recent bout, with the event title in the pink box, then the
+ * Heading for the pink box. Zeffy has no field for the kind of event, so it is
+ * read from the title: "scrimmage" or the name of one of the annual scrimmages
+ * means a scrimmage, anything else is a bout.
+ *
+ * @param array $event      Event from Zeffy.
+ * @param bool  $has_replay Whether a recording was found.
+ * @return string
+ */
+function mhm_home_last_label( $event, $has_replay ) {
+	if ( preg_match( '/scrimmage|jingle jam|cupid scuffle|spring fling|monster smash/i', $event['title'] ?? '' ) ) {
+		return $has_replay ? __( 'Latest scrimmage replay', 'mid-hudson-misfits' ) : __( 'Latest scrimmage', 'mid-hudson-misfits' );
+	}
+	return $has_replay ? __( 'Latest bout replay', 'mid-hudson-misfits' ) : __( 'Latest bout', 'mid-hudson-misfits' );
+}
+
+/**
+ * Recap of the most recent bout or scrimmage, labelled in the pink box, then the
  * recording if there is one, otherwise the banner.
  *
  * @return string
@@ -125,7 +141,7 @@ add_filter( 'render_block_core/group', 'mhm_hide_next_bout_section', 10, 2 );
 function mhm_render_last_bout() {
 	$event = mhm_home_events()['last'];
 	if ( ! $event ) {
-		return '<p class="mhm-abs mhm-c-sticker mhm-sticker">' . esc_html__( 'Our last game!', 'mid-hudson-misfits' ) . '</p>'
+		return '<p class="mhm-abs mhm-c-sticker mhm-sticker">' . esc_html__( 'Latest bout', 'mid-hudson-misfits' ) . '</p>'
 			. '<figure class="wp-block-image size-full mhm-abs mhm-c-image"><img src="'
 			. esc_url( get_theme_file_uri( 'assets/images/last-game.webp' ) ) . '" alt="'
 			. esc_attr__( 'Wide shot of the Misfits and their opponents lined up after the last bout', 'mid-hudson-misfits' )
@@ -134,10 +150,11 @@ function mhm_render_last_bout() {
 	$start  = (int) $event['start_date'];
 	$videos = function_exists( 'mhm_zeffy_recordings' ) ? mhm_zeffy_recordings( $start ) : array();
 
-	$html = '<h2 class="wp-block-heading mhm-abs mhm-c-sticker mhm-sticker mhm-sticker--title">' . esc_html( $event['title'] ) . '</h2>'
-		. '<div class="mhm-recap"><div class="mhm-recap__text">';
+	$html = '<h2 class="wp-block-heading mhm-abs mhm-c-sticker mhm-sticker mhm-sticker--title">' . esc_html( mhm_home_last_label( $event, (bool) $videos ) ) . '</h2>'
+		. '<div class="mhm-recap"><div class="mhm-recap__text">'
+		. '<p><strong>' . esc_html( $event['title'] ) . '</strong></p>';
 	if ( $start ) {
-		$html .= '<p><strong>' . esc_html( mhm_home_date( 'F j, Y', $start ) ) . '</strong></p>';
+		$html .= '<p>' . esc_html( mhm_home_date( 'F j, Y', $start ) ) . '</p>';
 	}
 	if ( ! empty( $event['description'] ) ) {
 		$html .= '<p>' . esc_html( wp_trim_words( $event['description'], 40 ) ) . '</p>';
