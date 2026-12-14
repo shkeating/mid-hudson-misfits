@@ -1,0 +1,98 @@
+/*
+ * Home page comic strips, headline, buttons and next bout card.
+ */
+
+/* Hero headline in caps */
+.mhm-stage .mhm-b-copy h1.wp-block-heading{text-transform:uppercase}
+/* MHM comic strips. Swap a photo with Replace on the image block: CSS cuts the shape and draws the border. Outside edges run full bleed. The img[src*=panel-N] rules only fit the old pre-cut files and stop applying once a photo is replaced. */
+.mhm-stage:has(.mhm-strip){max-width:none}
+.mhm-panels.mhm-strip{display:block;position:relative;width:100%;margin:0}
+.mhm-panels.mhm-strip figure.wp-block-image{position:absolute;right:auto;margin:0;overflow:hidden}
+.mhm-panels.mhm-strip figure.wp-block-image::after{content:"";position:absolute;inset:0;background:var(--wp--preset--color--paper);pointer-events:none;z-index:1}
+.mhm-panels.mhm-strip figure.wp-block-image img{display:block;position:absolute;max-width:none;object-fit:cover}
+.mhm-panels.mhm-strip.mhm-strip--a{aspect-ratio:100/21.9;margin-bottom:0}
+.mhm-panels.mhm-strip figure.mhm-a-panel1{left:0%;top:0%;width:47.204%;aspect-ratio:47.204/21.9;clip-path:polygon(0% 0%,82.705% 0%,100% 60.125%,0% 100%)}
+.mhm-panels.mhm-strip figure.mhm-a-panel1::after{clip-path:polygon(evenodd,0% 0%,82.705% 0%,100% 60.125%,0% 100%,0% 0%,0% 3.196%,82.752% 3.196%,98.379% 57.521%,0% 96.749%,0% 3.196%,0% 0%)}
+.mhm-panels.mhm-strip figure.mhm-a-panel1 img{left:0;top:0%;width:100%;height:100%}
+.mhm-panels.mhm-strip figure.mhm-a-panel1 img[src*="/panel-1."]{left:-1.142%;top:-2.298%;width:102.5%;height:103.837%}
+.mhm-panels.mhm-strip figure.mhm-a-panel2{left:38.96%;top:0%;width:61.04%;aspect-ratio:61.04/13.181;clip-path:polygon(0% 0%,100% 0%,100% 25.796%,13.388% 100%)}
+.mhm-panels.mhm-strip figure.mhm-a-panel2::after{clip-path:polygon(evenodd,0% 0%,100% 0%,100% 25.796%,13.388% 100%,0% 0%,1.386% 5.311%,100% 5.311%,100% 20.395%,13.344% 94.636%,1.386% 5.311%,0% 0%)}
+.mhm-panels.mhm-strip figure.mhm-a-panel2 img{left:0;top:0%;width:100%;height:100%}
+.mhm-panels.mhm-strip figure.mhm-a-panel2 img[src*="/panel-2."]{left:-1.509%;top:-0.786%;width:102.945%;height:102.5%}
+.mhm-panels.mhm-strip.mhm-strip--b{aspect-ratio:100/37.93;margin-bottom:0}
+.mhm-panels.mhm-strip figure.mhm-b-panel3{left:0%;top:0%;width:50.64%;aspect-ratio:50.64/30.477;clip-path:polygon(0% 0%,100% 0%,71.112% 100%,0% 86.294%)}
+.mhm-panels.mhm-strip figure.mhm-b-panel3::after{clip-path:polygon(evenodd,0% 0%,100% 0%,71.112% 100%,0% 86.294%,0% 0%,0% 2.297%,98.57% 2.297%,71.018% 97.67%,0% 83.982%,0% 2.297%,0% 0%)}
+.mhm-panels.mhm-strip figure.mhm-b-panel3 img{left:0;top:0%;width:100%;height:100%}
+.mhm-panels.mhm-strip figure.mhm-b-panel3 img[src*="/panel-3."]{left:-1.069%;top:-25.032%;width:123.82%;height:131.054%}
+.mhm-panels.mhm-strip figure.mhm-b-panel4{left:35.935%;top:0%;width:44.355%;aspect-ratio:44.355/33.735;clip-path:polygon(32.972% 0%,100% 0%,63.492% 100%,0% 90.316%)}
+.mhm-panels.mhm-strip figure.mhm-b-panel4::after{clip-path:polygon(evenodd,32.972% 0%,100% 0%,63.492% 100%,0% 90.316%,32.972% 0%,33.09% 2.075%,98.367% 2.075%,63.386% 97.895%,1.552% 88.464%,33.09% 2.075%,32.972% 0%)}
+.mhm-panels.mhm-strip figure.mhm-b-panel4 img{left:0;top:0%;width:100%;height:100%}
+.mhm-panels.mhm-strip figure.mhm-b-panel4 img[src*="/panel-4."]{left:-2.683%;top:-12.995%;width:132.434%;height:119.564%}
+.mhm-panels.mhm-strip figure.mhm-b-panel5{left:64.021%;top:0%;width:35.979%;aspect-ratio:35.979/37.9;clip-path:polygon(44.995% 0%,100% 0%,100% 100%,0% 88.988%)}
+.mhm-panels.mhm-strip figure.mhm-b-panel5::after{clip-path:polygon(evenodd,44.995% 0%,100% 0%,100% 100%,0% 88.988%,44.995% 0%,45.14% 1.847%,100% 1.847%,100% 98.141%,1.913% 87.339%,45.14% 1.847%,44.995% 0%)}
+.mhm-panels.mhm-strip figure.mhm-b-panel5 img{left:0;top:0%;width:100%;height:100%}
+.mhm-panels.mhm-strip figure.mhm-b-panel5 img[src*="/panel-5."]{left:-2.335%;top:-8.446%;width:155.75%;height:115.511%}
+@media (min-width:782px){
+.mhm-stage .mhm-panels.mhm-strip{position:absolute;left:0;top:0}
+.mhm-stage--b .mhm-panels.mhm-strip{z-index:2}
+.mhm-stage .mhm-b-pink::before{inset:26cqw 0 0;clip-path:polygon(0 0,100% 11.6cqw,100% 100%,0 100%)}
+}
+@media (max-width:781px){
+.mhm-stage--b .mhm-panels.mhm-strip{z-index:2}
+.mhm-stage .mhm-b-pink{margin-top:-12.2cqw;clip-path:polygon(0 0,100% 11.6cqw,100% 100%,0 100%)}
+}
+/* Coming bout: slanted top on the three panel strip. */
+.mhm-next-bout~.mhm-band .mhm-panels.mhm-strip figure.mhm-b-panel3{left:0%;top:0%;width:47.515%;aspect-ratio:47.515/30.477;clip-path:polygon(0% 0%,100% 21.359%,75.788% 100%,0% 86.294%)}
+.mhm-next-bout~.mhm-band .mhm-panels.mhm-strip figure.mhm-b-panel3::after{clip-path:polygon(evenodd,0% 0%,100% 21.359%,75.788% 100%,0% 86.294%,0% 0%,0% 2.318%,98.564% 23.37%,75.688% 97.67%,0% 83.982%,0% 2.318%,0% 0%)}
+.mhm-next-bout~.mhm-band .mhm-panels.mhm-strip figure.mhm-b-panel3 img[src*="/panel-3."]{left:-1.099%;top:-1.8%;width:104.795%;height:104.073%}
+.mhm-next-bout~.mhm-band .mhm-panels.mhm-strip figure.mhm-b-panel4{left:35.935%;top:17.135%;width:39.401%;aspect-ratio:39.401/27.236;clip-path:polygon(29.2% 0%,100% 14.032%,71.476% 100%,0% 88.006%)}
+.mhm-next-bout~.mhm-band .mhm-panels.mhm-strip figure.mhm-b-panel4::after{clip-path:polygon(evenodd,29.2% 0%,100% 14.032%,71.476% 100%,0% 88.006%,29.2% 0%,29.317% 2.617%,98.268% 16.283%,71.355% 97.392%,1.747% 85.711%,29.317% 2.617%,29.2% 0%)}
+.mhm-next-bout~.mhm-band .mhm-panels.mhm-strip figure.mhm-b-panel4 img[src*="/panel-4."]{left:-2.451%;top:-2.019%;width:105.043%;height:104.345%}
+.mhm-next-bout~.mhm-band .mhm-panels.mhm-strip figure.mhm-b-panel5{left:64.021%;top:27.184%;width:35.979%;aspect-ratio:35.979/27.589;clip-path:polygon(31.239% 0%,100% 12.285%,100% 100%,0% 84.873%)}
+.mhm-next-bout~.mhm-band .mhm-panels.mhm-strip figure.mhm-b-panel5::after{clip-path:polygon(evenodd,31.239% 0%,100% 12.285%,100% 100%,0% 84.873%,31.239% 0%,31.367% 2.584%,100% 14.846%,100% 97.446%,1.913% 82.608%,31.367% 2.584%,31.239% 0%)}
+.mhm-next-bout~.mhm-band .mhm-panels.mhm-strip figure.mhm-b-panel5 img[src*="/panel-5."]{left:-1.986%;top:-3.712%;width:103.041%;height:104.979%}
+/* No coming bout: the strip tucks behind the header and becomes a decorative band, so the page content moves up. The 20vw value and the panel positions below go together. */
+@media (min-width:782px){
+.home header.wp-block-template-part{position:relative;z-index:10}
+main>.mhm-band:first-child:not(.mhm-next-bout):has(.mhm-stage--b){margin-top:-20vw;clip-path:inset(20vw 0 0 0)}
+main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-panels.mhm-strip figure.mhm-b-panel3{left:0%;top:0%;width:50.64%;aspect-ratio:50.64/30.477;clip-path:polygon(0% 0%,100% 0%,71.112% 100%,0% 86.294%)}
+main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-panels.mhm-strip figure.mhm-b-panel3::after{clip-path:polygon(evenodd,0% 0%,100% 0%,71.112% 100%,0% 86.294%,0% 0%,0% 2.297%,98.57% 2.297%,71.018% 97.67%,0% 83.982%,0% 2.297%,0% 0%)}
+main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-panels.mhm-strip figure.mhm-b-panel3 img{left:0;top:65.623%;width:100%;height:34.377%;object-position:50% 85%}
+main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-panels.mhm-strip figure.mhm-b-panel3 img[src*="/panel-3."]{left:0%;top:3.016%;width:94%;height:99.491%}
+main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-panels.mhm-strip figure.mhm-b-panel4{left:35.935%;top:0%;width:44.355%;aspect-ratio:44.355/33.735;clip-path:polygon(32.972% 0%,100% 0%,63.492% 100%,0% 90.316%)}
+main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-panels.mhm-strip figure.mhm-b-panel4::after{clip-path:polygon(evenodd,32.972% 0%,100% 0%,63.492% 100%,0% 90.316%,32.972% 0%,33.09% 2.075%,98.367% 2.075%,63.386% 97.895%,1.552% 88.464%,33.09% 2.075%,32.972% 0%)}
+main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-panels.mhm-strip figure.mhm-b-panel4 img{left:0;top:59.285%;width:100%;height:40.715%}
+main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-panels.mhm-strip figure.mhm-b-panel4 img[src*="/panel-4."]{left:-19%;top:40.777%;width:124%;height:111.95%}
+main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-panels.mhm-strip figure.mhm-b-panel5{left:64.021%;top:0%;width:35.979%;aspect-ratio:35.979/37.9;clip-path:polygon(44.995% 0%,100% 0%,100% 100%,0% 88.988%)}
+main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-panels.mhm-strip figure.mhm-b-panel5::after{clip-path:polygon(evenodd,44.995% 0%,100% 0%,100% 100%,0% 88.988%,44.995% 0%,45.14% 1.847%,100% 1.847%,100% 98.141%,1.913% 87.339%,45.14% 1.847%,44.995% 0%)}
+main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-panels.mhm-strip figure.mhm-b-panel5 img{left:0;top:52.77%;width:100%;height:47.23%}
+main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-panels.mhm-strip figure.mhm-b-panel5 img[src*="/panel-5."]{left:-29.5%;top:41.623%;width:150%;height:111.247%}
+main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-b-copy{top:44%}
+main>.mhm-band:first-child:not(.mhm-next-bout) .mhm-stage--b .mhm-b-patch{top:39.5%}
+}
+/* MHM bout box and tilted buttons (Figma 623:1567) */
+.mhm-b-copy .wp-block-buttons .wp-block-button:nth-child(1){transform:rotate(3deg)}
+.mhm-b-copy .wp-block-buttons .wp-block-button:nth-child(2){transform:rotate(-3deg)}
+.mhm-b-copy .wp-block-buttons .wp-block-button:nth-child(1) .wp-block-button__link{background-color:var(--wp--preset--color--plum)}
+.mhm-stage .mhm-score__meta{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+@media (min-width:782px){
+.mhm-b-copy .wp-block-buttons{gap:1.39cqw;padding-block:.6cqw}
+.mhm-stage.mhm-stage--a .mhm-a-score{top:41.111%}
+.mhm-stage.mhm-stage--a .mhm-a-sticker{left:36.806%}
+.mhm-stage--a .mhm-score{box-sizing:border-box;height:29.861cqw;min-height:0;aspect-ratio:auto;padding:2.222cqw;overflow:hidden;justify-content:center;gap:1cqw}
+.mhm-stage .mhm-score.mhm-score .mhm-score__day{font-size:3.57cqw}
+.mhm-stage .mhm-score .mhm-score__num{font-size:29cqw}
+.mhm-stage .mhm-score .mhm-score__month{font-size:10.5cqw}
+.mhm-stage .mhm-score .mhm-score__stars{width:26cqw}
+.mhm-stage .mhm-score.mhm-score .mhm-score__meta{font-size:3.35cqw;-webkit-line-clamp:2;flex:none}
+.mhm-stage .mhm-score .wp-block-buttons{margin-top:0}
+.mhm-stage .mhm-score .wp-block-button__link{font-size:3.57cqw;line-height:1.2;padding:2cqw 4.5cqw}
+}
+@media (min-width:782px) and (max-width:1099px){
+.mhm-stage .mhm-score .mhm-score__stars{display:none}
+.mhm-stage .mhm-score.mhm-score .mhm-score__meta{font-size:max(.75rem,3.35cqw);-webkit-line-clamp:1}
+.mhm-stage .mhm-score.mhm-score .mhm-score__day{font-size:max(.6875rem,3.57cqw)}
+.mhm-stage .mhm-score .wp-block-button__link{font-size:max(.75rem,3.57cqw);padding:4px 12px}
+}
+/* MHM button hover */
+.mhm-b-copy .wp-block-buttons .wp-block-button .wp-block-button__link:is(:hover,:focus-visible){background-color:var(--wp--preset--color--brand-deep);color:var(--wp--preset--color--paper)}

@@ -325,7 +325,9 @@
 	},
 	"templateParts": [
 		{ "name": "header", "title": "Header", "area": "header" },
-		{ "name": "footer", "title": "Footer", "area": "footer" }
+		{ "name": "footer", "title": "Footer", "area": "footer" },
+		{ "name": "comic-strip-two-panels", "title": "Comic strip: two panels" },
+		{ "name": "comic-strip-three-panels", "title": "Comic strip: three panels" }
 	],
 	"customTemplates": [
 		{ "name": "page-no-title", "title": "Page with its own header (no title)", "postTypes": [ "page" ] }

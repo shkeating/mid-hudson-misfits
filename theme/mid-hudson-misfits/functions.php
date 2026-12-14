@@ -31,6 +31,20 @@ add_action( 'wp_enqueue_scripts', 'mhm_enqueue_assets' );
 add_action( 'enqueue_block_editor_assets', 'mhm_enqueue_assets' );
 
 /**
+ * Comic strips and home page styling. Loads after the layout stylesheet, which it builds on.
+ */
+function mhm_enqueue_comic() {
+	wp_enqueue_style(
+		'mhm-comic',
+		get_theme_file_uri( 'assets/css/comic.css' ),
+		array( 'mhm-layout' ),
+		(string) filemtime( get_theme_file_path( 'assets/css/comic.css' ) )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'mhm_enqueue_comic' );
+add_action( 'enqueue_block_editor_assets', 'mhm_enqueue_comic' );
+
+/**
  * Component styles, on the front end and inside the editor canvas.
  */
 function mhm_enqueue_components() {

@@ -20,11 +20,12 @@ Edit on staging or locally, commit to `main`, deploy to staging first. Do not us
 ## Home page build (from Jazmin's Figma, node 492:392)
 
 - `templates/front-page.html` stacks three patterns: `home-bout-hero`, `home-join`, `home-last-game`. Header, footer, logo and footer newsletter are template parts / patterns.
+- Comic strips are the template parts `comic-strip-two-panels` and `comic-strip-three-panels`; their shapes and borders are in `assets/css/comic.css`. Swap a photo with Replace on the image block, and set its focal point under Styles.
 - Layout lives in `assets/css/layout.css`. Desktop (782px and up): each section is a "stage" placed from the 1440px comp, in percentages, with type sized by container query units, so the collage scales as one piece. Mobile: the same pieces stack in one column with smaller tilts. Mobile sections below the hero are not designed yet; this is a reasoned reflow, to confirm with Jazmin.
 - Colours, fonts and shadows come from `theme.json`. CSS holds geometry only.
 - Components: block styles in `styles/blocks/` (shapes in `assets/css/components.css`) and patterns in the "Misfits components" category. Add each new one to `patterns/style-guide.php`.
 - Placeholder copy: home page image alt text. Replace with real content.
-- Next bout card and last bout recap: the `next-bout` and `last-bout` blocks in `inc/home-events.php`. They call the "Zeffy latest campaign shortcode" snippet (Code Snippets plugin), which picks the events and matches YouTube recordings; `MHM_ZEFFY_API_KEY` stays in `wp-config.php`. Keep that snippet active. With no upcoming event the whole next bout section is hidden (the group with the class `mhm-next-bout`); the last event title shows in the pink box, and with no past event it reads "Our last game!" over the theme photo.
+- Next bout card and last bout recap: the `next-bout` and `last-bout` blocks in `inc/home-events.php`. They call the "Zeffy latest campaign shortcode" snippet (Code Snippets plugin), which picks the events and matches YouTube recordings; `MHM_ZEFFY_API_KEY` stays in `wp-config.php`. Keep that snippet active. With no upcoming event the whole next bout section is hidden (the group with the class `mhm-next-bout`); the pink box reads "Latest bout replay" or "Latest scrimmage replay" (without "replay" if there is no recording), and with no past event "Latest bout" over the theme photo.
 - Newsletter signup is the league's Zeffy form in the footer.
 - The menu lives in `mhm_menu_blocks()` in `functions.php`. A page appears in the menu once published.
 - Pages that bring their own header use the "Page with its own header (no title)" template.
