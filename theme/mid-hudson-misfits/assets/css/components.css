@@ -5,7 +5,7 @@
  */
 
 /* Page header with a slanted bottom edge */
-.wp-block-cover.is-style-header-slanted{clip-path:polygon(0 0,100% 0,100% 90%,0 100%)}
+.wp-block-cover.is-style-header-slanted{clip-path:polygon(0 0,100% 0,100% max(90%,calc(100% - 48px)),0 100%)}
 
 /* Page header with a zigzag bottom edge */
 .wp-block-cover.is-style-header-zigzag{padding-bottom:90px}
@@ -155,9 +155,9 @@ main .wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-i
 
 /* Page header with two logos: on small screens the title leads and the logos sit small, side by side. */
 @media (max-width:781px){
-main .wp-block-cover .wp-block-group.is-layout-flex:has(>.wp-block-group~.wp-block-group){display:grid;grid-template-columns:repeat(2,minmax(0,130px));justify-content:center;align-items:center;gap:16px 24px}
-main .wp-block-cover .wp-block-group.is-layout-flex:has(>.wp-block-group~.wp-block-group)>h1{order:-1;grid-column:1/-1;margin:0;text-align:center}
-main .wp-block-cover .wp-block-group.is-layout-flex:has(>.wp-block-group~.wp-block-group) figure{margin:0}
-main .wp-block-cover .wp-block-group.is-layout-flex:has(>.wp-block-group~.wp-block-group) img{width:100%!important;height:auto!important}
-main .wp-block-cover:has(.wp-block-group.is-layout-flex>.wp-block-group~.wp-block-group){min-height:0!important;padding-block:24px 36px}
+main .wp-block-cover .wp-block-group.is-layout-flex:has(>.wp-block-group~h1~.wp-block-group){display:grid;grid-template-columns:repeat(2,minmax(0,130px));justify-content:center;align-items:center;gap:16px 24px}
+main .wp-block-cover .wp-block-group.is-layout-flex:has(>.wp-block-group~h1~.wp-block-group)>h1{order:-1;grid-column:1/-1;margin:0;text-align:center}
+main .wp-block-cover .wp-block-group.is-layout-flex:has(>.wp-block-group~h1~.wp-block-group) figure{margin:0}
+main .wp-block-cover .wp-block-group.is-layout-flex:has(>.wp-block-group~h1~.wp-block-group) img{width:100%!important;height:auto!important}
+main .wp-block-cover:has(.wp-block-group.is-layout-flex>.wp-block-group~h1~.wp-block-group){min-height:0!important;padding-block:24px 36px}
 }
