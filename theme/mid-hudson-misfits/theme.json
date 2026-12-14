@@ -330,6 +330,7 @@
 		{ "name": "comic-strip-three-panels", "title": "Comic strip: three panels" }
 	],
 	"customTemplates": [
-		{ "name": "page-no-title", "title": "Page with its own header (no title)", "postTypes": [ "page" ] }
+		{ "name": "page-no-title", "title": "Page with its own header (no title)", "postTypes": [ "page" ] },
+		{ "name": "page-skater-header", "title": "Page with skater header", "postTypes": [ "page" ] }
 	]
 }

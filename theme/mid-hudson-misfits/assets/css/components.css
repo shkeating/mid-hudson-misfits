@@ -130,18 +130,18 @@ html{scroll-padding-top:0}
 .mhm-header .wp-block-search.wp-block-search__button-only,
 .mhm-header .wp-block-search.wp-block-search__button-only .wp-block-search__inside-wrapper{overflow:visible}
 
-/* ---------- Page header with a skater breaking out (About page, Figma 623:1628) ---------- */
-/* Markup: group.mhm-hero-skater holding a slanted cover (page title) and an image block. */
+/* ---------- Page header with a skater breaking out (Figma 623:1628) ---------- */
+/* Used by the "Page with skater header" template: page title on the band, featured image as the skater. */
 .mhm-hero-skater{margin:0}
 .mhm-hero-skater>.wp-block-cover{margin:0;min-height:36.2vw;align-items:flex-start;padding:9vw 16px 0;clip-path:polygon(0 0,100% 0,100% 90.4%,0 100%)}
 .mhm-hero-skater h1{margin:0;text-align:center;text-transform:uppercase;font-size:clamp(2.75rem,8.33vw,10rem);line-height:1}
-.mhm-hero-skater>.wp-block-image{position:relative;z-index:2;width:42.7vw;margin:-20.2vw 0 0 9.3vw}
-.mhm-hero-skater>.wp-block-image img{display:block;width:100%;height:auto}
+.mhm-hero-skater>.wp-block-post-featured-image{position:relative;z-index:2;width:42.7vw;margin:-20.2vw 0 0 9.3vw}
+.mhm-hero-skater>.wp-block-post-featured-image img{display:block;width:100%;height:auto}
 /* The introduction that follows sits beside the skater. */
 @media (min-width:782px){
-main .mhm-hero-skater+.mhm-hero-intro{position:relative;z-index:1;margin:-18vw 7vw 0 55vw}
+main .mhm-hero-skater:has(>.wp-block-post-featured-image)+.wp-block-post-content>.mhm-hero-intro:first-child{position:relative;z-index:1;margin:-18vw 7vw 0 55vw}
 }
 @media (max-width:781px){
 .mhm-hero-skater>.wp-block-cover{min-height:62vw;padding-top:11vw}
-.mhm-hero-skater>.wp-block-image{width:84vw;margin:-20vw auto 0}
+.mhm-hero-skater>.wp-block-post-featured-image{width:84vw;margin:-20vw auto 0}
 }
