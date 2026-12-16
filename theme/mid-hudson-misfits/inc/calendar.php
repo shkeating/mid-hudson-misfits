@@ -147,6 +147,29 @@ function mhm_calendar_subscribe_url( array $calendar ) {
 	return $id ? 'https://calendar.google.com/calendar/render?cid=' . rawurlencode( $id ) : '';
 }
 
+/**
+ * Web addresses in an event description, which may be plain text or HTML.
+ *
+ * @param string $text    Description.
+ * @param array  $already Addresses the card links to elsewhere.
+ * @return string[] At most three.
+ */
+function mhm_description_links( $text, array $already = array() ) {
+	preg_match_all( '#https://[^\s<>"\']+#i', html_entity_decode( (string) $text, ENT_QUOTES | ENT_HTML5 ), $found );
+	$links = array();
+	foreach ( $found[0] as $url ) {
+		$url = rtrim( $url, '.,;:!?)]' );
+		// Google Calendar wraps some links in a redirect; go straight there.
+		if ( preg_match( '#^https://www\.google\.com/url\?(?:[^\#]*&)?q=([^&]+)#', $url, $wrapped ) ) {
+			$url = rawurldecode( $wrapped[1] );
+		}
+		if ( 0 === strpos( $url, 'https://' ) && ! in_array( $url, $already, true ) ) {
+			$links[ $url ] = $url;
+		}
+	}
+	return array_slice( array_values( $links ), 0, 3 );
+}
+
 /** Render the block: our calendars first, then other leagues'. */
 function mhm_render_calendar( $attrs ) {
 	$calendars = mhm_visible_calendars();
@@ -252,6 +275,7 @@ function mhm_render_calendar_section( $group, $title, array $calendars, $days ) 
 	}
 
 	$month = '';
+	$used  = array();
 	foreach ( $rows as $row ) {
 		$heading = wp_date( 'F Y', $row['start'], $tz );
 		if ( $heading !== $month ) {
@@ -283,11 +307,31 @@ function mhm_render_calendar_section( $group, $title, array $calendars, $days ) 
 		} elseif ( '' !== trim( $row['place'] ) ) {
 			$place = esc_html( $row['place'] );
 		}
+		// Team events: links from the description, each named after its event and date.
+		$details = '';
+		if ( 'team' === $row['key'] ) {
+			$links = mhm_description_links( $row['details'], array( trim( $row['place'] ), $row['url'] ) );
+			$date  = wp_date( 'F j', $row['start'], $tz ) . ( $row['all_day'] ? '' : ' at ' . wp_date( 'g:ia', $row['start'], $tz ) );
+			foreach ( $links as $url ) {
+				$name = sprintf( 'Details for %1$s, %2$s', $row['title'], $date );
+				if ( count( $links ) > 1 ) {
+					$name .= ' (' . preg_replace( '#^www\.#', '', (string) wp_parse_url( $url, PHP_URL_HOST ) ) . ')';
+				}
+				// Two links to one site still need different names.
+				if ( isset( $used[ $name ] ) ) {
+					$name .= ', link ' . ( ++$used[ $name ] );
+				} else {
+					$used[ $name ] = 1;
+				}
+				$details .= '<p class="mhm-event-row__meta"><a href="' . esc_url( $url ) . '">' . esc_html( $name ) . '</a></p>';
+			}
+		}
 		$html .= '<li class="mhm-event-row" data-calendar="' . esc_attr( $row['key'] ) . '" style="' . esc_attr( mhm_source_style( $row['color'] ) ) . '">'
 			. mhm_event_date( $row['start'], $tz, $row['all_day'] )
 			. '<div class="mhm-event-row__text"><h4 class="mhm-event-row__title">' . $name . '</h4>'
 			. '<p class="mhm-event-row__meta">' . esc_html( $when ) . '</p>'
 			. ( $place ? '<p class="mhm-event-row__meta">' . $place . '</p>' : '' )
+			. $details
 			. mhm_source_tag( $row['calendar'], $row['color'] ) . '</div></li>';
 	}
 	$html .= $month ? '</ul></section>' : '';

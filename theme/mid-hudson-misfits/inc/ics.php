@@ -51,7 +51,7 @@ function mhm_ics_parse( $text, DateTimeZone $site ) {
 			--$nested;
 		} elseif ( null !== $event && ! $nested && preg_match( '/^([A-Z-]+)((?:;[^=;:]+=(?:"[^"]*"|[^;:]*))*):(.*)$/', $line, $m ) ) {
 			list( , $name, $params, $value ) = $m;
-			if ( in_array( $name, array( 'SUMMARY', 'LOCATION', 'UID', 'URL', 'STATUS', 'RRULE' ), true ) ) {
+			if ( in_array( $name, array( 'SUMMARY', 'DESCRIPTION', 'LOCATION', 'UID', 'URL', 'STATUS', 'RRULE' ), true ) ) {
 				$event[ strtolower( $name ) ] = strtr( $value, array( '\\\\' => '\\', '\\n' => ' ', '\\N' => ' ', '\\,' => ',', '\;' => ';' ) );
 			} elseif ( 'EXDATE' === $name ) {
 				foreach ( explode( ',', $value ) as $one ) {
@@ -229,6 +229,7 @@ function mhm_ics_events( $text, DateTimeImmutable $from, DateTimeImmutable $to, 
 			$rows[] = array(
 				'title'   => $event['summary'] ?? '',
 				'place'   => $event['location'] ?? '',
+				'details' => $event['description'] ?? '',
 				'url'     => $event['url'] ?? '',
 				'start'   => $stamp,
 				'end'     => $stamp + $length,
