@@ -201,3 +201,9 @@ h1.wp-block-post-title { font-size: var(--wp--preset--font-size--h-1); }
 }
 .mhm-calendar .mhm-event-row { flex-wrap: nowrap; align-items: flex-start; border-color: var(--mhm-source); box-shadow: 6px 6px 0 0 var(--mhm-source); overflow-wrap: anywhere; }
 .mhm-calendar .mhm-event-row[hidden] { display: none; }
+.mhm-calendar .mhm-event-row .wp-block-buttons { display: flex; flex-direction: column; align-items: stretch; align-self: center; gap: 0.75rem; }
+@media (max-width: 600px) {
+	.mhm-calendar .mhm-event-row { flex-wrap: wrap; }
+	.mhm-calendar .mhm-event-row__text { flex-basis: calc(100% - 5rem); }
+	.mhm-calendar .mhm-event-row .wp-block-buttons { flex-basis: 100%; }
+}
