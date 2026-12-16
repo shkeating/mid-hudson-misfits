@@ -45,7 +45,7 @@ function mhm_leagues() {
 		'bux-mont' => array( 'Bux-Mont Roller Derby', 'Hatfield, PA', 'https://buxmontrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/buxmontrollerderby/', 'Facebook' => 'https://www.facebook.com/BuxMontRollerDerby', 'TikTok' => 'https://www.tiktok.com/@buxmont.roller.derby' ), '', true ),
 		'lehigh-valley' => array( 'Lehigh Valley Roller Derby', 'Bethlehem, PA', 'https://www.lehighvalleyrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/lv_roller_derby/', 'Facebook' => 'https://www.facebook.com/LehighValleyRollerDerby' ), '', true ),
 		'philly' => array( 'Philly Roller Derby', 'Philadelphia, PA', 'https://phillyrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/phillyrollerderby/', 'Facebook' => 'https://www.facebook.com/phillyrollerderby' ), 'PRD Juniors', true ),
-		'wilkes-barre-scranton' => array( 'Wilkes-Barre Scranton Roller Derby', 'Wilkes-Barre, PA', 'https://wftda.org/leagues/wilkes-barre-scranton', array( 'Facebook' => 'https://www.facebook.com/rollerradicals' ), '', true ),
+		'wilkes-barre-scranton' => array( 'Wilkes-Barre Scranton Roller Derby', 'Wilkes-Barre, PA', 'https://wbsrollerderby.com/', array( 'Facebook' => 'https://www.facebook.com/rollerradicals' ), '', true ),
 	);
 }
 
