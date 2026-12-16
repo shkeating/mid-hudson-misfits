@@ -12,7 +12,9 @@ document.querySelectorAll( '.mhm-league-directory' ).forEach( ( directory ) => {
 		leagues.forEach( ( league ) => {
 			league.hidden = ! [ 'state', 'association', 'juniors' ].every( ( name ) => {
 				const wanted = chosen.getAll( name );
-				return ! wanted.length || wanted.includes( league.dataset[ name ] );
+				// A league can belong to more than one association.
+				const has = name === 'association' ? league.dataset.association.split( ' ' ) : [ league.dataset[ name ] ];
+				return ! wanted.length || has.some( ( value ) => wanted.includes( value ) );
 			} );
 			count += league.hidden ? 0 : 1;
 		} );
