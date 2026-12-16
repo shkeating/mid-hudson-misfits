@@ -52,7 +52,8 @@ function mhm_ics_parse( $text, DateTimeZone $site ) {
 		} elseif ( null !== $event && ! $nested && preg_match( '/^([A-Z-]+)((?:;[^=;:]+=(?:"[^"]*"|[^;:]*))*):(.*)$/', $line, $m ) ) {
 			list( , $name, $params, $value ) = $m;
 			if ( in_array( $name, array( 'SUMMARY', 'DESCRIPTION', 'LOCATION', 'UID', 'URL', 'STATUS', 'RRULE' ), true ) ) {
-				$event[ strtolower( $name ) ] = strtr( $value, array( '\\\\' => '\\', '\\n' => ' ', '\\N' => ' ', '\\,' => ',', '\;' => ';' ) );
+				$break = 'DESCRIPTION' === $name ? "\n" : ' ';
+				$event[ strtolower( $name ) ] = strtr( $value, array( '\\\\' => '\\', '\\n' => $break, '\\N' => $break, '\\,' => ',', '\;' => ';' ) );
 			} elseif ( 'EXDATE' === $name ) {
 				foreach ( explode( ',', $value ) as $one ) {
 					$date = mhm_ics_date( $one, $params, $site );
