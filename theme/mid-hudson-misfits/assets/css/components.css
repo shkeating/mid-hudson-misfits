@@ -192,15 +192,16 @@ ul.mhm-leagues { display: grid; grid-template-columns: repeat(auto-fill, minmax(
 .mhm-league-clear { margin: 0 0 0.75rem; }
 .mhm-league-clear .wp-element-button { font-size: var(--wp--preset--font-size--label); padding: 10px 14px; cursor: pointer; }
 
-/* Toggletip: a round info button, with its explanation below it when open. */
-.mhm-toggletip__button { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 1px solid var(--wp--preset--color--grey); border-radius: 50%; background: transparent; color: inherit; font: 700 0.9375rem/1 var(--wp--preset--font-family--dm-sans); cursor: pointer; }
+/* Toggletip: a small round info button, with its explanation below it when open. */
+.mhm-toggletip__button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; padding: 0; border: 1px solid var(--wp--preset--color--grey); border-radius: 50%; background: transparent; color: inherit; font: 700 0.75rem/1 var(--wp--preset--font-family--dm-sans); cursor: pointer; }
 .mhm-toggletip__button[hidden] { display: none; }
 .mhm-toggletip__button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .mhm-toggletip__button[aria-expanded="true"] { background: var(--wp--preset--color--brand-soft); border-color: var(--wp--preset--color--brand-soft); color: #000; }
-.mhm-toggletip__bubble:not(:empty) { margin: 0.375rem 0 0.5rem; padding: 0.5rem 0.75rem; border: 1px solid var(--wp--preset--color--grey); border-radius: 6px; font-size: 0.8125rem; line-height: 1.4; }
-/* In a filter set the button sits level with the set's name, outside the name itself. */
-.mhm-calendar__filters:has(.mhm-toggletip) { position: relative; }
-.mhm-calendar__filters .mhm-toggletip__button:not([hidden]) { position: absolute; top: -0.3rem; right: 0; }
+.mhm-toggletip__bubble:not(:empty) { margin: 0.25rem 0 0.375rem; padding: 0.375rem 0.5rem; border: 1px solid var(--wp--preset--color--grey); border-radius: 6px; font-size: 0.75rem; line-height: 1.35; }
+/* Beside a checkbox the button follows the label, and the explanation takes the next line. */
+.mhm-filter-option { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.5rem; }
+.mhm-filter-option .mhm-toggletip { display: contents; }
+.mhm-filter-option .mhm-toggletip__bubble:not(:empty) { flex-basis: 100%; }
 
 /* ---------- Combined calendar ---------- */
 /* Rows are the event row component above; border and shadow take the calendar's colour. */

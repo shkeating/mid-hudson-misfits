@@ -185,14 +185,16 @@ function mhm_league_state( $town ) {
 	return preg_match( '/, ([A-Z]{2})\b/', $town, $found ) ? ( $names[ $found[1] ] ?? $found[1] ) : 'Elsewhere';
 }
 
-/** One set of filter checkboxes. Each option is a value, its label and how many leagues match. */
-function mhm_league_filter( $name, $legend, array $options, $note = '', $tip = '' ) {
+/** One set of filter checkboxes. Each option is a value, its label, how many leagues match and, optionally, a toggletip. */
+function mhm_league_filter( $name, $legend, array $options ) {
 	$boxes = '';
-	foreach ( $options as list( $value, $label, $count ) ) {
-		$boxes .= '<label><input type="checkbox" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '"> <span>' . esc_html( $label ) . ' (' . (int) $count . ')</span></label>';
+	foreach ( $options as $option ) {
+		list( $value, $label, $count ) = $option;
+		// The toggletip sits outside the label, so pressing it never ticks the box.
+		$boxes .= '<div class="mhm-filter-option"><label><input type="checkbox" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '"> <span>' . esc_html( $label ) . ' (' . (int) $count . ')</span></label>'
+			. ( $option[3] ?? '' ) . '</div>';
 	}
-	return '<fieldset class="mhm-calendar__filters"><legend>' . esc_html( $legend ) . '</legend>' . $tip . $boxes
-		. ( $note ? '<p class="mhm-calendar__note">' . esc_html( $note ) . '</p>' : '' ) . '</fieldset>';
+	return '<fieldset class="mhm-calendar__filters"><legend>' . esc_html( $legend ) . '</legend>' . $boxes . '</fieldset>';
 }
 
 /** Every league and junior team, by state, with logo and links, and filters beside them. */
@@ -270,14 +272,25 @@ function mhm_render_league_directory() {
 			__( 'Ruleset', 'mid-hudson-misfits' ),
 			array(
 				array( 'wftda', __( 'WFTDA', 'mid-hudson-misfits' ), $rule_counts['wftda'] ),
-				array( 'iorda', __( 'IORDA', 'mid-hudson-misfits' ), $rule_counts['iorda'] ),
+				array(
+					'iorda',
+					__( 'IORDA', 'mid-hudson-misfits' ),
+					$rule_counts['iorda'],
+					mhm_toggletip(
+						__( 'About IORDA', 'mid-hudson-misfits' ),
+						__( 'Formerly MRDA. Open gender, plays WFTDA rules, so the WFTDA filter includes these teams.', 'mid-hudson-misfits' )
+					),
+				),
 				array( 'usars', __( 'USARS', 'mid-hudson-misfits' ), $rule_counts['usars'] ),
-				array( 'jrda', __( 'JRDA (juniors)', 'mid-hudson-misfits' ), $rule_counts['jrda'] ),
-			),
-			__( 'Juniors play JRDA rules. Only junior programs we could confirm are listed, so ask a league if you don’t see one.', 'mid-hudson-misfits' ),
-			mhm_toggletip(
-				__( 'About rulesets', 'mid-hudson-misfits' ),
-				__( 'WFTDA and IORDA (formerly the Men’s Roller Derby Association) are separate organizations that play by the same rules, so the WFTDA filter includes IORDA teams. IORDA leagues are open gender. WFTDA membership is for skaters of marginalized genders, including trans, intersex and gender expansive skaters.', 'mid-hudson-misfits' )
+				array(
+					'jrda',
+					__( 'JRDA', 'mid-hudson-misfits' ),
+					$rule_counts['jrda'],
+					mhm_toggletip(
+						__( 'About JRDA', 'mid-hudson-misfits' ),
+						__( 'Juniors play JRDA rules. Only junior programs we could confirm are listed, so ask a league if you don’t see one.', 'mid-hudson-misfits' )
+					),
+				),
 			)
 		);
 
