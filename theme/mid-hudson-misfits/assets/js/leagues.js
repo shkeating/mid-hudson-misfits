@@ -2,6 +2,31 @@
  * Filter the league directory. Within a set, any ticked box matches; across sets, all must.
  * Nothing changes until "Apply filters" or "Clear filters" is pressed.
  */
+const STATE_CODES = {
+	Connecticut: 'CT',
+	Massachusetts: 'MA',
+	'New Hampshire': 'NH',
+	'New Jersey': 'NJ',
+	'New York': 'NY',
+	Pennsylvania: 'PA',
+	'Rhode Island': 'RI',
+	Vermont: 'VT',
+};
+const list = new Intl.ListFormat( 'en-US', { type: 'conjunction' } );
+
+// "43 teams", or "Showing 3 teams in NY and NJ using the USARS ruleset."
+const describe = ( count, states, rulesets ) => {
+	const teams = `${ count } ${ count === 1 ? 'team' : 'teams' }`;
+	if ( ! states.length && ! rulesets.length ) {
+		return teams;
+	}
+	const where = states.length ? ` in ${ list.format( states.map( ( state ) => STATE_CODES[ state ] ?? state ) ) }` : '';
+	const rules = rulesets.length
+		? ` using the ${ list.format( rulesets.map( ( ruleset ) => ruleset.toUpperCase() ) ) } ${ rulesets.length === 1 ? 'ruleset' : 'rulesets' }`
+		: '';
+	return `Showing ${ teams }${ where }${ rules }.`;
+};
+
 document.querySelectorAll( '.mhm-league-directory' ).forEach( ( directory ) => {
 	const sidebar = directory.querySelector( '.mhm-calendar-sidebar' );
 	const form = sidebar.querySelector( 'form' );
@@ -24,7 +49,7 @@ document.querySelectorAll( '.mhm-league-directory' ).forEach( ( directory ) => {
 		directory.querySelectorAll( '.mhm-league-state' ).forEach( ( state ) => {
 			state.hidden = ! state.querySelector( '.mhm-league:not([hidden])' );
 		} );
-		const message = count === leagues.length ? `${ count } teams` : `Showing ${ count } of ${ leagues.length } teams`;
+		const message = describe( count, chosen.getAll( 'state' ), chosen.getAll( 'ruleset' ) );
 		if ( onLoad ) {
 			// Nobody has pressed anything, so leave the live region alone unless it is wrong.
 			if ( status.textContent !== message ) {
