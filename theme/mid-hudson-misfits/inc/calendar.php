@@ -57,7 +57,7 @@ function mhm_stave_calendars() {
 		'dirty-jersey'              => array( 'Dirty Jersey Roller Derby', 'mediumpurple', 'Hazlet, NJ' ),
 		'jersey-shore-roller-derby' => array( 'Jersey Shore Roller Derby', 'deepskyblue', 'Toms River, NJ' ),
 		'ithaca-roller-derby'       => array( 'Ithaca Roller Derby', 'goldenrod', 'Ithaca, NY' ),
-		'Black-Diamond-Rollers'     => array( 'Black Diamond Rollers', 'silver', 'Troy, PA and Elmira, NY' ),
+		'Black-Diamond-Rollers'     => array( 'Black Diamond Rollers', 'silver', 'Elmira, NY and Troy, PA' ),
 	);
 	// Stave slug to the league's key in mhm_leagues(), for its logo.
 	$keys      = array( 'hudson-valley-horrors' => 'hudson-valley-horrors', 'ctrollerderby' => 'connecticut', 'gotham' => 'gotham', 'garden-state-roller-derby' => 'garden-state', 'dirty-jersey' => 'dirty-jersey', 'jersey-shore-roller-derby' => 'jersey-shore', 'ithaca-roller-derby' => 'ithaca', 'Black-Diamond-Rollers' => 'black-diamond' );
