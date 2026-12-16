@@ -5,10 +5,10 @@ document.querySelectorAll( '.mhm-calendar' ).forEach( ( calendar ) => {
 	const events = [ ...calendar.querySelectorAll( '[data-calendar]' ) ];
 	const empty = calendar.querySelector( '.mhm-calendar__empty' );
 	const status = calendar.querySelector( '[role="status"]' );
-	const key = 'mhm-hidden-calendars';
-	let hidden = [];
+	const key = 'mhm-calendar-choices';
+	let choices = {};
 	try {
-		hidden = JSON.parse( localStorage.getItem( key ) ) || [];
+		choices = JSON.parse( localStorage.getItem( key ) ) || {};
 	} catch ( e ) {}
 
 	const update = () => {
@@ -25,12 +25,13 @@ document.querySelectorAll( '.mhm-calendar' ).forEach( ( calendar ) => {
 	};
 
 	boxes.forEach( ( box ) => {
-		box.checked = ! hidden.includes( box.value );
+		box.checked = choices[ box.value ] ?? box.defaultChecked;
 		box.addEventListener( 'change', () => {
 			const count = update();
 			status.textContent = count === 1 ? '1 event shown' : `${ count } events shown`;
+			choices[ box.value ] = box.checked;
 			try {
-				localStorage.setItem( key, JSON.stringify( boxes.filter( ( b ) => ! b.checked ).map( ( b ) => b.value ) ) );
+				localStorage.setItem( key, JSON.stringify( choices ) );
 			} catch ( e ) {}
 		} );
 	} );

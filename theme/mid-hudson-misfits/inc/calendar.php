@@ -17,11 +17,11 @@
  *       'google_id' => '...@group.calendar.google.com',
  *       'roles'     => array( 'coach', 'board_member' ),
  *     ),
- *     'stave'    => array(
- *       'label' => 'Other leagues (Stave)',
- *       'ics'   => 'https://stave.app/_/ctrollerderby/calendar/',
- *     ),
  *   ) );
+ *
+ * Public Stave calendars for nearby leagues are built in (see
+ * mhm_stave_calendars()) and start unchecked. An entry in MHM_CALENDARS with
+ * the same key replaces the built-in one.
  *
  * A calendar with "roles" is only shown to logged-in people with one of those
  * roles, and to administrators. A private Google address with no roles set is
@@ -38,14 +38,37 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once get_theme_file_path( 'inc/ics.php' );
 
+/** Public Stave calendars: ours, then leagues within about three hours' drive of Accord. */
+function mhm_stave_calendars() {
+	$leagues = array(
+		'mid-hudson-misfits'          => 'Mid-Hudson Misfits',
+		'hudson-valley-horrors'       => 'Hudson Valley Horrors',
+		'ctrollerderby'               => 'Connecticut Roller Derby',
+		'gotham'                      => 'Gotham Roller Derby',
+		'garden-state-roller-derby'   => 'Garden State Roller Derby',
+		'dirty-jersey'                => 'Dirty Jersey Roller Derby',
+		'jersey-shore-roller-derby'   => 'Jersey Shore Roller Derby',
+		'ithaca-roller-derby'         => 'Ithaca Roller Derby',
+		'Black-Diamond-Rollers'       => 'Black Diamond Rollers',
+	);
+	$calendars = array();
+	foreach ( $leagues as $slug => $name ) {
+		$calendars[ sanitize_key( $slug ) ] = array(
+			'label' => $name . ' (Stave)',
+			'ics'   => 'https://stave.app/_/' . $slug . '/calendar/',
+			// Our own shows by default; other leagues are opt-in.
+			'off'   => 'mid-hudson-misfits' !== $slug,
+		);
+	}
+	return $calendars;
+}
+
 /** Calendars the current visitor may see. */
 function mhm_visible_calendars() {
-	if ( ! defined( 'MHM_CALENDARS' ) || ! is_array( MHM_CALENDARS ) ) {
-		return array();
-	}
+	$own = defined( 'MHM_CALENDARS' ) && is_array( MHM_CALENDARS ) ? MHM_CALENDARS : array();
 	$mine    = (array) wp_get_current_user()->roles;
 	$visible = array();
-	foreach ( MHM_CALENDARS as $key => $calendar ) {
+	foreach ( array_merge( mhm_stave_calendars(), $own ) as $key => $calendar ) {
 		if ( empty( $calendar['ics'] ) || empty( $calendar['label'] ) ) {
 			continue;
 		}
@@ -66,7 +89,7 @@ function mhm_calendar_fetch( $url ) {
 	if ( false !== $cached ) {
 		return '' === $cached ? null : $cached;
 	}
-	$response = wp_safe_remote_get( $url, array( 'timeout' => 8 ) );
+	$response = wp_safe_remote_get( $url, array( 'timeout' => 5 ) );
 	$body     = 200 === wp_remote_retrieve_response_code( $response ) ? wp_remote_retrieve_body( $response ) : '';
 	if ( false === strpos( $body, 'BEGIN:VCALENDAR' ) ) {
 		$body = '';
@@ -90,7 +113,7 @@ function mhm_render_calendar( $attrs ) {
 	$calendars = mhm_visible_calendars();
 	if ( ! $calendars ) {
 		return wp_is_serving_rest_request()
-			? '<p class="mhm-event-empty">' . esc_html__( 'No calendars are set up. Add MHM_CALENDARS to wp-config.php.', 'mid-hudson-misfits' ) . '</p>'
+			? '<p class="mhm-event-empty">' . esc_html__( 'No calendars to show.', 'mid-hudson-misfits' ) . '</p>'
 			: '';
 	}
 
@@ -132,7 +155,7 @@ function mhm_render_calendar( $attrs ) {
 	$html = '<div class="mhm-calendar"><fieldset class="mhm-calendar__filters" hidden><legend>'
 		. esc_html__( 'Show calendars', 'mid-hudson-misfits' ) . '</legend>';
 	foreach ( $calendars as $key => $calendar ) {
-		$html .= '<label><input type="checkbox" value="' . esc_attr( $key ) . '" checked> ' . esc_html( $calendar['label'] ) . '</label>';
+		$html .= '<label><input type="checkbox" value="' . esc_attr( $key ) . '"' . ( empty( $calendar['off'] ) ? ' checked' : '' ) . '> ' . esc_html( $calendar['label'] ) . '</label>';
 	}
 	$html .= '</fieldset><p class="mhm-sr" role="status"></p>';
 
