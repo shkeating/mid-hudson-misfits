@@ -200,6 +200,7 @@ h1.wp-block-post-title { font-size: var(--wp--preset--font-size--h-1); }
 .mhm-area { display: block; font-size: 0.8125rem; color: var(--wp--preset--color--grey); }
 .mhm-event-row__sources > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .mhm-event-row__sources .mhm-area { display: inline; }
+.mhm-calendar__state { margin: 0.75rem 0 0; font-weight: 700; }
 .mhm-calendar__jump { margin: 0 0 0.75rem; }
 .mhm-subscribe { margin-top: 4rem; scroll-margin-top: 9rem; border: 3px solid var(--wp--preset--color--brand); border-radius: 6px; background: var(--wp--preset--color--ink-soft); padding: 1.5rem; }
 .mhm-subscribe h2 { margin-top: 0; font-size: var(--wp--preset--font-size--h-3); letter-spacing: 3px; }

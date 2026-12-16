@@ -235,6 +235,31 @@ function mhm_calendar_area( array $calendar ) {
 	return empty( $calendar['area'] ) ? '' : '<span class="mhm-area">' . esc_html( $calendar['area'] ) . '</span>';
 }
 
+/** The state a league is listed under, from the first ", XX" in its area. */
+function mhm_calendar_state( array $calendar ) {
+	$names = array(
+		'NY' => 'New York',
+		'CT' => 'Connecticut',
+		'MA' => 'Massachusetts',
+		'NJ' => 'New Jersey',
+		'PA' => 'Pennsylvania',
+	);
+	return preg_match( '/, ([A-Z]{2})\b/', $calendar['area'] ?? '', $found ) ? ( $names[ $found[1] ] ?? $found[1] ) : 'Elsewhere';
+}
+
+/** Leagues by state, then name. Those with no area go last. */
+function mhm_sort_by_state( array $calendars ) {
+	uasort(
+		$calendars,
+		static function ( $a, $b ) {
+			$one = mhm_calendar_state( $a );
+			$two = mhm_calendar_state( $b );
+			return array( 'Elsewhere' === $one, $one, $a['label'] ) <=> array( 'Elsewhere' === $two, $two, $b['label'] );
+		}
+	);
+	return $calendars;
+}
+
 /**
  * One place to subscribe: what the buttons do, then a button for each calendar.
  *
@@ -294,6 +319,9 @@ function mhm_render_calendar( $attrs ) {
 			: '';
 	}
 
+	if ( 'others' === $only ) {
+		$calendars = mhm_sort_by_state( $calendars );
+	}
 	$groups = array( $only => $calendars );
 
 	wp_enqueue_script(
@@ -314,9 +342,18 @@ function mhm_render_calendar( $attrs ) {
 	$lists   = '';
 	foreach ( array_filter( $groups ) as $group => $members ) {
 		$boxes = '';
+		$state = '';
 		foreach ( $members as $key => $calendar ) {
+			// Other leagues are listed under their state.
+			if ( 'others' === $group && mhm_calendar_state( $calendar ) !== $state ) {
+				$state_id = wp_unique_id( 'mhm-calendar-state-' );
+				$boxes   .= ( $state ? '</div>' : '' );
+				$state    = mhm_calendar_state( $calendar );
+				$boxes   .= '<div role="group" aria-labelledby="' . esc_attr( $state_id ) . '"><p class="mhm-calendar__state" id="' . esc_attr( $state_id ) . '">' . esc_html( $state ) . '</p>';
+			}
 			$boxes .= '<label style="' . esc_attr( mhm_source_style( $calendar['color'] ) ) . '"><input type="checkbox" value="' . esc_attr( $key ) . '"' . ( empty( $calendar['off'] ) ? ' checked' : '' ) . '> <span>' . esc_html( $calendar['label'] ) . mhm_calendar_area( $calendar ) . '</span></label>';
 		}
+		$boxes   .= $state ? '</div>' : '';
 		$filters .= '<fieldset class="mhm-calendar__filters" data-group="' . esc_attr( $group ) . '">';
 		if ( 'others' === $group ) {
 			// One checkbox for all of them, and a button that opens the list to pick from.
