@@ -20,7 +20,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Name, town, website, social links, junior program, and adult ruleset if not WFTDA. */
+/** Name, town, website, social links, junior program, and ruleset if not WFTDA
+ * ('jrda' for a league that is juniors only). */
 function mhm_leagues() {
 	return array(
 		'albany-all-stars' => array( 'Albany All Stars', 'Albany, NY', 'https://albanyallstars.com/', array( 'Instagram' => 'https://www.instagram.com/albanyallstars/', 'Facebook' => 'https://www.facebook.com/AlbanyAllStars', 'TikTok' => 'https://www.tiktok.com/@albanyallstars', 'YouTube' => 'https://www.youtube.com/@AASRD' ), '' ),
@@ -28,9 +29,10 @@ function mhm_leagues() {
 		'fire-storm' => array( 'Firestorm Roller Derby', 'Goshen, NY', 'https://firestormrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/firestormrollerderby/', 'Facebook' => 'https://www.facebook.com/FireStormRollerDerby', 'TikTok' => 'https://www.tiktok.com/@firestormrollerderby' ), '', 'usars' ),
 		'gotham' => array( 'Gotham Roller Derby', 'New York, NY', 'https://www.gothamrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/gothamrollerderby/', 'Facebook' => 'https://www.facebook.com/gothamderby' ), 'Gotham Junior Roller Derby' ),
 		'hellions-of-troy' => array( 'Hellions of Troy', 'Saratoga Springs, NY', 'https://www.gohellions.com/', array( 'Instagram' => 'https://www.instagram.com/hellionsoftroy/', 'Facebook' => 'https://www.facebook.com/HellionsofTroy' ), '' ),
-		'hudson-valley-horrors' => array( 'Hudson Valley Horrors', 'Kingston and Hyde Park, NY', 'https://www.horrorsrollerderby.com/', array( 'Facebook' => 'https://www.facebook.com/HVHRD' ), 'Frightmares' ),
+		'hudson-valley-horrors' => array( 'Hudson Valley Horrors', 'Kingston and Hyde Park, NY', 'https://www.horrorsrollerderby.com/', array( 'Facebook' => 'https://www.facebook.com/HVHRD' ), 'Frightmares Junior Roller Derby' ),
 		'ithaca' => array( 'Ithaca Roller Derby', 'Ithaca, NY', 'https://www.ithacarollerderby.com/', array(), 'Ithaca League of Junior Rollers' ),
 		'long-island-roller-rebels' => array( 'Long Island Roller Rebels', 'Massapequa, NY', 'https://longislandrollerrebels.org/', array( 'Instagram' => 'https://www.instagram.com/lirollerrebels/', 'Facebook' => 'https://www.facebook.com/LongIslandRollerRebels' ), '' ),
+		'upskate' => array( 'Upskate NY Junior Roller Derby', 'Rome, NY', 'https://upskatenyjrd.org/', array( 'Instagram' => 'https://www.instagram.com/upskatenyjrd/', 'Facebook' => 'https://www.facebook.com/profile.php?id=61550829853335', 'TikTok' => 'https://www.tiktok.com/@teamupskateny' ), '', 'jrda' ),
 		'mid-hudson-misfits' => array( 'Mid-Hudson Misfits', 'Accord, NY', 'https://midhudsonmisfits.com/', array( 'Instagram' => 'https://www.instagram.com/midhudsonmisfits/', 'Facebook' => 'https://www.facebook.com/midhudsonmisfits', 'YouTube' => 'https://www.youtube.com/@MidHudsonMisfits' ), 'Mid-Hudson Mischiefs' ),
 		'parlor-city' => array( 'Parlor City Roller Derby', 'Binghamton, NY', 'https://parlorcityrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/parlorcityrollers/', 'Facebook' => 'https://www.facebook.com/parlorcityrollerderby' ), '' ),
 		'connecticut' => array( 'Connecticut Roller Derby', 'Waterbury, CT', 'https://www.ctrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/ctrollerderby/', 'Facebook' => 'https://www.facebook.com/ctrollerderby', 'TikTok' => 'https://www.tiktok.com/@ctrollerderby' ), '' ),
