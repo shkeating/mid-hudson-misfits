@@ -121,7 +121,7 @@ function mhm_directory_teams() {
 		$teams[ $key . '-juniors' ] = array(
 			'name'    => $juniors,
 			// The Frightmares practise at Wood 'n Wheel, away from their league's rink.
-			'town'    => 'hudson-valley-horrors' === $key ? 'Port Ewen, NY' : $town,
+			'town'    => 'hudson-valley-horrors' === $key ? 'Ulster Park, NY' : $town,
 			'website' => mhm_junior_pages()[ $key ] ?? $website,
 			'social'  => array(),
 			'rules'   => 'jrda',
