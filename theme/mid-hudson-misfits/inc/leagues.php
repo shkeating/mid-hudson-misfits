@@ -41,14 +41,55 @@ function mhm_leagues() {
 		'east-coast-gladiators' => array( 'East Coast Gladiators Roller Derby', 'Franklinville, NJ', 'https://ecgladiatorsrd.wixsite.com/ecgrd', array( 'Instagram' => 'https://www.instagram.com/eastcoast_gladiators/', 'Facebook' => 'https://www.facebook.com/people/East-Coast-Gladiators/61561990378395/' ), '', 'usars' ),
 		'garden-state' => array( 'Garden State Roller Derby', 'North Arlington, NJ', 'https://www.gardenstaterollerderby.org/', array( 'Instagram' => 'https://www.instagram.com/gardenstateRD/', 'Facebook' => 'https://www.facebook.com/gardenstateRD', 'TikTok' => 'https://www.tiktok.com/@gardenstaterd' ), '' ),
 		'jersey-shore' => array( 'Jersey Shore Roller Derby', 'Toms River, NJ', 'https://jerseyshorerollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/jersey_shore_roller_derby/', 'Facebook' => 'https://www.facebook.com/jerseyshorerollergirls', 'TikTok' => 'https://www.tiktok.com/@jerseyshorerollerderby' ), '' ),
-		'new-jersey' => array( 'New Jersey Roller Derby', 'Morristown, NJ', 'https://www.njderby.com/', array( 'Instagram' => 'https://www.instagram.com/newjerseyrollerderby/', 'Facebook' => 'https://www.facebook.com/NewJerseyRollerDerby' ), 'Juniors team' ),
+		'new-jersey' => array( 'New Jersey Roller Derby', 'Morristown, NJ', 'https://www.njderby.com/', array( 'Instagram' => 'https://www.instagram.com/newjerseyrollerderby/', 'Facebook' => 'https://www.facebook.com/NewJerseyRollerDerby' ), 'NJRD Small Stars' ),
 		'penn-jersey' => array( 'Penn Jersey Roller Derby', 'Camden, NJ', 'https://pennjerseyrollerderby.com/', array(), '' ),
 		'black-diamond' => array( 'Black Diamond Rollers (Dolls of Destruction)', 'Elmira, NY and Troy, PA', 'https://wftda.org/leagues/black-diamond', array( 'Facebook' => 'https://www.facebook.com/dollsofdestruction' ), '' ),
 		'bux-mont' => array( 'Bux-Mont Roller Derby', 'Hatfield, PA', 'https://buxmontrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/buxmontrollerderby/', 'Facebook' => 'https://www.facebook.com/BuxMontRollerDerby', 'TikTok' => 'https://www.tiktok.com/@buxmont.roller.derby' ), '' ),
 		'lehigh-valley' => array( 'Lehigh Valley Roller Derby', 'Bethlehem, PA', 'https://www.lehighvalleyrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/lv_roller_derby/', 'Facebook' => 'https://www.facebook.com/LehighValleyRollerDerby' ), '' ),
-		'philly' => array( 'Philly Roller Derby', 'Philadelphia, PA', 'https://phillyrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/phillyrollerderby/', 'Facebook' => 'https://www.facebook.com/phillyrollerderby' ), 'PRD Juniors' ),
+		'philly' => array( 'Philly Roller Derby', 'Philadelphia, PA', 'https://phillyrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/phillyrollerderby/', 'Facebook' => 'https://www.facebook.com/phillyrollerderby' ), 'Philly Roller Derby Juniors' ),
 		'wilkes-barre-scranton' => array( 'Wilkes-Barre Scranton Roller Derby', 'Wilkes-Barre, PA', 'https://wbsrollerderby.com/', array( 'Facebook' => 'https://www.facebook.com/rollerradicals' ), '' ),
 	);
+}
+
+/** A junior team's own page, where we know it. Otherwise its card links to the league's site. */
+function mhm_junior_pages() {
+	return array(
+		'gotham'                => 'https://www.gothamrollerderby.com/junior-derby',
+		'hudson-valley-horrors' => 'https://horrorsrollerderby.com/join-roller-derby/junior-league',
+	);
+}
+
+/**
+ * Every card in the directory: each league, plus its junior team as an entry of its own.
+ * A junior team's key is its league's key plus "-juniors".
+ */
+function mhm_directory_teams() {
+	$teams = array();
+	foreach ( mhm_leagues() as $key => $league ) {
+		list( $name, $town, $website, $social, $juniors ) = $league;
+		$teams[ $key ] = array(
+			'name'    => $name,
+			'town'    => $town,
+			'website' => $website,
+			'social'  => $social,
+			'rules'   => $league[5] ?? 'wftda',
+			'logo'    => $key,
+		);
+		if ( '' === $juniors ) {
+			continue;
+		}
+		$teams[ $key . '-juniors' ] = array(
+			'name'    => $juniors,
+			'town'    => $town,
+			'website' => mhm_junior_pages()[ $key ] ?? $website,
+			'social'  => array(),
+			'rules'   => 'jrda',
+			// Its own logo if one has been uploaded, or else the league's.
+			'logo'    => mhm_league_logo_url( $key . '-juniors' ) ? $key . '-juniors' : $key,
+			'parent'  => array( $name, $website ),
+		);
+	}
+	return $teams;
 }
 
 /** The logo uploaded for a league, or nothing. */
@@ -114,47 +155,48 @@ function mhm_league_filter( $name, $legend, array $options, $note = '' ) {
 		. ( $note ? '<p class="mhm-calendar__note">' . esc_html( $note ) . '</p>' : '' ) . '</fieldset>';
 }
 
-/** Every league, by state, with its logo, links and badges, and filters beside them. */
+/** Every league and junior team, by state, with logo and links, and filters beside them. */
 function mhm_render_league_directory() {
 	$states = array_fill_keys( array( 'New York', 'Connecticut', 'Massachusetts', 'New Jersey', 'Pennsylvania' ), array() );
-	foreach ( mhm_leagues() as $key => $league ) {
-		$states[ mhm_league_state( $league[1] ) ][ $key ] = $league;
+	foreach ( mhm_directory_teams() as $key => $team ) {
+		$states[ mhm_league_state( $team['town'] ) ][ $key ] = $team;
 	}
 	$states = array_filter( $states );
 
 	$html          = '';
 	$state_options = array();
 	$total         = 0;
-	$with_juniors  = 0;
-	$adult_rules   = array(
+	$rule_counts   = array(
 		'wftda' => 0,
 		'usars' => 0,
+		'jrda'  => 0,
 	);
-	foreach ( $states as $state => $leagues ) {
+	foreach ( $states as $state => $teams ) {
 		uasort(
-			$leagues,
+			$teams,
 			static function ( $a, $b ) {
-				return strcasecmp( $a[0], $b[0] );
+				return strcasecmp( $a['name'], $b['name'] );
 			}
 		);
-		$state_options[] = array( $state, $state, count( $leagues ) );
+		$state_options[] = array( $state, $state, count( $teams ) );
 		$html           .= '<section class="mhm-league-state"><h2>' . esc_html( $state ) . '</h2><ul class="mhm-leagues">';
-		foreach ( $leagues as $key => list( $name, $town, $website, $social, $juniors ) ) {
+		foreach ( $teams as $team ) {
 			++$total;
-			$with_juniors += '' !== $juniors ? 1 : 0;
-			$rules         = $leagues[ $key ][5] ?? 'wftda';
-			++$adult_rules[ $rules ];
-			$badges        = 'usars' === $rules ? '<span class="mhm-badge">USARS</span>' : '';
-			$badges       .= '' !== $juniors ? '<span class="mhm-badge mhm-badge--juniors">Juniors</span>' : '';
-			$links         = '';
-			foreach ( $social as $site => $url ) {
-				$links .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $site ) . '<span class="mhm-sr">: ' . esc_html( $name ) . '</span></a></li>';
+			++$rule_counts[ $team['rules'] ];
+			$badge = array(
+				'usars' => '<span class="mhm-badge">USARS</span>',
+				'jrda'  => '<span class="mhm-badge mhm-badge--juniors">Juniors</span>',
+			)[ $team['rules'] ] ?? '';
+			$links = '';
+			foreach ( $team['social'] as $site => $url ) {
+				$links .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $site ) . '<span class="mhm-sr">: ' . esc_html( $team['name'] ) . '</span></a></li>';
 			}
-			$html .= '<li class="mhm-league" data-state="' . esc_attr( $state ) . '" data-ruleset="' . esc_attr( $rules . ( '' !== $juniors ? ' jrda' : '' ) ) . '">'
-				. mhm_league_logo( $key, $name )
-				. '<h3><a href="' . esc_url( $website ) . '">' . esc_html( $name ) . '</a></h3>'
-				. '<p>' . esc_html( $town ) . '</p>'
-				. ( $badges ? '<p class="mhm-badges">' . $badges . '</p>' : '' )
+			$html .= '<li class="mhm-league" data-state="' . esc_attr( $state ) . '" data-ruleset="' . esc_attr( $team['rules'] ) . '">'
+				. mhm_league_logo( $team['logo'], $team['name'] )
+				. '<h3><a href="' . esc_url( $team['website'] ) . '">' . esc_html( $team['name'] ) . '</a></h3>'
+				. '<p>' . esc_html( $team['town'] ) . '</p>'
+				. ( isset( $team['parent'] ) ? '<p>Junior team of <a href="' . esc_url( $team['parent'][1] ) . '">' . esc_html( $team['parent'][0] ) . '</a></p>' : '' )
+				. ( $badge ? '<p class="mhm-badges">' . $badge . '</p>' : '' )
 				. ( $links ? '<ul class="mhm-league__social">' . $links . '</ul>' : '' )
 				. '</li>';
 		}
@@ -176,9 +218,9 @@ function mhm_render_league_directory() {
 			'ruleset',
 			__( 'Ruleset', 'mid-hudson-misfits' ),
 			array(
-				array( 'wftda', __( 'WFTDA', 'mid-hudson-misfits' ), $adult_rules['wftda'] ),
-				array( 'usars', __( 'USARS', 'mid-hudson-misfits' ), $adult_rules['usars'] ),
-				array( 'jrda', __( 'JRDA (juniors)', 'mid-hudson-misfits' ), $with_juniors ),
+				array( 'wftda', __( 'WFTDA', 'mid-hudson-misfits' ), $rule_counts['wftda'] ),
+				array( 'usars', __( 'USARS', 'mid-hudson-misfits' ), $rule_counts['usars'] ),
+				array( 'jrda', __( 'JRDA (juniors)', 'mid-hudson-misfits' ), $rule_counts['jrda'] ),
 			),
 			__( 'Juniors play JRDA rules. Only junior programs we could confirm are listed, so ask a league if you don’t see one.', 'mid-hudson-misfits' )
 		);
@@ -190,9 +232,9 @@ function mhm_render_league_directory() {
 		. '<form>' . $filters
 		. '<div class="wp-block-button mhm-league-clear"><button type="reset" class="wp-block-button__link wp-element-button">' . esc_html__( 'Clear filters', 'mid-hudson-misfits' ) . '</button></div>'
 		. '</form></details></aside>'
-		. '<div class="mhm-calendar-main"><p class="mhm-league-count" role="status">' . (int) $total . ' leagues</p>'
+		. '<div class="mhm-calendar-main"><p class="mhm-league-count" role="status">' . (int) $total . ' teams</p>'
 		. $html
-		. '<p class="mhm-league-none" hidden>' . esc_html__( 'No leagues match these filters. Try clearing one.', 'mid-hudson-misfits' ) . '</p>'
+		. '<p class="mhm-league-none" hidden>' . esc_html__( 'No teams match these filters. Try clearing one.', 'mid-hudson-misfits' ) . '</p>'
 		. '</div></div></div>';
 }
 

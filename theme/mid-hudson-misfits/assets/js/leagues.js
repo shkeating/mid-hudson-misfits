@@ -21,7 +21,7 @@ document.querySelectorAll( '.mhm-league-directory' ).forEach( ( directory ) => {
 		directory.querySelectorAll( '.mhm-league-state' ).forEach( ( state ) => {
 			state.hidden = ! state.querySelector( '.mhm-league:not([hidden])' );
 		} );
-		status.textContent = count === leagues.length ? `${ count } leagues` : `Showing ${ count } of ${ leagues.length } leagues`;
+		status.textContent = count === leagues.length ? `${ count } teams` : `Showing ${ count } of ${ leagues.length } teams`;
 		none.hidden = count > 0;
 	};
 
