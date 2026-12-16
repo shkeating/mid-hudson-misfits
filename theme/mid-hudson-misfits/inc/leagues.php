@@ -31,7 +31,7 @@ function mhm_leagues() {
 		'gotham' => array( 'Gotham Roller Derby', 'New York, NY', 'https://www.gothamrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/gothamrollerderby/', 'Facebook' => 'https://www.facebook.com/gothamderby' ), 'Gotham Junior Roller Derby' ),
 		'hellions-of-troy' => array( 'Hellions of Troy', 'Saratoga Springs, NY', 'https://www.gohellions.com/', array( 'Instagram' => 'https://www.instagram.com/hellionsoftroy/', 'Facebook' => 'https://www.facebook.com/HellionsofTroy' ), '' ),
 		'hill-city' => array( 'Hill City Rollers', 'Oneonta, NY', 'https://hillcityrollers.org/', array( 'Instagram' => 'https://www.instagram.com/hillcityrollers/', 'Facebook' => 'https://www.facebook.com/hillcityrollers', 'TikTok' => 'https://www.tiktok.com/@hillcityrollers', 'YouTube' => 'https://www.youtube.com/@hillcityrollers' ), '' ),
-		'hudson-valley-horrors' => array( 'Hudson Valley Horrors', 'Kingston and Hyde Park, NY', 'https://www.horrorsrollerderby.com/', array( 'Facebook' => 'https://www.facebook.com/HVHRD' ), 'Frightmares Junior Roller Derby' ),
+		'hudson-valley-horrors' => array( 'Hudson Valley Horrors', 'Hyde Park, NY', 'https://www.horrorsrollerderby.com/', array( 'Facebook' => 'https://www.facebook.com/HVHRD' ), 'Frightmares Junior Roller Derby' ),
 		'ithaca' => array( 'Ithaca Roller Derby', 'Ithaca, NY', 'https://www.ithacarollerderby.com/', array(), 'Ithaca League of Junior Rollers' ),
 		'long-island-roller-rebels' => array( 'Long Island Roller Rebels', 'Massapequa, NY', 'https://longislandrollerrebels.org/', array( 'Instagram' => 'https://www.instagram.com/lirollerrebels/', 'Facebook' => 'https://www.facebook.com/LongIslandRollerRebels' ), '' ),
 		'deathandderby' => array( 'Ladies’ Death and Derby Society', 'Oneida, NY', 'https://deathandderby.com/', array( 'Facebook' => 'https://www.facebook.com/deathandderby' ), '' ),
@@ -120,7 +120,8 @@ function mhm_directory_teams() {
 		}
 		$teams[ $key . '-juniors' ] = array(
 			'name'    => $juniors,
-			'town'    => $town,
+			// The Frightmares are not listed in the same town as their league.
+			'town'    => 'hudson-valley-horrors' === $key ? 'Kingston and Hyde Park, NY' : $town,
 			'website' => mhm_junior_pages()[ $key ] ?? $website,
 			'social'  => array(),
 			'rules'   => 'jrda',
