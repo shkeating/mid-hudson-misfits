@@ -13,7 +13,8 @@
 		svg.setAttribute( 'class', 'mhm-ext-icon' );
 		svg.setAttribute( 'viewBox', '0 0 24 24' );
 		svg.setAttribute( 'role', 'img' );
-		svg.setAttribute( 'aria-label', label );
+		// The leading space keeps the name apart from the link text in tools that just join the two.
+		svg.setAttribute( 'aria-label', ` ${ label }` );
 		svg.setAttribute( 'focusable', 'false' );
 		const path = document.createElementNS( SVG, 'path' );
 		path.setAttribute( 'd', 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6' );
