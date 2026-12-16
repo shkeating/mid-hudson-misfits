@@ -171,6 +171,22 @@ h1.wp-block-post-title { font-size: var(--wp--preset--font-size--h-1); }
 /* ---------- Source tag (block, also used by the calendar) ---------- */
 .mhm-source-tag { display: inline-block; margin: 0.5rem 0 0; padding: 0.1rem 0.5rem; border-radius: 4px; background: var(--mhm-source); color: var(--mhm-source-text); font-size: 0.875rem; font-weight: 700; }
 
+/* ---------- Leagues: logo, badges and directory ---------- */
+.mhm-league-logo { flex: 0 0 auto; width: 2.5rem; height: 2.5rem; object-fit: contain; border-radius: 6px; background: #fff; padding: 2px; }
+.mhm-league-logo--initials { display: inline-flex; align-items: center; justify-content: center; background: var(--mhm-source); color: var(--mhm-source-text); font-size: 0.875rem; font-weight: 700; line-height: 1; }
+.mhm-league-name { display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0 0; font-size: 0.875rem; font-weight: 700; }
+.mhm-subscribe .mhm-league-name { margin: 0; }
+ul.mhm-leagues { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.5rem; margin: 0 0 2rem; padding: 0; list-style: none; }
+.mhm-league .mhm-league-logo { width: 6rem; height: 6rem; font-size: 1.75rem; }
+.mhm-league h4 { margin: 0.75rem 0 0; font-family: var(--wp--preset--font-family--dm-sans); font-size: 1.125rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.mhm-league p { margin: 0.25rem 0 0; }
+.mhm-badges, .mhm-league__social { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 0; padding: 0; list-style: none; font-size: 0.875rem; }
+.mhm-badge { border: 1px solid var(--wp--preset--color--grey); border-radius: 999px; padding: 0.1rem 0.6rem; }
+.mhm-badge--juniors { border-color: var(--wp--preset--color--brand-soft); }
+.mhm-badge abbr { text-decoration: none; }
+.mhm-league__social { gap: 0.25rem 1rem; }
+.mhm-league__social a { display: inline-block; padding: 0.25rem 0; }
+
 /* ---------- Combined calendar ---------- */
 /* Rows are the event row component above; border and shadow take the calendar's colour. */
 .mhm-calendar + .mhm-calendar { margin-top: 4rem; }

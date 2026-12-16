@@ -59,6 +59,8 @@ function mhm_stave_calendars() {
 		'ithaca-roller-derby'       => array( 'Ithaca Roller Derby', 'goldenrod', 'Ithaca, NY' ),
 		'Black-Diamond-Rollers'     => array( 'Black Diamond Rollers', 'silver', 'Troy, PA and Elmira, NY' ),
 	);
+	// Stave slug to the league's key in mhm_leagues(), for its logo.
+	$keys      = array( 'hudson-valley-horrors' => 'hudson-valley-horrors', 'ctrollerderby' => 'connecticut', 'gotham' => 'gotham', 'garden-state-roller-derby' => 'garden-state', 'dirty-jersey' => 'dirty-jersey', 'jersey-shore-roller-derby' => 'jersey-shore', 'ithaca-roller-derby' => 'ithaca', 'Black-Diamond-Rollers' => 'black-diamond' );
 	$calendars = array();
 	foreach ( $leagues as $slug => list( $name, $color, $area ) ) {
 		$calendars[ sanitize_key( $slug ) ] = array(
@@ -67,6 +69,7 @@ function mhm_stave_calendars() {
 			'group' => 'mid-hudson-misfits' === $slug ? 'misfits' : 'others',
 			'color' => $color,
 			'area'  => $area,
+			'league' => $keys[ $slug ] ?? '',
 		);
 	}
 	return $calendars;
@@ -84,8 +87,9 @@ function mhm_all_calendars() {
 		$all[ $key ] = $calendar + array_intersect_key(
 			$built_in[ $key ] ?? array(),
 			array(
-				'color' => 1,
-				'area'  => 1,
+				'color'  => 1,
+				'area'   => 1,
+				'league' => 1,
 			)
 		);
 	}
@@ -230,6 +234,13 @@ function mhm_description_text( $text ) {
 	return trim( preg_replace( "/\n{3,}/", "\n\n", $text ) );
 }
 
+/** What names a calendar: a league's logo and name, or else a coloured tag. */
+function mhm_calendar_name( $label, $color, $league ) {
+	return $league
+		? '<p class="mhm-league-name">' . mhm_league_logo( $league, $label, $color ) . '<span>' . esc_html( $label ) . '</span></p>'
+		: mhm_source_tag( $label, $color );
+}
+
 /** The league's city or metro, or nothing. */
 function mhm_calendar_area( array $calendar ) {
 	return empty( $calendar['area'] ) ? '' : '<span class="mhm-area">' . esc_html( $calendar['area'] ) . '</span>';
@@ -279,7 +290,7 @@ function mhm_render_calendar_subscribe( $id, array $groups, array $titles ) {
 				continue;
 			}
 			$private = $private || $calendar['private'];
-			$items  .= '<li>' . mhm_source_tag( $calendar['label'], $calendar['color'] )
+			$items  .= '<li>' . mhm_calendar_name( $calendar['label'], $calendar['color'], $calendar['league'] ?? '' )
 				. mhm_calendar_area( $calendar )
 				. ( $calendar['private'] ? '<span class="mhm-subscribe__note">Members only</span>' : '' )
 				. '<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">'
@@ -410,6 +421,7 @@ function mhm_render_calendar_section( $group, $title, array $calendars, $days ) 
 				'calendar' => $calendar['label'],
 				'color'    => $calendar['color'],
 				'area'     => $calendar['area'] ?? '',
+				'league'   => $calendar['league'] ?? '',
 			);
 		}
 	}
@@ -483,7 +495,7 @@ function mhm_render_calendar_section( $group, $title, array $calendars, $days ) 
 					$buttons[] = array( $url, $label, ' for ' . $context, $key );
 				}
 			}
-			$tags .= '<div data-source="' . esc_attr( $key ) . '">' . mhm_source_tag( $source['calendar'], $source['color'] ) . mhm_calendar_area( $source ) . '</div>';
+			$tags .= '<div data-source="' . esc_attr( $key ) . '">' . mhm_calendar_name( $source['calendar'], $source['color'], $source['league'] ) . mhm_calendar_area( $source ) . '</div>';
 			// Coaching notes go on the card, open for the next event that has some.
 			$text = 'coaching' === $key ? mhm_description_text( $source['details'] ) : '';
 			if ( '' !== $text ) {

@@ -16,6 +16,7 @@ require_once get_theme_file_path( 'inc/home-events.php' );
 require_once get_theme_file_path( 'inc/events-list.php' );
 require_once get_theme_file_path( 'inc/components.php' );
 require_once get_theme_file_path( 'inc/calendar.php' );
+require_once get_theme_file_path( 'inc/leagues.php' );
 
 /**
  * Load the layout stylesheet on the front end and in the editor.

@@ -1,0 +1,162 @@
+<?php
+/**
+ * Other roller derby leagues near us: who they are, their links, junior
+ * programmes and association membership. Used by the "League directory" block
+ * and to show a league's logo beside its events.
+ *
+ * Logos are not kept in the repo, because they belong to the leagues. Upload one
+ * to the Media Library and name it (its slug) "league-logo-" plus the league's
+ * key below, such as league-logo-gotham. Until then the league's initials show.
+ *
+ * Membership was checked against wftda.org/leagues and iorda.org/leagues in
+ * December 2026. A junior programme is marked only where the league's own site
+ * (or, for New Jersey, Gotham and the Horrors, a published page) names one, so
+ * no mark does not mean a league has none.
+ *
+ * @package mid-hudson-misfits
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/** Name, town, website, social links, junior programme, WFTDA member. */
+function mhm_leagues() {
+	return array(
+		'albany-all-stars' => array( 'Albany All Stars', 'Albany, NY', 'https://albanyallstars.com/', array( 'Instagram' => 'https://www.instagram.com/albanyallstars/', 'Facebook' => 'https://www.facebook.com/AlbanyAllStars', 'TikTok' => 'https://www.tiktok.com/@albanyallstars', 'YouTube' => 'https://www.youtube.com/@AASRD' ), '', true ),
+		'central-new-york' => array( 'Central New York Roller Derby', 'Utica, NY', 'https://cnyrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/cnyrollerderby/', 'Facebook' => 'https://www.facebook.com/centralnewyorkrollerderby' ), '', true ),
+		'fire-storm' => array( 'Fire Storm Roller Derby', 'Goshen, NY', 'https://firestormrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/firestormrollerderby/', 'Facebook' => 'https://www.facebook.com/FireStormRollerDerby', 'TikTok' => 'https://www.tiktok.com/@firestormrollerderby' ), '', false ),
+		'gotham' => array( 'Gotham Roller Derby', 'New York, NY', 'https://www.gothamrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/gothamrollerderby/', 'Facebook' => 'https://www.facebook.com/gothamderby' ), 'Gotham Junior Roller Derby', true ),
+		'hellions-of-troy' => array( 'Hellions of Troy', 'Saratoga Springs, NY', 'https://www.gohellions.com/', array( 'Instagram' => 'https://www.instagram.com/hellionsoftroy/', 'Facebook' => 'https://www.facebook.com/HellionsofTroy' ), '', true ),
+		'hudson-valley-horrors' => array( 'Hudson Valley Horrors', 'Kingston and Hyde Park, NY', 'https://www.horrorsrollerderby.com/', array( 'Facebook' => 'https://www.facebook.com/HVHRD' ), 'Frightmares', true ),
+		'ithaca' => array( 'Ithaca Roller Derby', 'Ithaca, NY', 'https://www.ithacarollerderby.com/', array(), 'Ithaca League of Junior Rollers', true ),
+		'long-island-roller-rebels' => array( 'Long Island Roller Rebels', 'Massapequa, NY', 'https://longislandrollerrebels.org/', array( 'Instagram' => 'https://www.instagram.com/lirollerrebels/', 'Facebook' => 'https://www.facebook.com/LongIslandRollerRebels' ), '', true ),
+		'parlor-city' => array( 'Parlor City Roller Derby', 'Binghamton, NY', 'https://parlorcityrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/parlorcityrollers/', 'Facebook' => 'https://www.facebook.com/parlorcityrollerderby' ), '', false ),
+		'connecticut' => array( 'Connecticut Roller Derby', 'Waterbury, CT', 'https://www.ctrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/ctrollerderby/', 'Facebook' => 'https://www.facebook.com/ctrollerderby', 'TikTok' => 'https://www.tiktok.com/@ctrollerderby' ), '', true ),
+		'hartford-area' => array( 'Hartford Area Roller Derby', 'Manchester, CT', 'https://www.hartfordarearollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/hartfordarearollerderby/', 'Facebook' => 'https://www.facebook.com/HartfordAreaRollerDerby' ), '', true ),
+		'peoples-valley' => array( 'People’s Valley Roller Derby', 'Greenfield, MA', 'https://pioneervalleyrollerderby.com/', array( 'Facebook' => 'https://www.facebook.com/PioneerValleyRollerDerby' ), '', false ),
+		'western-mass' => array( 'Western Mass Roller Derby', 'Western Massachusetts', 'https://westernmarollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/westernmassrollerderby/', 'Facebook' => 'https://www.facebook.com/westernmarollerderby', 'YouTube' => 'https://www.youtube.com/@WesternMassRollerDerby' ), '', false ),
+		'dirty-jersey' => array( 'Dirty Jersey Roller Derby', 'Hazlet, NJ', 'https://dirtyjerseyrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/dirtyjerseyrollerderby/', 'Facebook' => 'https://www.facebook.com/dirtyjerseyrollerderby', 'TikTok' => 'https://www.tiktok.com/@dirtyjerseyroller' ), '', true ),
+		'garden-state' => array( 'Garden State Roller Derby', 'North Arlington, NJ', 'https://www.gardenstaterollerderby.org/', array( 'Instagram' => 'https://www.instagram.com/gardenstateRD/', 'Facebook' => 'https://www.facebook.com/gardenstateRD', 'TikTok' => 'https://www.tiktok.com/@gardenstaterd' ), '', true ),
+		'jersey-shore' => array( 'Jersey Shore Roller Derby', 'Toms River, NJ', 'https://jerseyshorerollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/jersey_shore_roller_derby/', 'Facebook' => 'https://www.facebook.com/jerseyshorerollergirls', 'TikTok' => 'https://www.tiktok.com/@jerseyshorerollerderby' ), '', true ),
+		'new-jersey' => array( 'New Jersey Roller Derby', 'Morristown, NJ', 'https://www.njderby.com/', array( 'Instagram' => 'https://www.instagram.com/newjerseyrollerderby/', 'Facebook' => 'https://www.facebook.com/NewJerseyRollerDerby' ), 'Juniors team', true ),
+		'penn-jersey' => array( 'Penn Jersey Roller Derby', 'Camden, NJ', 'https://pennjerseyrollerderby.com/', array(), '', true ),
+		'black-diamond' => array( 'Black Diamond Rollers', 'Troy, PA', 'https://wftda.org/leagues/black-diamond', array( 'Facebook' => 'https://www.facebook.com/dollsofdestruction' ), '', true ),
+		'bux-mont' => array( 'Bux-Mont Roller Derby', 'Hatfield, PA', 'https://buxmontrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/buxmontrollerderby/', 'Facebook' => 'https://www.facebook.com/BuxMontRollerDerby', 'TikTok' => 'https://www.tiktok.com/@buxmont.roller.derby' ), '', true ),
+		'lehigh-valley' => array( 'Lehigh Valley Roller Derby', 'Bethlehem, PA', 'https://www.lehighvalleyrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/lv_roller_derby/', 'Facebook' => 'https://www.facebook.com/LehighValleyRollerDerby' ), '', true ),
+		'philly' => array( 'Philly Roller Derby', 'Philadelphia, PA', 'https://phillyrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/phillyrollerderby/', 'Facebook' => 'https://www.facebook.com/phillyrollerderby' ), 'PRD Juniors', true ),
+		'two-rivers' => array( 'Two Rivers Roller Derby', 'Easton, PA', 'https://wftda.org/leagues/two-rivers', array( 'Facebook' => 'https://www.facebook.com/OfficialTwoRiversRollerDerby' ), '', true ),
+		'wilkes-barre-scranton' => array( 'Wilkes-Barre Scranton Roller Derby', 'Wilkes-Barre, PA', 'https://wftda.org/leagues/wilkes-barre-scranton', array( 'Facebook' => 'https://www.facebook.com/rollerradicals' ), '', true ),
+	);
+}
+
+/** The logo uploaded for a league, or nothing. */
+function mhm_league_logo_url( $key ) {
+	static $found = array();
+	if ( ! isset( $found[ $key ] ) ) {
+		$ids           = get_posts(
+			array(
+				'post_type'   => 'attachment',
+				'post_status' => 'inherit',
+				'name'        => 'league-logo-' . $key,
+				'numberposts' => 1,
+				'fields'      => 'ids',
+			)
+		);
+		$found[ $key ] = $ids ? (string) wp_get_attachment_image_url( $ids[0], 'medium' ) : '';
+	}
+	return $found[ $key ];
+}
+
+/**
+ * A league's logo, or its initials in its colour. The name is always written
+ * beside it, so the picture is hidden from screen readers.
+ */
+function mhm_league_logo( $key, $name, $color = 'silver' ) {
+	$url = mhm_league_logo_url( $key );
+	if ( $url ) {
+		return '<img class="mhm-league-logo" src="' . esc_url( $url ) . '" alt="" loading="lazy">';
+	}
+	$initials = '';
+	foreach ( array_slice( preg_split( '/[\s-]+/', preg_replace( '/\b(Roller|Derby|of)\b/', '', $name ), -1, PREG_SPLIT_NO_EMPTY ), 0, 3 ) as $word ) {
+		$initials .= substr( $word, 0, 1 );
+	}
+	return '<span class="mhm-league-logo mhm-league-logo--initials" style="' . esc_attr( mhm_source_style( $color ) ) . '" aria-hidden="true">' . esc_html( $initials ) . '</span>';
+}
+
+/** Junior programme and association badges, or nothing. */
+function mhm_league_badges( $juniors, $wftda ) {
+	$badges = '';
+	if ( $wftda ) {
+		$badges .= '<li class="mhm-badge"><abbr title="Women’s Flat Track Derby Association">WFTDA</abbr> member</li>';
+	}
+	if ( '' !== $juniors ) {
+		$badges .= '<li class="mhm-badge mhm-badge--juniors">' . esc_html( 'Juniors team' === $juniors ? 'Has a juniors team' : 'Juniors: ' . $juniors ) . '</li>';
+	}
+	return $badges ? '<ul class="mhm-badges">' . $badges . '</ul>' : '';
+}
+
+/** Every league, by state, with its logo, links and badges. */
+function mhm_render_league_directory() {
+	$colors = array();
+	foreach ( mhm_stave_calendars() as $calendar ) {
+		if ( ! empty( $calendar['league'] ) ) {
+			$colors[ $calendar['league'] ] = $calendar['color'];
+		}
+	}
+	$states = array();
+	foreach ( mhm_leagues() as $key => $league ) {
+		$states[ mhm_calendar_state( array( 'area' => 'Western Massachusetts' === $league[1] ? ', MA' : $league[1] ) ) ][ $key ] = $league;
+	}
+	$order = array( 'New York', 'Connecticut', 'Massachusetts', 'New Jersey', 'Pennsylvania' );
+	uksort(
+		$states,
+		static function ( $a, $b ) use ( $order ) {
+			return array_search( $a, $order, true ) <=> array_search( $b, $order, true );
+		}
+	);
+
+	$html = '';
+	foreach ( $states as $state => $leagues ) {
+		uasort(
+			$leagues,
+			static function ( $a, $b ) {
+				return strcasecmp( $a[0], $b[0] );
+			}
+		);
+		$html .= '<h3>' . esc_html( $state ) . '</h3><ul class="mhm-leagues">';
+		foreach ( $leagues as $key => list( $name, $town, $website, $social, $juniors, $wftda ) ) {
+			$links = '';
+			foreach ( $social as $site => $url ) {
+				$links .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $site ) . '<span class="mhm-sr">: ' . esc_html( $name ) . '</span></a></li>';
+			}
+			$html .= '<li class="mhm-league">' . mhm_league_logo( $key, $name, $colors[ $key ] ?? 'silver' )
+				. '<h4><a href="' . esc_url( $website ) . '">' . esc_html( $name ) . '</a></h4>'
+				. '<p>' . esc_html( $town ) . '</p>'
+				. mhm_league_badges( $juniors, $wftda )
+				. ( $links ? '<ul class="mhm-league__social">' . $links . '</ul>' : '' )
+				. '</li>';
+		}
+		$html .= '</ul>';
+	}
+	return '<div class="mhm-league-directory">' . $html . '</div>';
+}
+
+function mhm_register_league_directory_block() {
+	register_block_type(
+		'mid-hudson-misfits/league-directory',
+		array(
+			'api_version'     => 3,
+			'title'           => __( 'League directory', 'mid-hudson-misfits' ),
+			'description'     => __( 'Nearby roller derby leagues with logos, links, junior programmes and association membership.', 'mid-hudson-misfits' ),
+			'category'        => 'theme',
+			'icon'            => 'groups',
+			'render_callback' => 'mhm_render_league_directory',
+			'supports'        => array(
+				'autoRegister' => true,
+				'html'         => false,
+			),
+		)
+	);
+}
+add_action( 'init', 'mhm_register_league_directory_block' );
