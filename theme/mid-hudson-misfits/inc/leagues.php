@@ -1,6 +1,6 @@
 <?php
 /**
- * Other roller derby leagues near us: who they are, their links, junior
+ * Roller derby leagues, ours and those near us: who they are, their links, junior
  * programs and association membership. Used by the "League directory" block,
  * which can be filtered by state, association and juniors.
  *
@@ -34,6 +34,7 @@ function mhm_leagues() {
 		'ithaca' => array( 'Ithaca Roller Derby', 'Ithaca, NY', 'https://www.ithacarollerderby.com/', array(), 'Ithaca League of Junior Rollers', array( 'WFTDA' ) ),
 		'long-island-roller-rebels' => array( 'Long Island Roller Rebels', 'Massapequa, NY', 'https://longislandrollerrebels.org/', array( 'Instagram' => 'https://www.instagram.com/lirollerrebels/', 'Facebook' => 'https://www.facebook.com/LongIslandRollerRebels' ), '', array( 'WFTDA' ) ),
 		'shock-exchange' => array( 'New York Shock Exchange', 'New York, NY', 'https://www.facebook.com/nyshockexchange/', array( 'Instagram' => 'https://www.instagram.com/nyshockexchange_rollerderby/' ), '', array() ),
+		'mid-hudson-misfits' => array( 'Mid-Hudson Misfits', 'Accord, NY', 'https://midhudsonmisfits.com/', array( 'Instagram' => 'https://www.instagram.com/midhudsonmisfits/', 'Facebook' => 'https://www.facebook.com/midhudsonmisfits', 'YouTube' => 'https://www.youtube.com/@MidHudsonMisfits' ), 'Mid-Hudson Mischiefs', array() ),
 		'parlor-city' => array( 'Parlor City Roller Derby', 'Binghamton, NY', 'https://parlorcityrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/parlorcityrollers/', 'Facebook' => 'https://www.facebook.com/parlorcityrollerderby' ), '', array() ),
 		'connecticut' => array( 'Connecticut Roller Derby', 'Waterbury, CT', 'https://www.ctrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/ctrollerderby/', 'Facebook' => 'https://www.facebook.com/ctrollerderby', 'TikTok' => 'https://www.tiktok.com/@ctrollerderby' ), '', array( 'WFTDA' ) ),
 		'hartford-area' => array( 'Hartford Area Roller Derby', 'Manchester, CT', 'https://www.hartfordarearollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/hartfordarearollerderby/', 'Facebook' => 'https://www.facebook.com/HartfordAreaRollerDerby' ), '', array( 'WFTDA' ) ),
@@ -66,6 +67,10 @@ function mhm_league_logo_url( $key ) {
 			)
 		);
 		$found[ $key ] = $ids ? (string) wp_get_attachment_image_url( $ids[0], 'medium' ) : '';
+		// Our own badge is already the site icon.
+		if ( '' === $found[ $key ] && 'mid-hudson-misfits' === $key ) {
+			$found[ $key ] = (string) get_site_icon_url( 192 );
+		}
 	}
 	return $found[ $key ];
 }
