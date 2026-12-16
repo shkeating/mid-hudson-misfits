@@ -1,15 +1,15 @@
 <?php
 /**
  * Other roller derby leagues near us: who they are, their links, junior
- * programmes and association membership. Used by the "League directory" block
- * and to show a league's logo beside its events.
+ * programs and association membership. Used by the "League directory" block,
+ * which can be filtered by state, association and juniors.
  *
  * Logos are not kept in the repo, because they belong to the leagues. Upload one
  * to the Media Library and name it (its slug) "league-logo-" plus the league's
  * key below, such as league-logo-gotham. Until then the league's initials show.
  *
  * Membership was checked against wftda.org/leagues and iorda.org/leagues in
- * December 2026. A junior programme is marked only where the league's own site
+ * December 2026. A junior program is marked only where the league's own site
  * (or, for New Jersey, Gotham and the Horrors, a published page) names one, so
  * no mark does not mean a league has none.
  *
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Name, town, website, social links, junior programme, WFTDA member. */
+/** Name, town, website, social links, junior program, WFTDA member. */
 function mhm_leagues() {
 	return array(
 		'albany-all-stars' => array( 'Albany All Stars', 'Albany, NY', 'https://albanyallstars.com/', array( 'Instagram' => 'https://www.instagram.com/albanyallstars/', 'Facebook' => 'https://www.facebook.com/AlbanyAllStars', 'TikTok' => 'https://www.tiktok.com/@albanyallstars', 'YouTube' => 'https://www.youtube.com/@AASRD' ), '', true ),
@@ -68,10 +68,10 @@ function mhm_league_logo_url( $key ) {
 }
 
 /**
- * A league's logo, or its initials in its colour. The name is always written
+ * A league's logo, or its initials. The name is always written
  * beside it, so the picture is hidden from screen readers.
  */
-function mhm_league_logo( $key, $name, $color = 'silver' ) {
+function mhm_league_logo( $key, $name ) {
 	$url = mhm_league_logo_url( $key );
 	if ( $url ) {
 		return '<img class="mhm-league-logo" src="' . esc_url( $url ) . '" alt="" loading="lazy">';
@@ -80,10 +80,10 @@ function mhm_league_logo( $key, $name, $color = 'silver' ) {
 	foreach ( array_slice( preg_split( '/[\s-]+/', preg_replace( '/\b(Roller|Derby|of)\b/', '', $name ), -1, PREG_SPLIT_NO_EMPTY ), 0, 3 ) as $word ) {
 		$initials .= substr( $word, 0, 1 );
 	}
-	return '<span class="mhm-league-logo mhm-league-logo--initials" style="' . esc_attr( mhm_source_style( $color ) ) . '" aria-hidden="true">' . esc_html( $initials ) . '</span>';
+	return '<span class="mhm-league-logo mhm-league-logo--initials" style="' . esc_attr( mhm_source_style( 'silver' ) ) . '" aria-hidden="true">' . esc_html( $initials ) . '</span>';
 }
 
-/** Junior programme and association badges, or nothing. */
+/** Junior program and association badges, or nothing. */
 function mhm_league_badges( $juniors, $wftda ) {
 	$badges = '';
 	if ( $wftda ) {
@@ -95,27 +95,44 @@ function mhm_league_badges( $juniors, $wftda ) {
 	return $badges ? '<ul class="mhm-badges">' . $badges . '</ul>' : '';
 }
 
-/** Every league, by state, with its logo, links and badges. */
-function mhm_render_league_directory() {
-	$colors = array();
-	foreach ( mhm_stave_calendars() as $calendar ) {
-		if ( ! empty( $calendar['league'] ) ) {
-			$colors[ $calendar['league'] ] = $calendar['color'];
-		}
-	}
-	$states = array();
-	foreach ( mhm_leagues() as $key => $league ) {
-		$states[ mhm_calendar_state( array( 'area' => 'Western Massachusetts' === $league[1] ? ', MA' : $league[1] ) ) ][ $key ] = $league;
-	}
-	$order = array( 'New York', 'Connecticut', 'Massachusetts', 'New Jersey', 'Pennsylvania' );
-	uksort(
-		$states,
-		static function ( $a, $b ) use ( $order ) {
-			return array_search( $a, $order, true ) <=> array_search( $b, $order, true );
-		}
+/** The state a league is listed under, from the first ", XX" in its town. */
+function mhm_league_state( $town ) {
+	$names = array(
+		'NY' => 'New York',
+		'CT' => 'Connecticut',
+		'MA' => 'Massachusetts',
+		'NJ' => 'New Jersey',
+		'PA' => 'Pennsylvania',
 	);
+	if ( 'Western Massachusetts' === $town ) {
+		return 'Massachusetts';
+	}
+	return preg_match( '/, ([A-Z]{2})\b/', $town, $found ) ? ( $names[ $found[1] ] ?? $found[1] ) : 'Elsewhere';
+}
 
-	$html = '';
+/** One set of filter checkboxes. Each option is a value, its label and how many leagues match. */
+function mhm_league_filter( $name, $legend, array $options, $note = '' ) {
+	$boxes = '';
+	foreach ( $options as list( $value, $label, $count ) ) {
+		$boxes .= '<label><input type="checkbox" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '"> <span>' . esc_html( $label ) . ' (' . (int) $count . ')</span></label>';
+	}
+	return '<fieldset class="mhm-calendar__filters"><legend>' . esc_html( $legend ) . '</legend>' . $boxes
+		. ( $note ? '<p class="mhm-calendar__note">' . esc_html( $note ) . '</p>' : '' ) . '</fieldset>';
+}
+
+/** Every league, by state, with its logo, links and badges, and filters beside them. */
+function mhm_render_league_directory() {
+	$states = array_fill_keys( array( 'New York', 'Connecticut', 'Massachusetts', 'New Jersey', 'Pennsylvania' ), array() );
+	foreach ( mhm_leagues() as $key => $league ) {
+		$states[ mhm_league_state( $league[1] ) ][ $key ] = $league;
+	}
+	$states = array_filter( $states );
+
+	$html          = '';
+	$state_options = array();
+	$total         = 0;
+	$members       = 0;
+	$with_juniors  = 0;
 	foreach ( $states as $state => $leagues ) {
 		uasort(
 			$leagues,
@@ -123,22 +140,65 @@ function mhm_render_league_directory() {
 				return strcasecmp( $a[0], $b[0] );
 			}
 		);
-		$html .= '<h3>' . esc_html( $state ) . '</h3><ul class="mhm-leagues">';
+		$state_options[] = array( $state, $state, count( $leagues ) );
+		$html           .= '<section class="mhm-league-state"><h3>' . esc_html( $state ) . '</h3><ul class="mhm-leagues">';
 		foreach ( $leagues as $key => list( $name, $town, $website, $social, $juniors, $wftda ) ) {
-			$links = '';
+			++$total;
+			$members      += $wftda ? 1 : 0;
+			$with_juniors += '' !== $juniors ? 1 : 0;
+			$links         = '';
 			foreach ( $social as $site => $url ) {
 				$links .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $site ) . '<span class="mhm-sr">: ' . esc_html( $name ) . '</span></a></li>';
 			}
-			$html .= '<li class="mhm-league">' . mhm_league_logo( $key, $name, $colors[ $key ] ?? 'silver' )
+			$html .= '<li class="mhm-league" data-state="' . esc_attr( $state ) . '" data-association="' . ( $wftda ? 'wftda' : 'none' ) . '" data-juniors="' . ( '' !== $juniors ? 'yes' : 'no' ) . '">'
+				. mhm_league_logo( $key, $name )
 				. '<h4><a href="' . esc_url( $website ) . '">' . esc_html( $name ) . '</a></h4>'
 				. '<p>' . esc_html( $town ) . '</p>'
 				. mhm_league_badges( $juniors, $wftda )
 				. ( $links ? '<ul class="mhm-league__social">' . $links . '</ul>' : '' )
 				. '</li>';
 		}
-		$html .= '</ul>';
+		$html .= '</ul></section>';
 	}
-	return '<div class="mhm-league-directory">' . $html . '</div>';
+
+	wp_enqueue_script(
+		'mhm-leagues',
+		get_theme_file_uri( 'assets/js/leagues.js' ),
+		array(),
+		(string) filemtime( get_theme_file_path( 'assets/js/leagues.js' ) ),
+		true
+	);
+	wp_enqueue_style( 'wp-block-button' );
+
+	$id      = wp_unique_id( 'mhm-league-filters-' );
+	$filters = mhm_league_filter( 'state', __( 'State', 'mid-hudson-misfits' ), $state_options )
+		. mhm_league_filter(
+			'association',
+			__( 'Association', 'mid-hudson-misfits' ),
+			array(
+				array( 'wftda', __( 'WFTDA member', 'mid-hudson-misfits' ), $members ),
+				array( 'none', __( 'Not a listed member', 'mid-hudson-misfits' ), $total - $members ),
+			),
+			__( 'WFTDA is the Women’s Flat Track Derby Association.', 'mid-hudson-misfits' )
+		)
+		. mhm_league_filter(
+			'juniors',
+			__( 'Juniors', 'mid-hudson-misfits' ),
+			array( array( 'yes', __( 'Has a juniors program', 'mid-hudson-misfits' ), $with_juniors ) ),
+			__( 'Only programs we could confirm. Ask a league if you don’t see one.', 'mid-hudson-misfits' )
+		);
+
+	// The sidebar is hidden until the script runs, so there are never checkboxes that do nothing.
+	return '<div class="mhm-calendar-wrap mhm-league-directory"><div class="mhm-calendar-layout">'
+		. '<aside class="mhm-calendar-sidebar" aria-labelledby="' . esc_attr( $id ) . '" hidden><details open>'
+		. '<summary id="' . esc_attr( $id ) . '">' . esc_html__( 'Filter leagues', 'mid-hudson-misfits' ) . '</summary>'
+		. '<form>' . $filters
+		. '<div class="wp-block-button mhm-league-clear"><button type="reset" class="wp-block-button__link wp-element-button">' . esc_html__( 'Clear filters', 'mid-hudson-misfits' ) . '</button></div>'
+		. '</form></details></aside>'
+		. '<div class="mhm-calendar-main"><p class="mhm-league-count" role="status">' . (int) $total . ' leagues</p>'
+		. $html
+		. '<p class="mhm-league-none" hidden>' . esc_html__( 'No leagues match these filters. Try clearing one.', 'mid-hudson-misfits' ) . '</p>'
+		. '</div></div></div>';
 }
 
 function mhm_register_league_directory_block() {
@@ -147,7 +207,7 @@ function mhm_register_league_directory_block() {
 		array(
 			'api_version'     => 3,
 			'title'           => __( 'League directory', 'mid-hudson-misfits' ),
-			'description'     => __( 'Nearby roller derby leagues with logos, links, junior programmes and association membership.', 'mid-hudson-misfits' ),
+			'description'     => __( 'Nearby roller derby leagues with logos and links, filtered by state, association and juniors.', 'mid-hudson-misfits' ),
 			'category'        => 'theme',
 			'icon'            => 'groups',
 			'render_callback' => 'mhm_render_league_directory',

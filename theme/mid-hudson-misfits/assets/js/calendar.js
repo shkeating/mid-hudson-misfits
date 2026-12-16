@@ -1,17 +1,13 @@
 /* Show or hide events by calendar. The choice is remembered on this device. */
 document.querySelectorAll( '.mhm-calendar' ).forEach( ( calendar ) => {
-	// This section's checkboxes are in the sidebar beside it.
+	// The checkboxes are in the sidebar beside the list.
 	const layout = calendar.closest( '.mhm-calendar-layout' );
-	const filters = layout.querySelector( `fieldset[data-group="${ calendar.dataset.group }"]` );
-	const boxes = [ ...filters.querySelectorAll( 'input:not(.mhm-calendar__all)' ) ];
-	// The parent checkbox and expand button, where a group has them.
-	const all = filters.querySelector( '.mhm-calendar__all' );
-	const toggle = filters.querySelector( 'button[aria-controls]' );
+	const boxes = [ ...layout.querySelectorAll( '.mhm-calendar__filters input' ) ];
 	const events = [ ...calendar.querySelectorAll( '[data-calendar]' ) ];
 	const empty = calendar.querySelector( '.mhm-calendar__empty' );
 	const status = calendar.querySelector( '[role="status"]' );
 	const key = 'mhm-calendar-choices';
-	// Read again before each save, because both sections share this list.
+	// Read again before each save, in case another tab changed it.
 	const saved = () => {
 		try {
 			return JSON.parse( localStorage.getItem( key ) ) || {};
@@ -35,10 +31,6 @@ document.querySelectorAll( '.mhm-calendar' ).forEach( ( calendar ) => {
 		} );
 		const count = events.filter( ( event ) => ! event.hidden ).length;
 		empty.hidden = count > 0;
-		if ( all ) {
-			all.checked = shown.length === boxes.length;
-			all.indeterminate = shown.length > 0 && shown.length < boxes.length;
-		}
 		return count;
 	};
 
@@ -55,22 +47,11 @@ document.querySelectorAll( '.mhm-calendar' ).forEach( ( calendar ) => {
 		box.checked = choices[ box.value ] ?? box.defaultChecked;
 		box.addEventListener( 'change', changed );
 	} );
-	all?.addEventListener( 'change', () => {
-		boxes.forEach( ( box ) => {
-			box.checked = all.checked;
-		} );
-		changed();
-	} );
-	toggle?.addEventListener( 'click', () => {
-		const open = toggle.getAttribute( 'aria-expanded' ) !== 'true';
-		toggle.setAttribute( 'aria-expanded', open );
-		document.getElementById( toggle.getAttribute( 'aria-controls' ) ).hidden = ! open;
-	} );
 	update();
 } );
 
 // Show the sidebar now it works. On narrow screens it starts folded up.
-document.querySelectorAll( '.mhm-calendar-wrap' ).forEach( ( wrap ) => {
+document.querySelectorAll( '.mhm-calendar-wrap:not(.mhm-league-directory)' ).forEach( ( wrap ) => {
 	const sidebar = wrap.querySelector( '.mhm-calendar-sidebar' );
 	sidebar.querySelector( 'details' ).open = wrap.clientWidth >= 704;
 	sidebar.hidden = false;

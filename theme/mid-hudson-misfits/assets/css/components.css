@@ -174,8 +174,6 @@ h1.wp-block-post-title { font-size: var(--wp--preset--font-size--h-1); }
 /* ---------- Leagues: logo, badges and directory ---------- */
 .mhm-league-logo { flex: 0 0 auto; width: 2.5rem; height: 2.5rem; object-fit: contain; border-radius: 6px; background: #fff; padding: 2px; }
 .mhm-league-logo--initials { display: inline-flex; align-items: center; justify-content: center; background: var(--mhm-source); color: var(--mhm-source-text); font-size: 0.875rem; font-weight: 700; line-height: 1; }
-.mhm-league-name { display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0 0; font-size: 0.875rem; font-weight: 700; }
-.mhm-subscribe .mhm-league-name { margin: 0; }
 ul.mhm-leagues { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.5rem; margin: 0 0 2rem; padding: 0; list-style: none; }
 .mhm-league .mhm-league-logo { width: 6rem; height: 6rem; font-size: 1.75rem; }
 .mhm-league h4 { margin: 0.75rem 0 0; font-family: var(--wp--preset--font-family--dm-sans); font-size: 1.125rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
@@ -186,10 +184,15 @@ ul.mhm-leagues { display: grid; grid-template-columns: repeat(auto-fill, minmax(
 .mhm-badge abbr { text-decoration: none; }
 .mhm-league__social { gap: 0.25rem 1rem; }
 .mhm-league__social a { display: inline-block; padding: 0.25rem 0; }
+.mhm-league[hidden], .mhm-league-state[hidden] { display: none; }
+.mhm-league-directory h3 { font-family: var(--wp--preset--font-family--dm-sans); font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--wp--preset--color--brand-soft); font-size: 1.5rem; margin: 2rem 0 1rem; }
+.mhm-league-count { margin: 0; font-weight: 700; }
+.mhm-league-directory input { --mhm-source: var(--wp--preset--color--brand); }
+.mhm-league-clear { margin: 0 0 0.75rem; }
+.mhm-league-clear .wp-element-button { font-size: var(--wp--preset--font-size--label); padding: 10px 14px; cursor: pointer; }
 
 /* ---------- Combined calendar ---------- */
 /* Rows are the event row component above; border and shadow take the calendar's colour. */
-.mhm-calendar + .mhm-calendar { margin-top: 4rem; }
 .mhm-calendar h2 { font-size: var(--wp--preset--font-size--h-3); letter-spacing: 3px; border-bottom: 4px solid var(--wp--preset--color--brand); padding-bottom: 0.5rem; }
 .mhm-calendar h3, .mhm-calendar h4 { font-family: var(--wp--preset--font-family--dm-sans); font-weight: 700; letter-spacing: 0; text-transform: none; }
 .mhm-calendar h3 { color: var(--wp--preset--color--brand-soft); font-size: 1.5rem; margin: 2.5rem 0 1rem; }
@@ -201,22 +204,12 @@ ul.mhm-leagues { display: grid; grid-template-columns: repeat(auto-fill, minmax(
 .mhm-calendar__filters { border: 0; margin: 0 0 0.75rem; padding: 0; min-width: 0; }
 .mhm-calendar__filters legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; color: var(--wp--preset--color--brand-soft); }
 .mhm-calendar__filters label { display: flex; align-items: center; gap: 0.5rem; min-height: 32px; padding: 0.25rem 0; }
-.mhm-calendar__parent { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-.mhm-calendar__parent label { font-weight: 700; color: var(--wp--preset--color--brand-soft); --mhm-source: var(--wp--preset--color--brand); }
-.mhm-calendar__parent button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; background: none; border: 1px solid var(--wp--preset--color--grey); border-radius: 4px; color: inherit; cursor: pointer; }
-.mhm-calendar__parent button::after { content: ""; width: 0.45rem; height: 0.45rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
-.mhm-calendar__parent button[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
-.mhm-calendar__children { padding-left: 1.5rem; }
-.mhm-calendar__children[hidden] { display: none; }
 .mhm-event-row [data-source][hidden] { display: none; }
 .mhm-event-row__sources { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .mhm-event-row__notes { margin-top: 0.75rem; }
 .mhm-event-row__notes summary { cursor: pointer; font-weight: 700; }
 .mhm-event-row__notes p { margin: 0.5rem 0 0; overflow-wrap: anywhere; }
-.mhm-area { display: block; font-size: 0.8125rem; color: var(--wp--preset--color--grey); }
 .mhm-event-row__sources > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-.mhm-event-row__sources .mhm-area { display: inline; }
-.mhm-calendar__state { margin: 0.75rem 0 0; font-weight: 700; }
 .mhm-calendar__jump { margin: 0 0 0.75rem; }
 .mhm-subscribe { margin-top: 4rem; scroll-margin-top: 9rem; border: 3px solid var(--wp--preset--color--brand); border-radius: 6px; background: var(--wp--preset--color--ink-soft); padding: 1.5rem; }
 .mhm-subscribe h2 { margin-top: 0; font-size: var(--wp--preset--font-size--h-3); letter-spacing: 3px; }
