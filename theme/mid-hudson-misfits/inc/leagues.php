@@ -8,7 +8,7 @@
  * to the Media Library and name it (its slug) "league-logo-" plus the league's
  * key below, such as league-logo-gotham. Until then the league's initials show.
  *
- * Every league is listed under WFTDA rules (IORDA, formerly the Men's Roller Derby
+ * Leagues are listed under WFTDA rules unless marked otherwise (IORDA, formerly the Men's Roller Derby
  * Association, plays them too). Junior programs play JRDA rules. A junior program is
  * marked only where the league's own site (or, for New Jersey, Gotham and the Horrors,
  * a published page) names one, so no mark does not mean a league has none.
@@ -20,12 +20,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Name, town, website, social links, junior program. */
+/** Name, town, website, social links, junior program, and adult ruleset if not WFTDA. */
 function mhm_leagues() {
 	return array(
 		'albany-all-stars' => array( 'Albany All Stars', 'Albany, NY', 'https://albanyallstars.com/', array( 'Instagram' => 'https://www.instagram.com/albanyallstars/', 'Facebook' => 'https://www.facebook.com/AlbanyAllStars', 'TikTok' => 'https://www.tiktok.com/@albanyallstars', 'YouTube' => 'https://www.youtube.com/@AASRD' ), '' ),
 		'central-new-york' => array( 'Central New York Roller Derby', 'Utica, NY', 'https://cnyrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/cnyrollerderby/', 'Facebook' => 'https://www.facebook.com/centralnewyorkrollerderby' ), '' ),
-		'fire-storm' => array( 'Fire Storm Roller Derby', 'Goshen, NY', 'https://firestormrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/firestormrollerderby/', 'Facebook' => 'https://www.facebook.com/FireStormRollerDerby', 'TikTok' => 'https://www.tiktok.com/@firestormrollerderby' ), '' ),
+		'fire-storm' => array( 'Firestorm Roller Derby', 'Goshen, NY', 'https://firestormrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/firestormrollerderby/', 'Facebook' => 'https://www.facebook.com/FireStormRollerDerby', 'TikTok' => 'https://www.tiktok.com/@firestormrollerderby' ), '', 'usars' ),
 		'gotham' => array( 'Gotham Roller Derby', 'New York, NY', 'https://www.gothamrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/gothamrollerderby/', 'Facebook' => 'https://www.facebook.com/gothamderby' ), 'Gotham Junior Roller Derby' ),
 		'hellions-of-troy' => array( 'Hellions of Troy', 'Saratoga Springs, NY', 'https://www.gohellions.com/', array( 'Instagram' => 'https://www.instagram.com/hellionsoftroy/', 'Facebook' => 'https://www.facebook.com/HellionsofTroy' ), '' ),
 		'hudson-valley-horrors' => array( 'Hudson Valley Horrors', 'Kingston and Hyde Park, NY', 'https://www.horrorsrollerderby.com/', array( 'Facebook' => 'https://www.facebook.com/HVHRD' ), 'Frightmares' ),
@@ -125,6 +125,10 @@ function mhm_render_league_directory() {
 	$state_options = array();
 	$total         = 0;
 	$with_juniors  = 0;
+	$adult_rules   = array(
+		'wftda' => 0,
+		'usars' => 0,
+	);
 	foreach ( $states as $state => $leagues ) {
 		uasort(
 			$leagues,
@@ -137,15 +141,19 @@ function mhm_render_league_directory() {
 		foreach ( $leagues as $key => list( $name, $town, $website, $social, $juniors ) ) {
 			++$total;
 			$with_juniors += '' !== $juniors ? 1 : 0;
+			$rules         = $leagues[ $key ][5] ?? 'wftda';
+			++$adult_rules[ $rules ];
+			$badges        = 'usars' === $rules ? '<span class="mhm-badge">USARS</span>' : '';
+			$badges       .= '' !== $juniors ? '<span class="mhm-badge mhm-badge--juniors">Juniors</span>' : '';
 			$links         = '';
 			foreach ( $social as $site => $url ) {
 				$links .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $site ) . '<span class="mhm-sr">: ' . esc_html( $name ) . '</span></a></li>';
 			}
-			$html .= '<li class="mhm-league" data-state="' . esc_attr( $state ) . '" data-ruleset="' . ( '' !== $juniors ? 'wftda jrda' : 'wftda' ) . '">'
+			$html .= '<li class="mhm-league" data-state="' . esc_attr( $state ) . '" data-ruleset="' . esc_attr( $rules . ( '' !== $juniors ? ' jrda' : '' ) ) . '">'
 				. mhm_league_logo( $key, $name )
 				. '<h3><a href="' . esc_url( $website ) . '">' . esc_html( $name ) . '</a></h3>'
 				. '<p>' . esc_html( $town ) . '</p>'
-				. ( '' !== $juniors ? '<p class="mhm-badges"><span class="mhm-badge mhm-badge--juniors">Juniors</span></p>' : '' )
+				. ( $badges ? '<p class="mhm-badges">' . $badges . '</p>' : '' )
 				. ( $links ? '<ul class="mhm-league__social">' . $links . '</ul>' : '' )
 				. '</li>';
 		}
@@ -167,10 +175,11 @@ function mhm_render_league_directory() {
 			'ruleset',
 			__( 'Ruleset', 'mid-hudson-misfits' ),
 			array(
-				array( 'wftda', __( 'WFTDA', 'mid-hudson-misfits' ), $total ),
+				array( 'wftda', __( 'WFTDA', 'mid-hudson-misfits' ), $adult_rules['wftda'] ),
+				array( 'usars', __( 'USARS', 'mid-hudson-misfits' ), $adult_rules['usars'] ),
 				array( 'jrda', __( 'JRDA (juniors)', 'mid-hudson-misfits' ), $with_juniors ),
 			),
-			__( 'Adults play WFTDA rules and juniors play JRDA rules. Only junior programs we could confirm are listed, so ask a league if you don’t see one.', 'mid-hudson-misfits' )
+			__( 'Juniors play JRDA rules. Only junior programs we could confirm are listed, so ask a league if you don’t see one.', 'mid-hudson-misfits' )
 		);
 
 	// The sidebar is hidden until the script runs, so there are never checkboxes that do nothing.
