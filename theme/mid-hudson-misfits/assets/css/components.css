@@ -184,7 +184,7 @@ h1.wp-block-post-title { font-size: var(--wp--preset--font-size--h-1); }
 .mhm-calendar-sidebar summary { cursor: pointer; padding: 0.75rem 0; font-size: 1rem; font-weight: 700; }
 .mhm-calendar__filters { border: 0; margin: 0 0 0.75rem; padding: 0; min-width: 0; }
 .mhm-calendar__filters legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; color: var(--wp--preset--color--brand-soft); }
-.mhm-calendar__filters label { display: flex; align-items: center; gap: 0.5rem; min-height: 32px; }
+.mhm-calendar__filters label { display: flex; align-items: center; gap: 0.5rem; min-height: 32px; padding: 0.25rem 0; }
 .mhm-calendar__parent { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .mhm-calendar__parent label { font-weight: 700; color: var(--wp--preset--color--brand-soft); --mhm-source: var(--wp--preset--color--brand); }
 .mhm-calendar__parent button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; background: none; border: 1px solid var(--wp--preset--color--grey); border-radius: 4px; color: inherit; cursor: pointer; }
