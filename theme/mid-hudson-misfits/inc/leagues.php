@@ -26,6 +26,7 @@ function mhm_leagues() {
 	return array(
 		'albany-all-stars' => array( 'Albany All Stars', 'Albany, NY', 'https://albanyallstars.com/', array( 'Instagram' => 'https://www.instagram.com/albanyallstars/', 'Facebook' => 'https://www.facebook.com/AlbanyAllStars', 'TikTok' => 'https://www.tiktok.com/@albanyallstars', 'YouTube' => 'https://www.youtube.com/@AASRD' ), '' ),
 		'central-new-york' => array( 'Central New York Roller Derby', 'Utica, NY', 'https://cnyrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/cnyrollerderby/', 'Facebook' => 'https://www.facebook.com/centralnewyorkrollerderby' ), '' ),
+		'mohawk-valley' => array( 'Mohawk Valley Roller Derby', 'Utica, NY', 'https://www.facebook.com/MVRDNY', array( 'Instagram' => 'https://www.instagram.com/mvrd_ny/', 'Facebook' => 'https://www.facebook.com/MVRDNY' ), '' ),
 		'fire-storm' => array( 'Firestorm Roller Derby', 'Goshen, NY', 'https://firestormrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/firestormrollerderby/', 'Facebook' => 'https://www.facebook.com/FireStormRollerDerby', 'TikTok' => 'https://www.tiktok.com/@firestormrollerderby' ), '', 'usars' ),
 		'gotham' => array( 'Gotham Roller Derby', 'New York, NY', 'https://www.gothamrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/gothamrollerderby/', 'Facebook' => 'https://www.facebook.com/gothamderby' ), 'Gotham Junior Roller Derby' ),
 		'hellions-of-troy' => array( 'Hellions of Troy', 'Saratoga Springs, NY', 'https://www.gohellions.com/', array( 'Instagram' => 'https://www.instagram.com/hellionsoftroy/', 'Facebook' => 'https://www.facebook.com/HellionsofTroy' ), '' ),
@@ -53,10 +54,12 @@ function mhm_leagues() {
 		'new-jersey' => array( 'New Jersey Roller Derby', 'Morristown, NJ', 'https://www.njderby.com/', array( 'Instagram' => 'https://www.instagram.com/newjerseyrollerderby/', 'Facebook' => 'https://www.facebook.com/NewJerseyRollerDerby' ), 'NJRD Small Stars' ),
 		'penn-jersey' => array( 'Penn Jersey Roller Derby', 'Camden, NJ', 'https://pennjerseyrollerderby.com/', array(), '' ),
 		'black-diamond' => array( 'Black Diamond Rollers (Dolls of Destruction)', 'Elmira, NY and Troy, PA', 'https://wftda.org/leagues/black-diamond', array( 'Facebook' => 'https://www.facebook.com/dollsofdestruction' ), '' ),
+		'brandywine' => array( 'Brandywine Roller Derby', 'Pottstown, PA', 'https://brandywinerollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/brandywinerollerderby/', 'Facebook' => 'https://www.facebook.com/brandywinerollerderby' ), '' ),
 		'bux-mont' => array( 'Bux-Mont Roller Derby', 'Hatfield, PA', 'https://buxmontrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/buxmontrollerderby/', 'Facebook' => 'https://www.facebook.com/BuxMontRollerDerby', 'TikTok' => 'https://www.tiktok.com/@buxmont.roller.derby' ), '' ),
 		'lehigh-valley' => array( 'Lehigh Valley Roller Derby', 'Bethlehem, PA', 'https://www.lehighvalleyrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/lv_roller_derby/', 'Facebook' => 'https://www.facebook.com/LehighValleyRollerDerby' ), '' ),
 		'philly' => array( 'Philly Roller Derby', 'Philadelphia, PA', 'https://phillyrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/phillyrollerderby/', 'Facebook' => 'https://www.facebook.com/phillyrollerderby' ), 'Philly Roller Derby Juniors' ),
-		'wilkes-barre-scranton' => array( 'Wilkes-Barre Scranton Roller Derby', 'Wilkes-Barre, PA', 'https://wbsrollerderby.com/', array( 'Facebook' => 'https://www.facebook.com/rollerradicals' ), '' ),
+		'rockstar' => array( 'Rockstar Roller Derby', 'Pottstown, PA', 'https://rockstarrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/rockstarrollerderby/', 'Facebook' => 'https://www.facebook.com/rockstarrollerderby/' ), '' ),
+		'wilkes-barre-scranton' => array( 'Wilkes-Barre Scranton Roller Derby', 'Wilkes-Barre, PA', 'https://wbsrollerderby.com/', array( 'Facebook' => 'https://www.facebook.com/rollerradicals' ), 'Anthracite Angels' ),
 	);
 }
 
@@ -65,6 +68,7 @@ function mhm_junior_pages() {
 	return array(
 		'gotham'                => 'https://www.gothamrollerderby.com/junior-derby',
 		'hudson-valley-horrors' => 'https://horrorsrollerderby.com/join-roller-derby/junior-league',
+		'wilkes-barre-scranton' => 'https://www.facebook.com/p/Anthracite-Angels-61578032297297/',
 	);
 }
 
