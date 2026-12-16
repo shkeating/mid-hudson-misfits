@@ -1,0 +1,212 @@
+<?php
+/**
+ * "Combined calendar" block: several calendar feeds in one list, with checkboxes
+ * to show or hide each and links to subscribe.
+ *
+ * The feeds are set in wp-config.php, so private addresses stay out of the repo:
+ *
+ *   define( 'MHM_CALENDARS', array(
+ *     'team'     => array(
+ *       'label'     => 'Team events',
+ *       'ics'       => 'https://calendar.google.com/calendar/ical/.../basic.ics',
+ *       'google_id' => '...@group.calendar.google.com',
+ *     ),
+ *     'coaching' => array(
+ *       'label'     => 'Coaching',
+ *       'ics'       => 'https://calendar.google.com/calendar/ical/.../private-.../basic.ics',
+ *       'google_id' => '...@group.calendar.google.com',
+ *       'roles'     => array( 'coach', 'board_member' ),
+ *     ),
+ *     'stave'    => array(
+ *       'label' => 'Other leagues (Stave)',
+ *       'ics'   => 'https://stave.app/_/ctrollerderby/calendar/',
+ *     ),
+ *   ) );
+ *
+ * A calendar with "roles" is only shown to logged-in people with one of those
+ * roles, and to administrators. A private Google address with no roles set is
+ * treated as administrators only.
+ *
+ * Block attribute: days (how far ahead to list, default 90).
+ *
+ * @package mid-hudson-misfits
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+require_once get_theme_file_path( 'inc/ics.php' );
+
+/** Calendars the current visitor may see. */
+function mhm_visible_calendars() {
+	if ( ! defined( 'MHM_CALENDARS' ) || ! is_array( MHM_CALENDARS ) ) {
+		return array();
+	}
+	$mine    = (array) wp_get_current_user()->roles;
+	$visible = array();
+	foreach ( MHM_CALENDARS as $key => $calendar ) {
+		if ( empty( $calendar['ics'] ) || empty( $calendar['label'] ) ) {
+			continue;
+		}
+		$private = ! empty( $calendar['roles'] ) || false !== strpos( $calendar['ics'], '/private-' );
+		$allowed = array_merge( (array) ( $calendar['roles'] ?? array() ), array( 'administrator' ) );
+		if ( $private && ! array_intersect( $mine, $allowed ) ) {
+			continue;
+		}
+		$visible[ sanitize_key( $key ) ] = $calendar + array( 'private' => $private );
+	}
+	return $visible;
+}
+
+/** A feed's text, cached for 30 minutes (5 after a failure). Null when it cannot be read. */
+function mhm_calendar_fetch( $url ) {
+	$key    = 'mhm_ics_v1_' . md5( $url );
+	$cached = get_transient( $key );
+	if ( false !== $cached ) {
+		return '' === $cached ? null : $cached;
+	}
+	$response = wp_safe_remote_get( $url, array( 'timeout' => 8 ) );
+	$body     = 200 === wp_remote_retrieve_response_code( $response ) ? wp_remote_retrieve_body( $response ) : '';
+	if ( false === strpos( $body, 'BEGIN:VCALENDAR' ) ) {
+		$body = '';
+	}
+	set_transient( $key, $body, '' === $body ? 5 * MINUTE_IN_SECONDS : 30 * MINUTE_IN_SECONDS );
+	return '' === $body ? null : $body;
+}
+
+/** Link that offers to add a calendar to the visitor's Google Calendar. */
+function mhm_calendar_subscribe_url( array $calendar ) {
+	$id = $calendar['google_id'] ?? '';
+	// Without a Google ID, a public feed can be added by address. Never expose a private one.
+	if ( ! $id && ! $calendar['private'] ) {
+		$id = preg_replace( '#^https?://#', 'webcal://', $calendar['ics'] );
+	}
+	return $id ? 'https://calendar.google.com/calendar/render?cid=' . rawurlencode( $id ) : '';
+}
+
+/** Render the block. */
+function mhm_render_calendar( $attrs ) {
+	$calendars = mhm_visible_calendars();
+	if ( ! $calendars ) {
+		return wp_is_serving_rest_request()
+			? '<p class="mhm-event-empty">' . esc_html__( 'No calendars are set up. Add MHM_CALENDARS to wp-config.php.', 'mid-hudson-misfits' ) . '</p>'
+			: '';
+	}
+
+	$tz     = new DateTimeZone( 'America/New_York' );
+	$from   = new DateTimeImmutable( 'today', $tz );
+	$to     = $from->modify( '+' . max( 1, (int) ( $attrs['days'] ?? 90 ) ) . ' days' );
+	$rows   = array();
+	$failed = array();
+	foreach ( $calendars as $key => $calendar ) {
+		$text = mhm_calendar_fetch( $calendar['ics'] );
+		if ( null === $text ) {
+			$failed[] = $calendar['label'];
+			continue;
+		}
+		$stave = 'stave.app' === wp_parse_url( $calendar['ics'], PHP_URL_HOST );
+		foreach ( mhm_ics_events( $text, $from, $to, $stave ) as $row ) {
+			$rows[] = $row + array(
+				'key'      => $key,
+				'calendar' => $calendar['label'],
+			);
+		}
+	}
+	usort(
+		$rows,
+		static function ( $a, $b ) {
+			return $a['start'] <=> $b['start'];
+		}
+	);
+
+	wp_enqueue_script(
+		'mhm-calendar',
+		get_theme_file_uri( 'assets/js/calendar.js' ),
+		array(),
+		(string) filemtime( get_theme_file_path( 'assets/js/calendar.js' ) ),
+		true
+	);
+
+	// Hidden until the script runs, so there are never checkboxes that do nothing.
+	$html = '<div class="mhm-calendar"><fieldset class="mhm-calendar__filters" hidden><legend>'
+		. esc_html__( 'Show calendars', 'mid-hudson-misfits' ) . '</legend>';
+	foreach ( $calendars as $key => $calendar ) {
+		$html .= '<label><input type="checkbox" value="' . esc_attr( $key ) . '" checked> ' . esc_html( $calendar['label'] ) . '</label>';
+	}
+	$html .= '</fieldset><p class="mhm-sr" role="status"></p>';
+
+	if ( $failed ) {
+		$html .= '<p>' . esc_html( sprintf( 'Could not load right now: %s.', implode( ', ', $failed ) ) ) . '</p>';
+	}
+
+	$month = '';
+	foreach ( $rows as $row ) {
+		$heading = wp_date( 'F Y', $row['start'], $tz );
+		if ( $heading !== $month ) {
+			$html .= ( $month ? '</ul></section>' : '' ) . '<section class="mhm-calendar__month"><h2>' . esc_html( $heading ) . '</h2><ul class="mhm-calendar__list">';
+			$month = $heading;
+		}
+		if ( $row['all_day'] ) {
+			$last = $row['end'] - DAY_IN_SECONDS / 2;
+			$when = wp_date( 'l, F j', $row['start'], $tz );
+			if ( wp_date( 'Ymd', $last, $tz ) !== wp_date( 'Ymd', $row['start'], $tz ) ) {
+				$when .= ' to ' . wp_date( 'l, F j', $last, $tz );
+			}
+		} else {
+			$when = wp_date( 'l, F j, g:ia', $row['start'], $tz );
+			if ( $row['end'] > $row['start'] ) {
+				$same  = wp_date( 'Ymd', $row['start'], $tz ) === wp_date( 'Ymd', $row['end'], $tz );
+				$when .= ' to ' . wp_date( $same ? 'g:ia' : 'l, F j, g:ia', $row['end'], $tz );
+			}
+		}
+		$title = esc_html( $row['title'] );
+		if ( 0 === strpos( $row['url'], 'https://' ) ) {
+			$title = '<a href="' . esc_url( $row['url'] ) . '">' . $title . '</a>';
+		}
+		$html .= '<li data-calendar="' . esc_attr( $row['key'] ) . '"><h3>' . $title . '</h3>'
+			. '<p><time datetime="' . esc_attr( wp_date( $row['all_day'] ? 'Y-m-d' : 'c', $row['start'], $tz ) ) . '">' . esc_html( $when ) . '</time></p>'
+			. '<p>' . esc_html( implode( ' · ', array_filter( array( $row['calendar'], $row['place'] ) ) ) ) . '</p></li>';
+	}
+	$html .= $month ? '</ul></section>' : '';
+	$html .= '<p class="mhm-calendar__empty"' . ( $rows ? ' hidden' : '' ) . '>' . esc_html__( 'No upcoming events to show.', 'mid-hudson-misfits' ) . '</p>';
+
+	$links = '';
+	foreach ( $calendars as $calendar ) {
+		$url = mhm_calendar_subscribe_url( $calendar );
+		if ( $url ) {
+			$links .= '<li><a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">'
+				. esc_html( sprintf( 'Add %s to Google Calendar (opens in a new tab)', $calendar['label'] ) ) . '</a></li>';
+		}
+	}
+	if ( $links ) {
+		$html .= '<h2>' . esc_html__( 'Subscribe', 'mid-hudson-misfits' ) . '</h2><ul>' . $links . '</ul>';
+	}
+	return $html . '</div>';
+}
+
+/** Register the block. autoRegister gives it a live preview in the editor. */
+function mhm_register_calendar_block() {
+	register_block_type(
+		'mid-hudson-misfits/calendar',
+		array(
+			'api_version'     => 3,
+			'title'           => __( 'Combined calendar', 'mid-hudson-misfits' ),
+			'description'     => __( 'Events from several calendars, with show and hide checkboxes and subscribe links.', 'mid-hudson-misfits' ),
+			'category'        => 'theme',
+			'icon'            => 'calendar-alt',
+			'render_callback' => 'mhm_render_calendar',
+			'attributes'      => array(
+				'days' => array(
+					'type'    => 'integer',
+					'default' => 90,
+				),
+			),
+			'supports'        => array(
+				'autoRegister' => true,
+				'html'         => false,
+			),
+		)
+	);
+}
+add_action( 'init', 'mhm_register_calendar_block' );

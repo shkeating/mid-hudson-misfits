@@ -161,3 +161,12 @@ main .wp-block-cover .wp-block-group.is-layout-flex:has(>.wp-block-group~h1~.wp-
 main .wp-block-cover .wp-block-group.is-layout-flex:has(>.wp-block-group~h1~.wp-block-group) img{width:100%!important;height:auto!important}
 main .wp-block-cover:has(.wp-block-group.is-layout-flex>.wp-block-group~h1~.wp-block-group){min-height:0!important;padding-block:24px 36px}
 }
+
+/* ---------- Combined calendar ---------- */
+.mhm-calendar__filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; border: 2px solid currentColor; padding: 0.75rem 1rem; }
+.mhm-calendar__filters[hidden] { display: none; }
+.mhm-calendar__filters label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; }
+.mhm-calendar__filters input { width: 1.25rem; height: 1.25rem; }
+.mhm-calendar__list { list-style: none; padding-left: 0; }
+.mhm-calendar__list li { border-bottom: 1px solid currentColor; padding: 0.75rem 0; }
+.mhm-calendar__list h3, .mhm-calendar__list p { margin: 0; }

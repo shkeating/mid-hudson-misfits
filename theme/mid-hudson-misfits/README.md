@@ -27,6 +27,7 @@ Edit on staging or locally, commit to `main`, deploy to staging first. Do not us
 - Placeholder copy: home page image alt text. Replace with real content.
 - Next bout card and last bout recap: the `next-bout` and `last-bout` blocks in `inc/home-events.php`. They call the "Zeffy latest campaign shortcode" snippet (Code Snippets plugin), which picks the events and matches YouTube recordings; `MHM_ZEFFY_API_KEY` stays in `wp-config.php`. Keep that snippet active. With no upcoming event the whole next bout section is hidden (the group with the class `mhm-next-bout`); the pink box reads "Latest bout replay" or "Latest scrimmage replay" (without "replay" if there is no recording), and with no past event "Latest bout" over the theme photo.
 - Newsletter signup is the league's Zeffy form in the footer.
+- Combined calendar: the `calendar` block in `inc/calendar.php` (ICS reading in `inc/ics.php`). Feeds are set with `MHM_CALENDARS` in `wp-config.php`; the format is at the top of `inc/calendar.php`. Calendars limited to roles are only shown to those roles.
 - The menu lives in `mhm_menu_blocks()` in `functions.php`. A page appears in the menu once published.
 - Pages that bring their own header use the "Page with its own header (no title)" template.
 - "Page with skater header" template: the page title is the heading and the featured image (a transparent cutout) is the skater. To have the first block sit beside the skater on wide screens, give it the CSS class `mhm-hero-intro`.
