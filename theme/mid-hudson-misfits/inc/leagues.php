@@ -101,7 +101,7 @@ function mhm_league_badges( $juniors, array $associations ) {
 		$badges .= '<li class="mhm-badge"><abbr title="' . esc_attr( $names[ $short ] ) . '">' . esc_html( $short ) . '</abbr> member</li>';
 	}
 	if ( '' !== $juniors ) {
-		$badges .= '<li class="mhm-badge mhm-badge--juniors">' . esc_html( 'Juniors team' === $juniors ? 'Has a juniors team' : 'Juniors: ' . $juniors ) . ' (<abbr title="Junior Roller Derby Association">JRDA</abbr> rules)</li>';
+		$badges .= '<li class="mhm-badge mhm-badge--juniors">Juniors</li>';
 	}
 	return $badges ? '<ul class="mhm-badges">' . $badges . '</ul>' : '';
 }
