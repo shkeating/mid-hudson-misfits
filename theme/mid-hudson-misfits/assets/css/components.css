@@ -186,6 +186,7 @@ ul.mhm-leagues { display: grid; grid-template-columns: repeat(auto-fill, minmax(
 .mhm-league[hidden], .mhm-league-state[hidden] { display: none; }
 .mhm-league-directory .mhm-league-state h2 { font-family: var(--wp--preset--font-family--dm-sans); font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--wp--preset--color--brand-soft); font-size: 1.5rem; margin: 2rem 0 1rem; }
 .mhm-league-count { margin: 0; font-weight: 700; }
+.mhm-league-footnote { margin: 2rem 0 0; font-size: 0.875rem; color: var(--wp--preset--color--grey); }
 .mhm-league-directory input { --mhm-source: var(--wp--preset--color--brand); }
 .mhm-league-clear { margin: 0 0 0.75rem; }
 .mhm-league-clear .wp-element-button { font-size: var(--wp--preset--font-size--label); padding: 10px 14px; cursor: pointer; }

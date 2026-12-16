@@ -73,6 +73,33 @@ function mhm_junior_pages() {
 }
 
 /**
+ * Teams not on the member list of a governing body, by card key (a junior team's key
+ * ends in "-juniors"). Checked against the WFTDA, IORDA and JRDA lists in December 2026.
+ * Remove a key here when a team joins one.
+ */
+function mhm_independent_teams() {
+	return array(
+		'black-diamond',
+		'central-jersey',
+		'central-new-york',
+		'deathandderby',
+		'gotham-juniors',
+		'hill-city',
+		'jersey-junior',
+		'mid-hudson-misfits',
+		'mid-hudson-misfits-juniors',
+		'new-jersey',
+		'new-jersey-juniors',
+		'parlor-city',
+		'peoples-valley',
+		'rockstar',
+		'shoreline',
+		'strong-island',
+		'western-mass',
+	);
+}
+
+/**
  * Every card in the directory: each league, plus its junior team as an entry of its own.
  * A junior team's key is its league's key plus "-juniors".
  */
@@ -194,7 +221,7 @@ function mhm_render_league_directory() {
 		);
 		$state_options[] = array( $state, $state, count( $teams ) );
 		$html           .= '<section class="mhm-league-state"><h2>' . esc_html( $state ) . '</h2><ul class="mhm-leagues">';
-		foreach ( $teams as $team ) {
+		foreach ( $teams as $key => $team ) {
 			++$total;
 			++$rule_counts[ $team['rules'] ];
 			$rulesets = $team['rules'];
@@ -208,6 +235,9 @@ function mhm_render_league_directory() {
 				'usars' => '<span class="mhm-badge">USARS</span>',
 				'jrda'  => '<span class="mhm-badge mhm-badge--juniors">Juniors</span>',
 			)[ $team['rules'] ] ?? '';
+			if ( in_array( $key, mhm_independent_teams(), true ) ) {
+				$badge .= '<span class="mhm-badge">Independent</span>';
+			}
 			$links = '';
 			foreach ( $team['social'] as $site => $url ) {
 				$links .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $site ) . '<span class="mhm-sr">: ' . esc_html( $team['name'] ) . '</span></a></li>';
@@ -261,6 +291,7 @@ function mhm_render_league_directory() {
 		. '<div class="mhm-calendar-main"><p class="mhm-league-count" role="status">' . (int) $total . ' teams</p>'
 		. $html
 		. '<p class="mhm-league-none" hidden>' . esc_html__( 'No teams match these filters. Try clearing one.', 'mid-hudson-misfits' ) . '</p>'
+		. '<p class="mhm-league-footnote">' . esc_html__( 'Independent means we did not find the team on the member list of a governing body (WFTDA, IORDA, USARS or JRDA) as of December 2026. Independent teams may still play by one of these rulesets.', 'mid-hudson-misfits' ) . '</p>'
 		. '</div></div></div>';
 }
 
