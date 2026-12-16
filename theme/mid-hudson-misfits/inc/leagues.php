@@ -26,7 +26,7 @@ function mhm_leagues() {
 	return array(
 		'albany-all-stars' => array( 'Albany All Stars', 'Albany, NY', 'https://albanyallstars.com/', array( 'Instagram' => 'https://www.instagram.com/albanyallstars/', 'Facebook' => 'https://www.facebook.com/AlbanyAllStars', 'TikTok' => 'https://www.tiktok.com/@albanyallstars', 'YouTube' => 'https://www.youtube.com/@AASRD' ), '' ),
 		'central-new-york' => array( 'Central New York Roller Derby', 'Utica, NY', 'https://cnyrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/cnyrollerderby/', 'Facebook' => 'https://www.facebook.com/centralnewyorkrollerderby' ), '' ),
-		'mohawk-valley' => array( 'Mohawk Valley Roller Derby', 'Utica, NY', 'https://www.facebook.com/MVRDNY', array( 'Instagram' => 'https://www.instagram.com/mvrd_ny/', 'Facebook' => 'https://www.facebook.com/MVRDNY' ), '' ),
+		'mohawk-valley' => array( 'Mohawk Valley Roller Derby', 'Utica, NY', 'https://www.facebook.com/MVRDNY', array( 'Instagram' => 'https://www.instagram.com/mvrd_ny/', 'Facebook' => 'https://www.facebook.com/MVRDNY' ), '', 'iorda' ),
 		'fire-storm' => array( 'Firestorm Roller Derby', 'Goshen, NY', 'https://firestormrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/firestormrollerderby/', 'Facebook' => 'https://www.facebook.com/FireStormRollerDerby', 'TikTok' => 'https://www.tiktok.com/@firestormrollerderby' ), '', 'usars' ),
 		'gotham' => array( 'Gotham Roller Derby', 'New York, NY', 'https://www.gothamrollerderby.com/', array( 'Instagram' => 'https://www.instagram.com/gothamrollerderby/', 'Facebook' => 'https://www.facebook.com/gothamderby' ), 'Gotham Junior Roller Derby' ),
 		'hellions-of-troy' => array( 'Hellions of Troy', 'Saratoga Springs, NY', 'https://www.gohellions.com/', array( 'Instagram' => 'https://www.instagram.com/hellionsoftroy/', 'Facebook' => 'https://www.facebook.com/HellionsofTroy' ), '' ),
@@ -159,12 +159,12 @@ function mhm_league_state( $town ) {
 }
 
 /** One set of filter checkboxes. Each option is a value, its label and how many leagues match. */
-function mhm_league_filter( $name, $legend, array $options, $note = '' ) {
+function mhm_league_filter( $name, $legend, array $options, $note = '', $tip = '' ) {
 	$boxes = '';
 	foreach ( $options as list( $value, $label, $count ) ) {
 		$boxes .= '<label><input type="checkbox" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '"> <span>' . esc_html( $label ) . ' (' . (int) $count . ')</span></label>';
 	}
-	return '<fieldset class="mhm-calendar__filters"><legend>' . esc_html( $legend ) . '</legend>' . $boxes
+	return '<fieldset class="mhm-calendar__filters"><legend>' . esc_html( $legend ) . '</legend>' . $tip . $boxes
 		. ( $note ? '<p class="mhm-calendar__note">' . esc_html( $note ) . '</p>' : '' ) . '</fieldset>';
 }
 
@@ -181,6 +181,7 @@ function mhm_render_league_directory() {
 	$total         = 0;
 	$rule_counts   = array(
 		'wftda' => 0,
+		'iorda' => 0,
 		'usars' => 0,
 		'jrda'  => 0,
 	);
@@ -196,7 +197,14 @@ function mhm_render_league_directory() {
 		foreach ( $teams as $team ) {
 			++$total;
 			++$rule_counts[ $team['rules'] ];
+			$rulesets = $team['rules'];
+			// IORDA leagues play by the WFTDA rules, so they match both boxes.
+			if ( 'iorda' === $rulesets ) {
+				++$rule_counts['wftda'];
+				$rulesets = 'wftda iorda';
+			}
 			$badge = array(
+				'iorda' => '<span class="mhm-badge">IORDA</span>',
 				'usars' => '<span class="mhm-badge">USARS</span>',
 				'jrda'  => '<span class="mhm-badge mhm-badge--juniors">Juniors</span>',
 			)[ $team['rules'] ] ?? '';
@@ -204,7 +212,7 @@ function mhm_render_league_directory() {
 			foreach ( $team['social'] as $site => $url ) {
 				$links .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $site ) . '<span class="mhm-sr">: ' . esc_html( $team['name'] ) . '</span></a></li>';
 			}
-			$html .= '<li class="mhm-league" data-state="' . esc_attr( $state ) . '" data-ruleset="' . esc_attr( $team['rules'] ) . '">'
+			$html .= '<li class="mhm-league" data-state="' . esc_attr( $state ) . '" data-ruleset="' . esc_attr( $rulesets ) . '">'
 				. mhm_league_logo( $team['logo'], $team['name'] )
 				. '<h3><a href="' . esc_url( $team['website'] ) . '">' . esc_html( $team['name'] ) . '</a></h3>'
 				. '<p>' . esc_html( $team['town'] ) . '</p>'
@@ -232,10 +240,15 @@ function mhm_render_league_directory() {
 			__( 'Ruleset', 'mid-hudson-misfits' ),
 			array(
 				array( 'wftda', __( 'WFTDA', 'mid-hudson-misfits' ), $rule_counts['wftda'] ),
+				array( 'iorda', __( 'IORDA', 'mid-hudson-misfits' ), $rule_counts['iorda'] ),
 				array( 'usars', __( 'USARS', 'mid-hudson-misfits' ), $rule_counts['usars'] ),
 				array( 'jrda', __( 'JRDA (juniors)', 'mid-hudson-misfits' ), $rule_counts['jrda'] ),
 			),
-			__( 'Juniors play JRDA rules. Only junior programs we could confirm are listed, so ask a league if you don’t see one.', 'mid-hudson-misfits' )
+			__( 'Juniors play JRDA rules. Only junior programs we could confirm are listed, so ask a league if you don’t see one.', 'mid-hudson-misfits' ),
+			mhm_toggletip(
+				__( 'About rulesets', 'mid-hudson-misfits' ),
+				__( 'WFTDA and IORDA (formerly the Men’s Roller Derby Association) are separate organizations that play by the same rules, so the WFTDA filter includes IORDA teams. IORDA leagues are open gender. WFTDA membership is for skaters of marginalized genders, including trans, intersex and gender expansive skaters.', 'mid-hudson-misfits' )
+			)
 		);
 
 	// The sidebar is hidden until the script runs, so there are never checkboxes that do nothing.

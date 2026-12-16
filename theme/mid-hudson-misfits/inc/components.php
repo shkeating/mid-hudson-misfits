@@ -80,6 +80,59 @@ function mhm_event_date( $start, DateTimeZone $tz, $all_day = false ) {
 		. '</time></p>';
 }
 
+/**
+ * A button that shows a short explanation when pressed ("Toggletip" block).
+ *
+ * @param string $label Accessible name of the button, such as "About rulesets".
+ * @param string $text  The explanation. Plain text.
+ */
+function mhm_toggletip( $label, $text ) {
+	if ( '' === trim( (string) $text ) ) {
+		return '';
+	}
+	wp_enqueue_script(
+		'mhm-toggletip',
+		get_theme_file_uri( 'assets/js/toggletip.js' ),
+		array(),
+		(string) filemtime( get_theme_file_path( 'assets/js/toggletip.js' ) ),
+		true
+	);
+	// The button stays hidden until the script runs, and the text shows meanwhile.
+	return '<div class="mhm-toggletip"><button type="button" class="mhm-toggletip__button" aria-label="' . esc_attr( $label ) . '" aria-expanded="false" hidden><span aria-hidden="true">i</span></button>'
+		. '<div class="mhm-toggletip__bubble" role="status">' . esc_html( $text ) . '</div></div>';
+}
+
+function mhm_register_toggletip_block() {
+	register_block_type(
+		'mid-hudson-misfits/toggletip',
+		array(
+			'api_version'     => 3,
+			'title'           => __( 'Toggletip', 'mid-hudson-misfits' ),
+			'description'     => __( 'An info button that shows a short explanation when pressed.', 'mid-hudson-misfits' ),
+			'category'        => 'theme',
+			'icon'            => 'info-outline',
+			'render_callback' => static function ( $attrs ) {
+				return mhm_toggletip( $attrs['label'] ?? '', $attrs['text'] ?? '' );
+			},
+			'attributes'      => array(
+				'label' => array(
+					'type'    => 'string',
+					'default' => 'More information',
+				),
+				'text'  => array(
+					'type'    => 'string',
+					'default' => 'Add your explanation here.',
+				),
+			),
+			'supports'        => array(
+				'autoRegister' => true,
+				'html'         => false,
+			),
+		)
+	);
+}
+add_action( 'init', 'mhm_register_toggletip_block' );
+
 /** Register the tag as a block, so it can be placed on any page. */
 function mhm_register_source_tag_block() {
 	register_block_type(
