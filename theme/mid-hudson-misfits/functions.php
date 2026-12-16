@@ -59,6 +59,20 @@ function mhm_enqueue_components() {
 }
 add_action( 'wp_enqueue_scripts', 'mhm_enqueue_components' );
 
+/**
+ * Icon and new-tab behaviour for links that leave the site. Front end only.
+ */
+function mhm_enqueue_external_links() {
+	wp_enqueue_script(
+		'mhm-external-links',
+		get_theme_file_uri( 'assets/js/external-links.js' ),
+		array(),
+		(string) filemtime( get_theme_file_path( 'assets/js/external-links.js' ) ),
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'mhm_enqueue_external_links' );
+
 function mhm_editor_styles() {
 	add_editor_style( 'assets/css/components.css' );
 }

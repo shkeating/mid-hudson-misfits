@@ -236,7 +236,7 @@ function mhm_render_zeffy_events( $attrs ) {
 			. '</div>'
 			. '<div class="wp-block-buttons"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="'
 			. esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( $label )
-			. '<span class="mhm-sr"> ' . esc_html( sprintf( '%1$s, %2$s (opens %3$s in a new tab)', $row['title'], wp_date( 'F j', $start, $tz ), $opens ) ) . '</span>'
+			. '<span class="mhm-sr"> ' . esc_html( sprintf( '%1$s, %2$s on %3$s', $row['title'], wp_date( 'F j', $start, $tz ), $opens ) ) . '</span>'
 			. '</a></div></div>'
 			. '</li>';
 	}

@@ -165,6 +165,9 @@ main .wp-block-cover:has(.wp-block-group.is-layout-flex>.wp-block-group~h1~.wp-b
 /* Page titles: theme.json sizes the Post Title block as an h2, so give a real h1 the h1 size. */
 h1.wp-block-post-title { font-size: var(--wp--preset--font-size--h-1); }
 
+/* ---------- External links (icon added by external-links.js) ---------- */
+.mhm-ext-icon { display: inline-block; width: 0.8em; height: 0.8em; margin-left: 0.3em; vertical-align: baseline; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
 /* ---------- Source tag (block, also used by the calendar) ---------- */
 .mhm-source-tag { display: inline-block; margin: 0.5rem 0 0; padding: 0.1rem 0.5rem; border-radius: 4px; background: var(--mhm-source); color: var(--mhm-source-text); font-size: 0.875rem; font-weight: 700; }
 
@@ -182,6 +185,7 @@ h1.wp-block-post-title { font-size: var(--wp--preset--font-size--h-1); }
 .mhm-calendar__filters { border: 0; margin: 0 0 0.75rem; padding: 0; min-width: 0; }
 .mhm-calendar__filters legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; color: var(--wp--preset--color--brand-soft); }
 .mhm-calendar__filters label { display: flex; align-items: center; gap: 0.5rem; min-height: 32px; }
+.mhm-calendar__note { margin: 0 0 0.75rem; font-size: 0.8125rem; color: var(--wp--preset--color--grey); }
 .mhm-calendar__filters input { flex: 0 0 auto; width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--mhm-source); }
 @container (min-width: 44rem) {
 	.mhm-calendar-layout:has(> .mhm-calendar-sidebar:not([hidden])) { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem; }

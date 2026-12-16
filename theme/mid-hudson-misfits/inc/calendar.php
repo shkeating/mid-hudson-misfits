@@ -60,7 +60,7 @@ function mhm_stave_calendars() {
 	$calendars = array();
 	foreach ( $leagues as $slug => list( $name, $color ) ) {
 		$calendars[ sanitize_key( $slug ) ] = array(
-			'label' => $name . ' (Stave)',
+			'label' => $name,
 			'ics'   => 'https://stave.app/_/' . $slug . '/calendar/',
 			'group' => 'mid-hudson-misfits' === $slug ? 'misfits' : 'others',
 			'color' => $color,
@@ -188,6 +188,13 @@ function mhm_render_calendar( $attrs ) {
 		$filters .= '</fieldset>';
 		$lists   .= mhm_render_calendar_section( $group, $titles[ $group ], $members, $days );
 	}
+	// One note for all the Stave feeds, in place of tagging each name.
+	foreach ( $calendars as $calendar ) {
+		if ( 'stave.app' === wp_parse_url( $calendar['ics'], PHP_URL_HOST ) ) {
+			$filters .= '<p class="mhm-calendar__note">Local league dates sourced from <a href="https://stave.app/">Stave</a></p>';
+			break;
+		}
+	}
 	$id = wp_unique_id( 'mhm-calendar-filters-' );
 	// The sidebar is hidden until the script runs, so there are never checkboxes that do nothing.
 	return '<div class="mhm-calendar-wrap"><div class="mhm-calendar-layout">'
@@ -280,7 +287,7 @@ function mhm_render_calendar_section( $group, $title, array $calendars, $days ) 
 		$url = mhm_calendar_subscribe_url( $calendar );
 		if ( $url ) {
 			$links .= '<li><a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">'
-				. esc_html( sprintf( 'Add %s to Google Calendar (opens in a new tab)', $calendar['label'] ) ) . '</a></li>';
+				. esc_html( sprintf( 'Add %s to Google Calendar', $calendar['label'] ) ) . '</a></li>';
 		}
 	}
 	if ( $links ) {
