@@ -162,13 +162,16 @@ main .wp-block-cover .wp-block-group.is-layout-flex:has(>.wp-block-group~h1~.wp-
 main .wp-block-cover:has(.wp-block-group.is-layout-flex>.wp-block-group~h1~.wp-block-group){min-height:0!important;padding-block:24px 36px}
 }
 
+/* Page titles: theme.json sizes the Post Title block as an h2, so give a real h1 the h1 size. */
+h1.wp-block-post-title { font-size: var(--wp--preset--font-size--h-1); }
+
 /* ---------- Source tag (block, also used by the calendar) ---------- */
 .mhm-source-tag { display: inline-block; margin: 0.5rem 0 0; padding: 0.1rem 0.5rem; border-radius: 4px; background: var(--mhm-source); color: var(--mhm-source-text); font-size: 0.875rem; font-weight: 700; }
 
 /* ---------- Combined calendar ---------- */
 /* Rows are the event row component above; border and shadow take the calendar's colour. */
 .mhm-calendar + .mhm-calendar { margin-top: 4rem; }
-.mhm-calendar h2 { border-bottom: 4px solid var(--wp--preset--color--brand); padding-bottom: 0.5rem; }
+.mhm-calendar h2 { font-size: var(--wp--preset--font-size--h-3); letter-spacing: 3px; border-bottom: 4px solid var(--wp--preset--color--brand); padding-bottom: 0.5rem; }
 .mhm-calendar h3, .mhm-calendar h4 { font-family: var(--wp--preset--font-family--dm-sans); font-weight: 700; letter-spacing: 0; text-transform: none; }
 .mhm-calendar h3 { color: var(--wp--preset--color--brand-soft); font-size: 1.5rem; margin: 2.5rem 0 1rem; }
 .mhm-calendar-wrap { container-type: inline-size; }
