@@ -181,9 +181,20 @@ function mhm_render_calendar( $attrs ) {
 	$filters = '';
 	$lists   = '';
 	foreach ( array_filter( $groups ) as $group => $members ) {
-		$filters .= '<fieldset class="mhm-calendar__filters" data-group="' . esc_attr( $group ) . '"><legend>' . esc_html( $titles[ $group ] ) . '</legend>';
+		$boxes = '';
 		foreach ( $members as $key => $calendar ) {
-			$filters .= '<label style="' . esc_attr( mhm_source_style( $calendar['color'] ) ) . '"><input type="checkbox" value="' . esc_attr( $key ) . '"' . ( empty( $calendar['off'] ) ? ' checked' : '' ) . '> ' . esc_html( $calendar['label'] ) . '</label>';
+			$boxes .= '<label style="' . esc_attr( mhm_source_style( $calendar['color'] ) ) . '"><input type="checkbox" value="' . esc_attr( $key ) . '"' . ( empty( $calendar['off'] ) ? ' checked' : '' ) . '> ' . esc_html( $calendar['label'] ) . '</label>';
+		}
+		$filters .= '<fieldset class="mhm-calendar__filters" data-group="' . esc_attr( $group ) . '">';
+		if ( 'others' === $group ) {
+			// One checkbox for all of them, and a button that opens the list to pick from.
+			$list_id  = wp_unique_id( 'mhm-calendar-leagues-' );
+			$filters .= '<legend class="mhm-sr">' . esc_html( $titles[ $group ] ) . '</legend>'
+				. '<div class="mhm-calendar__parent"><label><input type="checkbox" class="mhm-calendar__all" checked> ' . esc_html( $titles[ $group ] ) . '</label>'
+				. '<button type="button" aria-expanded="false" aria-controls="' . esc_attr( $list_id ) . '"><span class="mhm-sr">' . esc_html__( 'Choose leagues', 'mid-hudson-misfits' ) . '</span></button></div>'
+				. '<div class="mhm-calendar__children" id="' . esc_attr( $list_id ) . '" hidden>' . $boxes . '</div>';
+		} else {
+			$filters .= '<legend>' . esc_html( $titles[ $group ] ) . '</legend>' . $boxes;
 		}
 		$filters .= '</fieldset>';
 		$lists   .= mhm_render_calendar_section( $group, $titles[ $group ], $members, $days );

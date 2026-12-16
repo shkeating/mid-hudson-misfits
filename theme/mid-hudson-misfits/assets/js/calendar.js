@@ -3,7 +3,10 @@ document.querySelectorAll( '.mhm-calendar' ).forEach( ( calendar ) => {
 	// This section's checkboxes are in the sidebar beside it.
 	const layout = calendar.closest( '.mhm-calendar-layout' );
 	const filters = layout.querySelector( `fieldset[data-group="${ calendar.dataset.group }"]` );
-	const boxes = [ ...filters.querySelectorAll( 'input' ) ];
+	const boxes = [ ...filters.querySelectorAll( 'input:not(.mhm-calendar__all)' ) ];
+	// The parent checkbox and expand button, where a group has them.
+	const all = filters.querySelector( '.mhm-calendar__all' );
+	const toggle = filters.querySelector( 'button[aria-controls]' );
 	const events = [ ...calendar.querySelectorAll( '[data-calendar]' ) ];
 	const empty = calendar.querySelector( '.mhm-calendar__empty' );
 	const status = calendar.querySelector( '[role="status"]' );
@@ -28,18 +31,36 @@ document.querySelectorAll( '.mhm-calendar' ).forEach( ( calendar ) => {
 		} );
 		const count = events.filter( ( event ) => ! event.hidden ).length;
 		empty.hidden = count > 0;
+		if ( all ) {
+			all.checked = shown.length === boxes.length;
+			all.indeterminate = shown.length > 0 && shown.length < boxes.length;
+		}
 		return count;
+	};
+
+	const changed = () => {
+		const count = update();
+		status.textContent = count === 1 ? '1 event shown' : `${ count } events shown`;
+		try {
+			const now = Object.fromEntries( boxes.map( ( box ) => [ box.value, box.checked ] ) );
+			localStorage.setItem( key, JSON.stringify( { ...saved(), ...now } ) );
+		} catch ( e ) {}
 	};
 
 	boxes.forEach( ( box ) => {
 		box.checked = choices[ box.value ] ?? box.defaultChecked;
-		box.addEventListener( 'change', () => {
-			const count = update();
-			status.textContent = count === 1 ? '1 event shown' : `${ count } events shown`;
-			try {
-				localStorage.setItem( key, JSON.stringify( { ...saved(), [ box.value ]: box.checked } ) );
-			} catch ( e ) {}
+		box.addEventListener( 'change', changed );
+	} );
+	all?.addEventListener( 'change', () => {
+		boxes.forEach( ( box ) => {
+			box.checked = all.checked;
 		} );
+		changed();
+	} );
+	toggle?.addEventListener( 'click', () => {
+		const open = toggle.getAttribute( 'aria-expanded' ) !== 'true';
+		toggle.setAttribute( 'aria-expanded', open );
+		document.getElementById( toggle.getAttribute( 'aria-controls' ) ).hidden = ! open;
 	} );
 	update();
 } );
