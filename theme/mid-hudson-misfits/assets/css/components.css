@@ -171,9 +171,19 @@ main .wp-block-cover:has(.wp-block-group.is-layout-flex>.wp-block-group~h1~.wp-b
 .mhm-calendar h2 { border-bottom: 4px solid var(--wp--preset--color--brand); padding-bottom: 0.5rem; }
 .mhm-calendar h3, .mhm-calendar h4 { font-family: var(--wp--preset--font-family--dm-sans); font-weight: 700; letter-spacing: 0; text-transform: none; }
 .mhm-calendar h3 { color: var(--wp--preset--color--brand-soft); font-size: 1.5rem; margin: 2.5rem 0 1rem; }
-.mhm-calendar__filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; border: 1px solid var(--wp--preset--color--grey); padding: 0.75rem 1rem; font-size: 0.9375rem; }
-.mhm-calendar__filters[hidden] { display: none; }
-.mhm-calendar__filters label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; }
-.mhm-calendar__filters input { width: 1.25rem; height: 1.25rem; accent-color: var(--mhm-source); }
+.mhm-calendar-wrap { container-type: inline-size; }
+.mhm-calendar-main { min-width: 0; }
+.mhm-calendar-main > .mhm-calendar:first-child > h2 { margin-top: 0; }
+.mhm-calendar-sidebar { margin-bottom: 1.5rem; border: 1px solid var(--wp--preset--color--grey); border-radius: 6px; padding: 0 0.75rem; font-size: 0.875rem; line-height: 1.3; }
+.mhm-calendar-sidebar summary { cursor: pointer; padding: 0.75rem 0; font-size: 1rem; font-weight: 700; }
+.mhm-calendar__filters { border: 0; margin: 0 0 0.75rem; padding: 0; min-width: 0; }
+.mhm-calendar__filters legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; color: var(--wp--preset--color--brand-soft); }
+.mhm-calendar__filters label { display: flex; align-items: center; gap: 0.5rem; min-height: 32px; }
+.mhm-calendar__filters input { flex: 0 0 auto; width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--mhm-source); }
+@container (min-width: 44rem) {
+	.mhm-calendar-layout:has(> .mhm-calendar-sidebar:not([hidden])) { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem; }
+	/* Stays in view below the sticky header, and scrolls by itself if the screen is short. */
+	.mhm-calendar-sidebar { position: sticky; top: calc(var(--wp-admin--admin-bar--height, 0px) + 8.5rem); align-self: start; max-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px) - 9.5rem); overflow-y: auto; margin-bottom: 0; }
+}
 .mhm-calendar .mhm-event-row { flex-wrap: nowrap; align-items: flex-start; border-color: var(--mhm-source); box-shadow: 6px 6px 0 0 var(--mhm-source); overflow-wrap: anywhere; }
 .mhm-calendar .mhm-event-row[hidden] { display: none; }

@@ -177,15 +177,28 @@ function mhm_render_calendar( $attrs ) {
 		'misfits' => __( 'Misfits', 'mid-hudson-misfits' ),
 		'others'  => __( 'Other leagues', 'mid-hudson-misfits' ),
 	);
-	$html = '';
+	// Checkboxes go in a sidebar beside the lists, one set per section.
+	$filters = '';
+	$lists   = '';
 	foreach ( array_filter( $groups ) as $group => $members ) {
-		$html .= mhm_render_calendar_section( $titles[ $group ], $members, $days );
+		$filters .= '<fieldset class="mhm-calendar__filters" data-group="' . esc_attr( $group ) . '"><legend>' . esc_html( $titles[ $group ] ) . '</legend>';
+		foreach ( $members as $key => $calendar ) {
+			$filters .= '<label style="' . esc_attr( mhm_source_style( $calendar['color'] ) ) . '"><input type="checkbox" value="' . esc_attr( $key ) . '"' . ( empty( $calendar['off'] ) ? ' checked' : '' ) . '> ' . esc_html( $calendar['label'] ) . '</label>';
+		}
+		$filters .= '</fieldset>';
+		$lists   .= mhm_render_calendar_section( $group, $titles[ $group ], $members, $days );
 	}
-	return $html;
+	$id = wp_unique_id( 'mhm-calendar-filters-' );
+	// The sidebar is hidden until the script runs, so there are never checkboxes that do nothing.
+	return '<div class="mhm-calendar-wrap"><div class="mhm-calendar-layout">'
+		. '<aside class="mhm-calendar-sidebar" aria-labelledby="' . esc_attr( $id ) . '" hidden><details open>'
+		. '<summary id="' . esc_attr( $id ) . '">' . esc_html__( 'Filter calendars', 'mid-hudson-misfits' ) . '</summary>'
+		. $filters . '</details></aside>'
+		. '<div class="mhm-calendar-main">' . $lists . '</div></div></div>';
 }
 
-/** One section: its own checkboxes, event list and subscribe links. */
-function mhm_render_calendar_section( $title, array $calendars, $days ) {
+/** One section: its event list and subscribe links. */
+function mhm_render_calendar_section( $group, $title, array $calendars, $days ) {
 	$tz     = new DateTimeZone( 'America/New_York' );
 	$from   = new DateTimeImmutable( 'today', $tz );
 	$to     = $from->modify( '+' . $days . ' days' );
@@ -213,14 +226,8 @@ function mhm_render_calendar_section( $title, array $calendars, $days ) {
 		}
 	);
 
-	// Hidden until the script runs, so there are never checkboxes that do nothing.
-	$html = '<section class="mhm-calendar"><h2>' . esc_html( $title ) . '</h2>'
-		. '<fieldset class="mhm-calendar__filters" hidden><legend>'
-		. esc_html( sprintf( 'Show %s calendars', $title ) ) . '</legend>';
-	foreach ( $calendars as $key => $calendar ) {
-		$html .= '<label style="' . esc_attr( mhm_source_style( $calendar['color'] ) ) . '"><input type="checkbox" value="' . esc_attr( $key ) . '"' . ( empty( $calendar['off'] ) ? ' checked' : '' ) . '> ' . esc_html( $calendar['label'] ) . '</label>';
-	}
-	$html .= '</fieldset><p class="mhm-sr" role="status"></p>';
+	$html = '<section class="mhm-calendar" data-group="' . esc_attr( $group ) . '"><h2>' . esc_html( $title ) . '</h2>'
+		. '<p class="mhm-sr" role="status"></p>';
 
 	if ( $failed ) {
 		$html .= '<p>' . esc_html( sprintf( 'Could not load right now: %s.', implode( ', ', $failed ) ) ) . '</p>';
@@ -277,7 +284,8 @@ function mhm_render_calendar_section( $title, array $calendars, $days ) {
 		}
 	}
 	if ( $links ) {
-		$html .= '<h3>' . esc_html( sprintf( 'Subscribe to %s calendars', $title ) ) . '</h3><ul>' . $links . '</ul>';
+		$heading = 'others' === $group ? __( 'Subscribe to other leagues’ calendars', 'mid-hudson-misfits' ) : __( 'Subscribe to Misfits calendars', 'mid-hudson-misfits' );
+		$html   .= '<h3>' . esc_html( $heading ) . '</h3><ul>' . $links . '</ul>';
 	}
 	return $html . '</section>';
 }

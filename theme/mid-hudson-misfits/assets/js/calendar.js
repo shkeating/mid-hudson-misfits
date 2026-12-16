@@ -1,6 +1,8 @@
 /* Show or hide events by calendar. The choice is remembered on this device. */
 document.querySelectorAll( '.mhm-calendar' ).forEach( ( calendar ) => {
-	const filters = calendar.querySelector( '.mhm-calendar__filters' );
+	// This section's checkboxes are in the sidebar beside it.
+	const layout = calendar.closest( '.mhm-calendar-layout' );
+	const filters = layout.querySelector( `fieldset[data-group="${ calendar.dataset.group }"]` );
 	const boxes = [ ...filters.querySelectorAll( 'input' ) ];
 	const events = [ ...calendar.querySelectorAll( '[data-calendar]' ) ];
 	const empty = calendar.querySelector( '.mhm-calendar__empty' );
@@ -39,6 +41,12 @@ document.querySelectorAll( '.mhm-calendar' ).forEach( ( calendar ) => {
 			} catch ( e ) {}
 		} );
 	} );
-	filters.hidden = false;
 	update();
+} );
+
+// Show the sidebar now it works. On narrow screens it starts folded up.
+document.querySelectorAll( '.mhm-calendar-wrap' ).forEach( ( wrap ) => {
+	const sidebar = wrap.querySelector( '.mhm-calendar-sidebar' );
+	sidebar.querySelector( 'details' ).open = wrap.clientWidth >= 704;
+	sidebar.hidden = false;
 } );
