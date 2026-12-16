@@ -6,10 +6,15 @@ document.querySelectorAll( '.mhm-calendar' ).forEach( ( calendar ) => {
 	const empty = calendar.querySelector( '.mhm-calendar__empty' );
 	const status = calendar.querySelector( '[role="status"]' );
 	const key = 'mhm-calendar-choices';
-	let choices = {};
-	try {
-		choices = JSON.parse( localStorage.getItem( key ) ) || {};
-	} catch ( e ) {}
+	// Read again before each save, because both sections share this list.
+	const saved = () => {
+		try {
+			return JSON.parse( localStorage.getItem( key ) ) || {};
+		} catch ( e ) {
+			return {};
+		}
+	};
+	const choices = saved();
 
 	const update = () => {
 		const shown = boxes.filter( ( box ) => box.checked ).map( ( box ) => box.value );
@@ -29,9 +34,8 @@ document.querySelectorAll( '.mhm-calendar' ).forEach( ( calendar ) => {
 		box.addEventListener( 'change', () => {
 			const count = update();
 			status.textContent = count === 1 ? '1 event shown' : `${ count } events shown`;
-			choices[ box.value ] = box.checked;
 			try {
-				localStorage.setItem( key, JSON.stringify( choices ) );
+				localStorage.setItem( key, JSON.stringify( { ...saved(), [ box.value ]: box.checked } ) );
 			} catch ( e ) {}
 		} );
 	} );

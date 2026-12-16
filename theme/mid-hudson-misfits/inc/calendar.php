@@ -19,9 +19,11 @@
  *     ),
  *   ) );
  *
- * Public Stave calendars for nearby leagues are built in (see
- * mhm_stave_calendars()) and start unchecked. An entry in MHM_CALENDARS with
- * the same key replaces the built-in one.
+ * Public Stave calendars are built in (see mhm_stave_calendars()). An entry in
+ * MHM_CALENDARS with the same key replaces the built-in one.
+ *
+ * The block has two sections, "Misfits" and "Other leagues". Entries in
+ * MHM_CALENDARS go under Misfits unless they set 'group' => 'others'.
  *
  * A calendar with "roles" is only shown to logged-in people with one of those
  * roles, and to administrators. A private Google address with no roles set is
@@ -56,8 +58,7 @@ function mhm_stave_calendars() {
 		$calendars[ sanitize_key( $slug ) ] = array(
 			'label' => $name . ' (Stave)',
 			'ics'   => 'https://stave.app/_/' . $slug . '/calendar/',
-			// Our own shows by default; other leagues are opt-in.
-			'off'   => 'mid-hudson-misfits' !== $slug,
+			'group' => 'mid-hudson-misfits' === $slug ? 'misfits' : 'others',
 		);
 	}
 	return $calendars;
@@ -108,7 +109,7 @@ function mhm_calendar_subscribe_url( array $calendar ) {
 	return $id ? 'https://calendar.google.com/calendar/render?cid=' . rawurlencode( $id ) : '';
 }
 
-/** Render the block. */
+/** Render the block: our calendars first, then other leagues'. */
 function mhm_render_calendar( $attrs ) {
 	$calendars = mhm_visible_calendars();
 	if ( ! $calendars ) {
@@ -117,9 +118,39 @@ function mhm_render_calendar( $attrs ) {
 			: '';
 	}
 
+	$groups = array(
+		'misfits' => array(),
+		'others'  => array(),
+	);
+	foreach ( $calendars as $key => $calendar ) {
+		$groups[ 'others' === ( $calendar['group'] ?? '' ) ? 'others' : 'misfits' ][ $key ] = $calendar;
+	}
+
+	wp_enqueue_script(
+		'mhm-calendar',
+		get_theme_file_uri( 'assets/js/calendar.js' ),
+		array(),
+		(string) filemtime( get_theme_file_path( 'assets/js/calendar.js' ) ),
+		true
+	);
+
+	$days   = max( 1, (int) ( $attrs['days'] ?? 90 ) );
+	$titles = array(
+		'misfits' => __( 'Misfits', 'mid-hudson-misfits' ),
+		'others'  => __( 'Other leagues', 'mid-hudson-misfits' ),
+	);
+	$html = '';
+	foreach ( array_filter( $groups ) as $group => $members ) {
+		$html .= mhm_render_calendar_section( $titles[ $group ], $members, $days );
+	}
+	return $html;
+}
+
+/** One section: its own checkboxes, event list and subscribe links. */
+function mhm_render_calendar_section( $title, array $calendars, $days ) {
 	$tz     = new DateTimeZone( 'America/New_York' );
 	$from   = new DateTimeImmutable( 'today', $tz );
-	$to     = $from->modify( '+' . max( 1, (int) ( $attrs['days'] ?? 90 ) ) . ' days' );
+	$to     = $from->modify( '+' . $days . ' days' );
 	$rows   = array();
 	$failed = array();
 	foreach ( $calendars as $key => $calendar ) {
@@ -143,17 +174,10 @@ function mhm_render_calendar( $attrs ) {
 		}
 	);
 
-	wp_enqueue_script(
-		'mhm-calendar',
-		get_theme_file_uri( 'assets/js/calendar.js' ),
-		array(),
-		(string) filemtime( get_theme_file_path( 'assets/js/calendar.js' ) ),
-		true
-	);
-
 	// Hidden until the script runs, so there are never checkboxes that do nothing.
-	$html = '<div class="mhm-calendar"><fieldset class="mhm-calendar__filters" hidden><legend>'
-		. esc_html__( 'Show calendars', 'mid-hudson-misfits' ) . '</legend>';
+	$html = '<section class="mhm-calendar"><h2>' . esc_html( $title ) . '</h2>'
+		. '<fieldset class="mhm-calendar__filters" hidden><legend>'
+		. esc_html( sprintf( 'Show %s calendars', $title ) ) . '</legend>';
 	foreach ( $calendars as $key => $calendar ) {
 		$html .= '<label><input type="checkbox" value="' . esc_attr( $key ) . '"' . ( empty( $calendar['off'] ) ? ' checked' : '' ) . '> ' . esc_html( $calendar['label'] ) . '</label>';
 	}
@@ -167,7 +191,7 @@ function mhm_render_calendar( $attrs ) {
 	foreach ( $rows as $row ) {
 		$heading = wp_date( 'F Y', $row['start'], $tz );
 		if ( $heading !== $month ) {
-			$html .= ( $month ? '</ul></section>' : '' ) . '<section class="mhm-calendar__month"><h2>' . esc_html( $heading ) . '</h2><ul class="mhm-calendar__list">';
+			$html .= ( $month ? '</ul></section>' : '' ) . '<section class="mhm-calendar__month"><h3>' . esc_html( $heading ) . '</h3><ul class="mhm-calendar__list">';
 			$month = $heading;
 		}
 		if ( $row['all_day'] ) {
@@ -183,11 +207,11 @@ function mhm_render_calendar( $attrs ) {
 				$when .= ' to ' . wp_date( $same ? 'g:ia' : 'l, F j, g:ia', $row['end'], $tz );
 			}
 		}
-		$title = esc_html( $row['title'] );
+		$name = esc_html( $row['title'] );
 		if ( 0 === strpos( $row['url'], 'https://' ) ) {
-			$title = '<a href="' . esc_url( $row['url'] ) . '">' . $title . '</a>';
+			$name = '<a href="' . esc_url( $row['url'] ) . '">' . $name . '</a>';
 		}
-		$html .= '<li data-calendar="' . esc_attr( $row['key'] ) . '"><h3>' . $title . '</h3>'
+		$html .= '<li data-calendar="' . esc_attr( $row['key'] ) . '"><h4>' . $name . '</h4>'
 			. '<p><time datetime="' . esc_attr( wp_date( $row['all_day'] ? 'Y-m-d' : 'c', $row['start'], $tz ) ) . '">' . esc_html( $when ) . '</time></p>'
 			. '<p>' . esc_html( implode( ' · ', array_filter( array( $row['calendar'], $row['place'] ) ) ) ) . '</p></li>';
 	}
@@ -203,9 +227,9 @@ function mhm_render_calendar( $attrs ) {
 		}
 	}
 	if ( $links ) {
-		$html .= '<h2>' . esc_html__( 'Subscribe', 'mid-hudson-misfits' ) . '</h2><ul>' . $links . '</ul>';
+		$html .= '<h3>' . esc_html( sprintf( 'Subscribe to %s calendars', $title ) ) . '</h3><ul>' . $links . '</ul>';
 	}
-	return $html . '</div>';
+	return $html . '</section>';
 }
 
 /** Register the block. autoRegister gives it a live preview in the editor. */

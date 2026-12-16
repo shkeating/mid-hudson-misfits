@@ -169,4 +169,5 @@ main .wp-block-cover:has(.wp-block-group.is-layout-flex>.wp-block-group~h1~.wp-b
 .mhm-calendar__filters input { width: 1.25rem; height: 1.25rem; }
 .mhm-calendar__list { list-style: none; padding-left: 0; }
 .mhm-calendar__list li { border-bottom: 1px solid currentColor; padding: 0.75rem 0; }
-.mhm-calendar__list h3, .mhm-calendar__list p { margin: 0; }
+.mhm-calendar__list h4, .mhm-calendar__list p { margin: 0; }
+.mhm-calendar + .mhm-calendar { margin-top: 3rem; }
