@@ -291,7 +291,11 @@ function mhm_render_league_directory() {
 		. '<div class="mhm-calendar-main"><p class="mhm-league-count" role="status">' . (int) $total . ' teams</p>'
 		. $html
 		. '<p class="mhm-league-none" hidden>' . esc_html__( 'No teams match these filters. Try clearing one.', 'mid-hudson-misfits' ) . '</p>'
-		. '<p class="mhm-league-footnote">' . esc_html__( 'Independent means we did not find the team on the member list of a governing body (WFTDA, IORDA, USARS or JRDA) as of December 2026. Independent teams may still play by one of these rulesets.', 'mid-hudson-misfits' ) . '</p>'
+		. '<div class="mhm-league-footnote">'
+		. '<p>' . esc_html__( 'This list is a community resource, last updated December 2026.', 'mid-hudson-misfits' ) . '</p>'
+		. '<p>' . esc_html__( 'We used team websites, social profiles and sanctioning bodies’ websites to tell which teams are sanctioned or affiliated and which are independent. Independent means we did not find the team listed by a governing body (WFTDA, IORDA, USARS or JRDA). Independent teams may still play by one of these rulesets.', 'mid-hudson-misfits' ) . '</p>'
+		. '<p>' . esc_html__( 'Spot a mistake, or know a team within about 3 hours of our rink in Accord, NY? The page is maintained by', 'mid-hudson-misfits' )
+		. ' <a href="https://www.instagram.com/shkatin/">@shkatin</a> ' . esc_html__( 'on Instagram. Send a DM.', 'mid-hudson-misfits' ) . '</p></div>'
 		. '</div></div></div>';
 }
 
