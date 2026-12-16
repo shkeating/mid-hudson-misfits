@@ -179,9 +179,9 @@ h1.wp-block-post-title { font-size: var(--wp--preset--font-size--h-1); }
 .mhm-league-directory .mhm-filter-group { border-top: 1px solid var(--wp--preset--color--grey); }
 .mhm-league-directory .mhm-filter-group summary { padding: 0.5rem 0; font-size: 0.875rem; color: var(--wp--preset--color--brand-soft); }
 .mhm-league-directory .mhm-calendar__filters { margin-bottom: 0.5rem; }
-.mhm-league-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 0; border-top: 1px solid var(--wp--preset--color--grey); }
-.mhm-league-actions .wp-block-button__link { padding: 0.5rem 0.75rem; font-size: 0.8125rem; }
-.mhm-league-actions .mhm-league-clear .wp-block-button__link { background: transparent; color: #fff; border: 1px solid #fff; box-shadow: none; }
+.mhm-league-directory .mhm-league-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0.75rem 0; border-top: 1px solid var(--wp--preset--color--grey); background: #000; }
+.mhm-league-directory .mhm-league-actions .wp-block-button { margin: 0; }
+.mhm-league-directory .mhm-league-actions .wp-block-button__link { width: 100%; padding: 8px 4px; font-size: 0.8125rem; line-height: 1.2; box-shadow: none; cursor: pointer; }
 ul.mhm-leagues { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.5rem; margin: 0 0 2rem; padding: 0; list-style: none; }
 .mhm-league .mhm-league-logo { width: 6rem; height: 6rem; font-size: 1.75rem; }
 .mhm-league h3 { margin: 0.75rem 0 0; font-family: var(--wp--preset--font-family--dm-sans); font-size: 1.125rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
@@ -241,6 +241,9 @@ ul.mhm-leagues { display: grid; grid-template-columns: repeat(auto-fill, minmax(
 .mhm-calendar__note { margin: 0 0 0.75rem; font-size: 0.8125rem; color: var(--wp--preset--color--grey); }
 .mhm-calendar__filters input { flex: 0 0 auto; width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--mhm-source); }
 @container (min-width: 44rem) {
+	/* The league filter buttons stay in reach, without covering whatever has focus. */
+	.mhm-league-directory .mhm-calendar-sidebar { scroll-padding-bottom: 4.5rem; }
+	.mhm-league-directory .mhm-league-actions { position: sticky; bottom: 0; }
 	.mhm-calendar-layout:has(> .mhm-calendar-sidebar:not([hidden])) { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem; }
 	/* Stays in view below the sticky header, and scrolls by itself if the screen is short. */
 	.mhm-calendar-sidebar { position: sticky; top: calc(var(--wp-admin--admin-bar--height, 0px) + 8.5rem); align-self: start; max-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px) - 9.5rem); overflow-y: auto; margin-bottom: 0; }
