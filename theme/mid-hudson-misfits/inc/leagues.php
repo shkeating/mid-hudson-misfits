@@ -156,7 +156,7 @@ function mhm_render_league_directory() {
 			}
 		);
 		$state_options[] = array( $state, $state, count( $leagues ) );
-		$html           .= '<section class="mhm-league-state"><h3>' . esc_html( $state ) . '</h3><ul class="mhm-leagues">';
+		$html           .= '<section class="mhm-league-state"><h2>' . esc_html( $state ) . '</h2><ul class="mhm-leagues">';
 		foreach ( $leagues as $key => list( $name, $town, $website, $social, $juniors, $associations ) ) {
 			++$total;
 			$listed        = $associations ? array_map( 'strtolower', $associations ) : array( 'none' );
@@ -170,7 +170,7 @@ function mhm_render_league_directory() {
 			}
 			$html .= '<li class="mhm-league" data-state="' . esc_attr( $state ) . '" data-association="' . esc_attr( implode( ' ', $listed ) ) . '" data-juniors="' . ( '' !== $juniors ? 'yes' : 'no' ) . '">'
 				. mhm_league_logo( $key, $name )
-				. '<h4><a href="' . esc_url( $website ) . '">' . esc_html( $name ) . '</a></h4>'
+				. '<h3><a href="' . esc_url( $website ) . '">' . esc_html( $name ) . '</a></h3>'
 				. '<p>' . esc_html( $town ) . '</p>'
 				. mhm_league_badges( $juniors, $associations )
 				. ( $links ? '<ul class="mhm-league__social">' . $links . '</ul>' : '' )
