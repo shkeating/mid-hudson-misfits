@@ -176,6 +176,11 @@ h1.wp-block-post-title { font-size: var(--wp--preset--font-size--h-1); }
 .mhm-league-logo--initials { display: inline-flex; align-items: center; justify-content: center; background: var(--mhm-source); color: var(--mhm-source-text); font-size: 0.875rem; font-weight: 700; line-height: 1; }
 /* League filters: a heading, a collapsible set for each category, then the two buttons. */
 .mhm-league-directory .mhm-league-filters__title { margin: 0; padding: 0.75rem 0 0.5rem; font-size: 1.125rem; line-height: 1.3; }
+/* Narrow screens: the heading is a button that opens the panel. */
+.mhm-league-directory .mhm-league-filters__title:has(button) { padding: 0; }
+.mhm-league-directory .mhm-league-filters__toggle { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 2.75rem; margin: 0; padding: 0.5rem 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: pointer; }
+.mhm-league-directory .mhm-league-filters__toggle::before { content: "\25B6"; content: "\25B6" / ""; font-size: 0.65em; }
+.mhm-league-directory .mhm-league-filters__toggle[aria-expanded="true"]::before { content: "\25BC"; content: "\25BC" / ""; }
 .mhm-league-directory .mhm-filter-group { border-top: 1px solid var(--wp--preset--color--grey); }
 .mhm-league-directory .mhm-filter-group summary { padding: 0.5rem 0; font-size: 0.875rem; color: var(--wp--preset--color--brand-soft); }
 .mhm-league-directory .mhm-calendar__filters { margin-bottom: 0.5rem; }

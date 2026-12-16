@@ -78,5 +78,20 @@ document.querySelectorAll( '.mhm-league-directory' ).forEach( ( directory ) => {
 	sidebar.querySelectorAll( 'details' ).forEach( ( group ) => {
 		group.open = wide;
 	} );
+	// There the whole panel starts closed, behind a button inside its heading.
+	if ( ! wide ) {
+		const title = sidebar.querySelector( '.mhm-league-filters__title' );
+		const toggle = document.createElement( 'button' );
+		toggle.type = 'button';
+		toggle.className = 'mhm-league-filters__toggle';
+		toggle.textContent = title.textContent;
+		toggle.setAttribute( 'aria-expanded', 'false' );
+		title.replaceChildren( toggle );
+		form.hidden = true;
+		toggle.addEventListener( 'click', () => {
+			form.hidden = ! form.hidden;
+			toggle.setAttribute( 'aria-expanded', String( ! form.hidden ) );
+		} );
+	}
 	sidebar.hidden = false;
 } );
