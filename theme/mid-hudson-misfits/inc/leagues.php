@@ -194,7 +194,9 @@ function mhm_league_filter( $name, $legend, array $options ) {
 		$boxes .= '<div class="mhm-filter-option"><label><input type="checkbox" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '"> <span>' . esc_html( $label ) . ' (' . (int) $count . ')</span></label>'
 			. ( $option[3] ?? '' ) . '</div>';
 	}
-	return '<fieldset class="mhm-calendar__filters"><legend>' . esc_html( $legend ) . '</legend>' . $boxes . '</fieldset>';
+	// The summary opens and closes the set; the hidden legend still names the group of checkboxes.
+	return '<details class="mhm-filter-group" open><summary>' . esc_html( $legend ) . '</summary>'
+		. '<fieldset class="mhm-calendar__filters"><legend class="mhm-sr">' . esc_html( $legend ) . '</legend>' . $boxes . '</fieldset></details>';
 }
 
 /** Every league and junior team, by state, with logo and links, and filters beside them. */
@@ -296,11 +298,13 @@ function mhm_render_league_directory() {
 
 	// The sidebar is hidden until the script runs, so there are never checkboxes that do nothing.
 	return '<div class="mhm-calendar-wrap mhm-league-directory"><div class="mhm-calendar-layout">'
-		. '<aside class="mhm-calendar-sidebar" aria-labelledby="' . esc_attr( $id ) . '" hidden><details open>'
-		. '<summary id="' . esc_attr( $id ) . '">' . esc_html__( 'Filter leagues', 'mid-hudson-misfits' ) . '</summary>'
+		. '<aside class="mhm-calendar-sidebar" aria-labelledby="' . esc_attr( $id ) . '" hidden>'
+		. '<h2 class="mhm-league-filters__title" id="' . esc_attr( $id ) . '">' . esc_html__( 'Filter leagues', 'mid-hudson-misfits' ) . '</h2>'
 		. '<form>' . $filters
+		. '<div class="mhm-league-actions">'
+		. '<div class="wp-block-button"><button type="submit" class="wp-block-button__link wp-element-button">' . esc_html__( 'Apply filters', 'mid-hudson-misfits' ) . '</button></div>'
 		. '<div class="wp-block-button mhm-league-clear"><button type="reset" class="wp-block-button__link wp-element-button">' . esc_html__( 'Clear filters', 'mid-hudson-misfits' ) . '</button></div>'
-		. '</form></details></aside>'
+		. '</div></form></aside>'
 		. '<div class="mhm-calendar-main"><p class="mhm-league-count" role="status">' . (int) $total . ' teams</p>'
 		. $html
 		. '<p class="mhm-league-none" hidden>' . esc_html__( 'No teams match these filters. Try clearing one.', 'mid-hudson-misfits' ) . '</p>'

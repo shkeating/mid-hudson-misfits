@@ -1,4 +1,7 @@
-/* Filter the league directory. Within a set, any ticked box matches; across sets, all must. */
+/*
+ * Filter the league directory. Within a set, any ticked box matches; across sets, all must.
+ * Nothing changes until "Apply filters" or "Clear filters" is pressed.
+ */
 document.querySelectorAll( '.mhm-league-directory' ).forEach( ( directory ) => {
 	const sidebar = directory.querySelector( '.mhm-calendar-sidebar' );
 	const form = sidebar.querySelector( 'form' );
@@ -21,16 +24,27 @@ document.querySelectorAll( '.mhm-league-directory' ).forEach( ( directory ) => {
 		directory.querySelectorAll( '.mhm-league-state' ).forEach( ( state ) => {
 			state.hidden = ! state.querySelector( '.mhm-league:not([hidden])' );
 		} );
-		status.textContent = count === leagues.length ? `${ count } teams` : `Showing ${ count } of ${ leagues.length } teams`;
+		const message = count === leagues.length ? `${ count } teams` : `Showing ${ count } of ${ leagues.length } teams`;
+		// Emptied first, so the count is announced even when it has not changed.
+		status.textContent = '';
+		setTimeout( () => {
+			status.textContent = message;
+		}, 100 );
 		none.hidden = count > 0;
 	};
 
-	form.addEventListener( 'change', update );
+	form.addEventListener( 'submit', ( event ) => {
+		event.preventDefault();
+		update();
+	} );
 	// The boxes are cleared after this event, so wait a moment.
 	form.addEventListener( 'reset', () => setTimeout( update ) );
 	update();
 
 	// Show the sidebar now it works. On narrow screens it starts folded up.
-	sidebar.querySelector( 'details' ).open = directory.clientWidth >= 704;
+	const wide = directory.clientWidth >= 704;
+	sidebar.querySelectorAll( 'details' ).forEach( ( group ) => {
+		group.open = wide;
+	} );
 	sidebar.hidden = false;
 } );
