@@ -229,11 +229,7 @@ function mhm_render_zeffy_events( $attrs ) {
 		}
 		$opens = 0 === strpos( $url, 'https://www.youtube.com/' ) ? 'YouTube' : 'Zeffy';
 		$html .= '<li class="mhm-event-row">'
-			. '<p class="mhm-event-row__date"><time datetime="' . esc_attr( wp_date( 'c', $start, $tz ) ) . '">'
-			. '<span class="mhm-event-row__day">' . esc_html( wp_date( 'j', $start, $tz ) ) . '</span>'
-			. '<span class="mhm-event-row__month">' . esc_html( wp_date( 'M', $start, $tz ) ) . '</span>'
-			. '<span class="mhm-sr"> ' . esc_html( wp_date( 'Y, l', $start, $tz ) ) . '</span>'
-			. '</time></p>'
+			. mhm_event_date( $start, $tz )
 			. '<div class="mhm-event-row__text">'
 			. '<h3 class="mhm-event-row__title">' . esc_html( $row['title'] ) . '</h3>'
 			. '<p class="mhm-event-row__meta">' . esc_html( implode( ' · ', $meta ) ) . '</p>'

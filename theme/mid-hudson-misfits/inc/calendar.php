@@ -25,6 +25,9 @@
  * The block has two sections, "Misfits" and "Other leagues". Entries in
  * MHM_CALENDARS go under Misfits unless they set 'group' => 'others'.
  *
+ * Each calendar has a colour ('color' => a CSS keyword or #rrggbb). A new one
+ * without a colour gets a spare keyword (see mhm_all_calendars()).
+ *
  * A calendar with "roles" is only shown to logged-in people with one of those
  * roles, and to administrators. A private Google address with no roles set is
  * treated as administrators only.
@@ -42,34 +45,69 @@ require_once get_theme_file_path( 'inc/ics.php' );
 
 /** Public Stave calendars: ours, then leagues within about three hours' drive of Accord. */
 function mhm_stave_calendars() {
+	// Name, then the league's own colour as the closest CSS keyword.
 	$leagues = array(
-		'mid-hudson-misfits'          => 'Mid-Hudson Misfits',
-		'hudson-valley-horrors'       => 'Hudson Valley Horrors',
-		'ctrollerderby'               => 'Connecticut Roller Derby',
-		'gotham'                      => 'Gotham Roller Derby',
-		'garden-state-roller-derby'   => 'Garden State Roller Derby',
-		'dirty-jersey'                => 'Dirty Jersey Roller Derby',
-		'jersey-shore-roller-derby'   => 'Jersey Shore Roller Derby',
-		'ithaca-roller-derby'         => 'Ithaca Roller Derby',
-		'Black-Diamond-Rollers'       => 'Black Diamond Rollers',
+		'mid-hudson-misfits'        => array( 'Mid-Hudson Misfits', '#a4258e' ),
+		'hudson-valley-horrors'     => array( 'Hudson Valley Horrors', 'crimson' ),
+		'ctrollerderby'             => array( 'Connecticut Roller Derby', 'royalblue' ),
+		'gotham'                    => array( 'Gotham Roller Derby', 'tomato' ),
+		'garden-state-roller-derby' => array( 'Garden State Roller Derby', 'limegreen' ),
+		'dirty-jersey'              => array( 'Dirty Jersey Roller Derby', 'mediumpurple' ),
+		'jersey-shore-roller-derby' => array( 'Jersey Shore Roller Derby', 'deepskyblue' ),
+		'ithaca-roller-derby'       => array( 'Ithaca Roller Derby', 'goldenrod' ),
+		'Black-Diamond-Rollers'     => array( 'Black Diamond Rollers', 'silver' ),
 	);
 	$calendars = array();
-	foreach ( $leagues as $slug => $name ) {
+	foreach ( $leagues as $slug => list( $name, $color ) ) {
 		$calendars[ sanitize_key( $slug ) ] = array(
 			'label' => $name . ' (Stave)',
 			'ics'   => 'https://stave.app/_/' . $slug . '/calendar/',
 			'group' => 'mid-hudson-misfits' === $slug ? 'misfits' : 'others',
+			'color' => $color,
 		);
 	}
 	return $calendars;
 }
 
+/**
+ * Every configured calendar with a colour. One without a colour gets a spare
+ * one that no other calendar uses, picked by its key, so it looks random but
+ * stays the same from one visit to the next.
+ */
+function mhm_all_calendars() {
+	$built_in = mhm_stave_calendars();
+	$all      = $built_in;
+	foreach ( defined( 'MHM_CALENDARS' ) && is_array( MHM_CALENDARS ) ? MHM_CALENDARS : array() as $key => $calendar ) {
+		$all[ $key ] = $calendar + array_intersect_key( $built_in[ $key ] ?? array(), array( 'color' => 1 ) );
+	}
+	// Our own two calendars use the site's colours.
+	foreach ( array( 'team' => '#df0882', 'coaching' => 'white' ) as $key => $color ) {
+		if ( isset( $all[ $key ] ) ) {
+			$all[ $key ] += array( 'color' => $color );
+		}
+	}
+
+	$used  = array_map( 'strtolower', array_filter( array_column( $all, 'color' ) ) );
+	$spare = array_values( array_diff( array( 'gold', 'orange', 'turquoise', 'yellowgreen', 'salmon', 'khaki', 'plum', 'aquamarine', 'sandybrown', 'chartreuse', 'lightseagreen', 'peru', 'lavender' ), $used ) );
+	foreach ( $all as $key => $calendar ) {
+		if ( ! empty( $calendar['color'] ) ) {
+			continue;
+		}
+		if ( ! $spare ) {
+			$all[ $key ]['color'] = 'silver';
+			continue;
+		}
+		$pick                 = array_splice( $spare, crc32( (string) $key ) % count( $spare ), 1 );
+		$all[ $key ]['color'] = $pick[0];
+	}
+	return $all;
+}
+
 /** Calendars the current visitor may see. */
 function mhm_visible_calendars() {
-	$own = defined( 'MHM_CALENDARS' ) && is_array( MHM_CALENDARS ) ? MHM_CALENDARS : array();
 	$mine    = (array) wp_get_current_user()->roles;
 	$visible = array();
-	foreach ( array_merge( mhm_stave_calendars(), $own ) as $key => $calendar ) {
+	foreach ( mhm_all_calendars() as $key => $calendar ) {
 		if ( empty( $calendar['ics'] ) || empty( $calendar['label'] ) ) {
 			continue;
 		}
@@ -164,6 +202,7 @@ function mhm_render_calendar_section( $title, array $calendars, $days ) {
 			$rows[] = $row + array(
 				'key'      => $key,
 				'calendar' => $calendar['label'],
+				'color'    => $calendar['color'],
 			);
 		}
 	}
@@ -179,7 +218,7 @@ function mhm_render_calendar_section( $title, array $calendars, $days ) {
 		. '<fieldset class="mhm-calendar__filters" hidden><legend>'
 		. esc_html( sprintf( 'Show %s calendars', $title ) ) . '</legend>';
 	foreach ( $calendars as $key => $calendar ) {
-		$html .= '<label data-key="' . esc_attr( $key ) . '"><input type="checkbox" value="' . esc_attr( $key ) . '"' . ( empty( $calendar['off'] ) ? ' checked' : '' ) . '> ' . esc_html( $calendar['label'] ) . '</label>';
+		$html .= '<label style="' . esc_attr( mhm_source_style( $calendar['color'] ) ) . '"><input type="checkbox" value="' . esc_attr( $key ) . '"' . ( empty( $calendar['off'] ) ? ' checked' : '' ) . '> ' . esc_html( $calendar['label'] ) . '</label>';
 	}
 	$html .= '</fieldset><p class="mhm-sr" role="status"></p>';
 
@@ -191,16 +230,17 @@ function mhm_render_calendar_section( $title, array $calendars, $days ) {
 	foreach ( $rows as $row ) {
 		$heading = wp_date( 'F Y', $row['start'], $tz );
 		if ( $heading !== $month ) {
-			$html .= ( $month ? '</ul></section>' : '' ) . '<section class="mhm-calendar__month"><h3>' . esc_html( $heading ) . '</h3><ul class="mhm-calendar__list">';
+			$html .= ( $month ? '</ul></section>' : '' ) . '<section class="mhm-calendar__month"><h3>' . esc_html( $heading ) . '</h3><ul class="mhm-event-list">';
 			$month = $heading;
 		}
-		// The date sits in its own column, so the text line only needs the time or the span.
+		// The date block has day and month, so this line adds the weekday and time.
 		$first_day = wp_date( 'Ymd', $row['start'], $tz );
+		$when      = wp_date( 'l', $row['start'], $tz );
 		if ( $row['all_day'] ) {
-			$last = $row['end'] - DAY_IN_SECONDS / 2;
-			$when = wp_date( 'Ymd', $last, $tz ) === $first_day ? 'All day' : 'Through ' . wp_date( 'l, F j', $last, $tz );
+			$last  = $row['end'] - DAY_IN_SECONDS / 2;
+			$when .= wp_date( 'Ymd', $last, $tz ) === $first_day ? ', all day' : ' through ' . wp_date( 'l, F j', $last, $tz );
 		} else {
-			$when = wp_date( 'g:ia', $row['start'], $tz );
+			$when .= ', ' . wp_date( 'g:ia', $row['start'], $tz );
 			if ( $row['end'] > $row['start'] ) {
 				$same  = wp_date( 'Ymd', $row['end'], $tz ) === $first_day;
 				$when .= ' to ' . wp_date( $same ? 'g:ia' : 'l, F j, g:ia', $row['end'], $tz );
@@ -218,15 +258,12 @@ function mhm_render_calendar_section( $title, array $calendars, $days ) {
 		} elseif ( '' !== trim( $row['place'] ) ) {
 			$place = esc_html( $row['place'] );
 		}
-		$html .= '<li data-calendar="' . esc_attr( $row['key'] ) . '">'
-			. '<p class="mhm-calendar__date"><time datetime="' . esc_attr( wp_date( $row['all_day'] ? 'Y-m-d' : 'c', $row['start'], $tz ) ) . '">'
-			. '<span class="mhm-calendar__day">' . esc_html( wp_date( 'j', $row['start'], $tz ) ) . '</span> '
-			. '<span class="mhm-calendar__weekday">' . esc_html( wp_date( 'D', $row['start'], $tz ) ) . '</span>'
-			. '<span class="mhm-sr"> ' . esc_html( wp_date( 'F Y', $row['start'], $tz ) ) . '</span></time></p>'
-			. '<div><h4>' . $name . '</h4>'
-			. '<p>' . esc_html( $when ) . '</p>'
-			. ( $place ? '<p class="mhm-calendar__place">' . $place . '</p>' : '' )
-			. '<p class="mhm-calendar__source">' . esc_html( $row['calendar'] ) . '</p></div></li>';
+		$html .= '<li class="mhm-event-row" data-calendar="' . esc_attr( $row['key'] ) . '" style="' . esc_attr( mhm_source_style( $row['color'] ) ) . '">'
+			. mhm_event_date( $row['start'], $tz, $row['all_day'] )
+			. '<div class="mhm-event-row__text"><h4 class="mhm-event-row__title">' . $name . '</h4>'
+			. '<p class="mhm-event-row__meta">' . esc_html( $when ) . '</p>'
+			. ( $place ? '<p class="mhm-event-row__meta">' . $place . '</p>' : '' )
+			. mhm_source_tag( $row['calendar'], $row['color'] ) . '</div></li>';
 	}
 	$html .= $month ? '</ul></section>' : '';
 	$html .= '<p class="mhm-calendar__empty"' . ( $rows ? ' hidden' : '' ) . '>' . esc_html__( 'No upcoming events to show.', 'mid-hudson-misfits' ) . '</p>';

@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once get_theme_file_path( 'inc/home-events.php' );
 require_once get_theme_file_path( 'inc/events-list.php' );
+require_once get_theme_file_path( 'inc/components.php' );
 require_once get_theme_file_path( 'inc/calendar.php' );
 
 /**
