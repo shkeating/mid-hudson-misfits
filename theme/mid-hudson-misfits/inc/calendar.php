@@ -179,7 +179,7 @@ function mhm_render_calendar_section( $title, array $calendars, $days ) {
 		. '<fieldset class="mhm-calendar__filters" hidden><legend>'
 		. esc_html( sprintf( 'Show %s calendars', $title ) ) . '</legend>';
 	foreach ( $calendars as $key => $calendar ) {
-		$html .= '<label><input type="checkbox" value="' . esc_attr( $key ) . '"' . ( empty( $calendar['off'] ) ? ' checked' : '' ) . '> ' . esc_html( $calendar['label'] ) . '</label>';
+		$html .= '<label data-key="' . esc_attr( $key ) . '"><input type="checkbox" value="' . esc_attr( $key ) . '"' . ( empty( $calendar['off'] ) ? ' checked' : '' ) . '> ' . esc_html( $calendar['label'] ) . '</label>';
 	}
 	$html .= '</fieldset><p class="mhm-sr" role="status"></p>';
 
@@ -194,16 +194,15 @@ function mhm_render_calendar_section( $title, array $calendars, $days ) {
 			$html .= ( $month ? '</ul></section>' : '' ) . '<section class="mhm-calendar__month"><h3>' . esc_html( $heading ) . '</h3><ul class="mhm-calendar__list">';
 			$month = $heading;
 		}
+		// The date sits in its own column, so the text line only needs the time or the span.
+		$first_day = wp_date( 'Ymd', $row['start'], $tz );
 		if ( $row['all_day'] ) {
 			$last = $row['end'] - DAY_IN_SECONDS / 2;
-			$when = wp_date( 'l, F j', $row['start'], $tz );
-			if ( wp_date( 'Ymd', $last, $tz ) !== wp_date( 'Ymd', $row['start'], $tz ) ) {
-				$when .= ' to ' . wp_date( 'l, F j', $last, $tz );
-			}
+			$when = wp_date( 'Ymd', $last, $tz ) === $first_day ? 'All day' : 'Through ' . wp_date( 'l, F j', $last, $tz );
 		} else {
-			$when = wp_date( 'l, F j, g:ia', $row['start'], $tz );
+			$when = wp_date( 'g:ia', $row['start'], $tz );
 			if ( $row['end'] > $row['start'] ) {
-				$same  = wp_date( 'Ymd', $row['start'], $tz ) === wp_date( 'Ymd', $row['end'], $tz );
+				$same  = wp_date( 'Ymd', $row['end'], $tz ) === $first_day;
 				$when .= ' to ' . wp_date( $same ? 'g:ia' : 'l, F j, g:ia', $row['end'], $tz );
 			}
 		}
@@ -211,9 +210,23 @@ function mhm_render_calendar_section( $title, array $calendars, $days ) {
 		if ( 0 === strpos( $row['url'], 'https://' ) ) {
 			$name = '<a href="' . esc_url( $row['url'] ) . '">' . $name . '</a>';
 		}
-		$html .= '<li data-calendar="' . esc_attr( $row['key'] ) . '"><h4>' . $name . '</h4>'
-			. '<p><time datetime="' . esc_attr( wp_date( $row['all_day'] ? 'Y-m-d' : 'c', $row['start'], $tz ) ) . '">' . esc_html( $when ) . '</time></p>'
-			. '<p>' . esc_html( implode( ' · ', array_filter( array( $row['calendar'], $row['place'] ) ) ) ) . '</p></li>';
+		// A meeting link in the location field reads as a link, not a long address.
+		$place = '';
+		if ( preg_match( '#^https://\S+$#', trim( $row['place'] ) ) ) {
+			$place = '<a href="' . esc_url( trim( $row['place'] ) ) . '">Join online<span class="mhm-sr"> '
+				. esc_html( $row['title'] . ', ' . wp_date( 'F j', $row['start'], $tz ) ) . '</span></a>';
+		} elseif ( '' !== trim( $row['place'] ) ) {
+			$place = esc_html( $row['place'] );
+		}
+		$html .= '<li data-calendar="' . esc_attr( $row['key'] ) . '">'
+			. '<p class="mhm-calendar__date"><time datetime="' . esc_attr( wp_date( $row['all_day'] ? 'Y-m-d' : 'c', $row['start'], $tz ) ) . '">'
+			. '<span class="mhm-calendar__day">' . esc_html( wp_date( 'j', $row['start'], $tz ) ) . '</span> '
+			. '<span class="mhm-calendar__weekday">' . esc_html( wp_date( 'D', $row['start'], $tz ) ) . '</span>'
+			. '<span class="mhm-sr"> ' . esc_html( wp_date( 'F Y', $row['start'], $tz ) ) . '</span></time></p>'
+			. '<div><h4>' . $name . '</h4>'
+			. '<p>' . esc_html( $when ) . '</p>'
+			. ( $place ? '<p class="mhm-calendar__place">' . $place . '</p>' : '' )
+			. '<p class="mhm-calendar__source">' . esc_html( $row['calendar'] ) . '</p></div></li>';
 	}
 	$html .= $month ? '</ul></section>' : '';
 	$html .= '<p class="mhm-calendar__empty"' . ( $rows ? ' hidden' : '' ) . '>' . esc_html__( 'No upcoming events to show.', 'mid-hudson-misfits' ) . '</p>';

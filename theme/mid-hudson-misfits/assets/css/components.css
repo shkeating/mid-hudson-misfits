@@ -163,11 +163,26 @@ main .wp-block-cover:has(.wp-block-group.is-layout-flex>.wp-block-group~h1~.wp-b
 }
 
 /* ---------- Combined calendar ---------- */
-.mhm-calendar__filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; border: 2px solid currentColor; padding: 0.75rem 1rem; }
+/* Levels: section (display face), month (pink), event title (bold), details (regular), source (tag). */
+.mhm-calendar + .mhm-calendar { margin-top: 4rem; }
+.mhm-calendar h2 { border-bottom: 4px solid var(--wp--preset--color--brand); padding-bottom: 0.5rem; }
+.mhm-calendar h3, .mhm-calendar h4 { font-family: var(--wp--preset--font-family--dm-sans); font-weight: 700; letter-spacing: 0; text-transform: none; }
+.mhm-calendar h3 { color: var(--wp--preset--color--brand-soft); font-size: 1.5rem; margin: 2.5rem 0 0; }
+.mhm-calendar h4 { font-size: 1.25rem; line-height: 1.3; }
+.mhm-calendar__filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; border: 1px solid var(--wp--preset--color--grey); padding: 0.75rem 1rem; font-size: 0.9375rem; }
 .mhm-calendar__filters[hidden] { display: none; }
 .mhm-calendar__filters label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; }
-.mhm-calendar__filters input { width: 1.25rem; height: 1.25rem; }
-.mhm-calendar__list { list-style: none; padding-left: 0; }
-.mhm-calendar__list li { border-bottom: 1px solid currentColor; padding: 0.75rem 0; }
-.mhm-calendar__list h4, .mhm-calendar__list p { margin: 0; }
-.mhm-calendar + .mhm-calendar { margin-top: 3rem; }
+.mhm-calendar__filters input { width: 1.25rem; height: 1.25rem; accent-color: var(--mhm-source, var(--wp--preset--color--grey)); }
+.mhm-calendar__list { list-style: none; padding-left: 0; margin-top: 0.5rem; }
+.mhm-calendar__list li { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; border-bottom: 1px solid #444; border-left: 6px solid var(--mhm-source, transparent); padding: 1rem 0 1rem 0.75rem; }
+.mhm-calendar__list li[hidden] { display: none; }
+.mhm-calendar__list h4, .mhm-calendar__list p { margin: 0; overflow-wrap: anywhere; }
+.mhm-calendar__date { text-align: center; line-height: 1.2; }
+.mhm-calendar__day { display: block; font-size: 2rem; font-weight: 700; }
+.mhm-calendar__weekday, .mhm-calendar__place { color: var(--wp--preset--color--grey); font-size: 0.9375rem; }
+.mhm-calendar__list .mhm-calendar__source { display: inline-block; margin-top: 0.5rem; padding: 0.1rem 0.5rem; border: 1px solid var(--mhm-source, var(--wp--preset--color--grey)); border-radius: 4px; font-size: 0.875rem; background: var(--mhm-source, transparent); color: var(--mhm-source-text, inherit); }
+
+/* One Misfits colour per calendar. The name is always written out too. */
+.mhm-calendar [data-calendar="team"], .mhm-calendar [data-key="team"] { --mhm-source: var(--wp--preset--color--brand); --mhm-source-text: var(--wp--preset--color--ink); }
+.mhm-calendar [data-calendar="coaching"], .mhm-calendar [data-key="coaching"] { --mhm-source: var(--wp--preset--color--paper); --mhm-source-text: var(--wp--preset--color--ink); }
+.mhm-calendar [data-calendar="mid-hudson-misfits"], .mhm-calendar [data-key="mid-hudson-misfits"] { --mhm-source: var(--wp--preset--color--accent); --mhm-source-text: var(--wp--preset--color--paper); }
