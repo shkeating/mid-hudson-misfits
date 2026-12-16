@@ -200,10 +200,12 @@ ul.mhm-leagues { display: grid; grid-template-columns: repeat(auto-fill, minmax(
 .mhm-league-directory input { --mhm-source: var(--wp--preset--color--brand); }
 
 /* Toggletip: a small round info button, with its explanation below it when open. */
-.mhm-toggletip__button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; padding: 0; border: 1px solid var(--wp--preset--color--grey); border-radius: 50%; background: transparent; color: inherit; font: 700 0.75rem/1 var(--wp--preset--font-family--dm-sans); cursor: pointer; }
+/* The button stays 24px square for WCAG 2.5.8 target size; the circle drawn inside it is smaller. */
+.mhm-toggletip__button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.mhm-toggletip__button span { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 1rem; height: 1rem; border: 2px solid var(--wp--preset--color--grey); border-radius: 50%; font: 800 0.6875rem/1 var(--wp--preset--font-family--dm-sans); }
 .mhm-toggletip__button[hidden] { display: none; }
 .mhm-toggletip__button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.mhm-toggletip__button[aria-expanded="true"] { background: var(--wp--preset--color--brand-soft); border-color: var(--wp--preset--color--brand-soft); color: #000; }
+.mhm-toggletip__button[aria-expanded="true"] span { background: var(--wp--preset--color--brand-soft); border-color: var(--wp--preset--color--brand-soft); color: #000; }
 .mhm-toggletip__bubble:not(:empty) { margin: 0.25rem 0 0.375rem; padding: 0.375rem 0.5rem; border: 1px solid var(--wp--preset--color--grey); border-radius: 6px; font-size: 0.75rem; line-height: 1.35; }
 /* Beside a checkbox the button follows the label, and the explanation takes the next line. */
 .mhm-filter-option { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.5rem; }
