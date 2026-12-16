@@ -170,6 +170,49 @@ function mhm_description_links( $text, array $already = array() ) {
 	return array_slice( array_values( $links ), 0, 3 );
 }
 
+/**
+ * One place to subscribe: what the buttons do, then a button for each calendar.
+ *
+ * @param string  $id     Element id, so the sidebar can link here.
+ * @param array[] $groups Calendars by group.
+ * @param array   $titles Group names.
+ * @return string Empty when no calendar can be subscribed to.
+ */
+function mhm_render_calendar_subscribe( $id, array $groups, array $titles ) {
+	$lists   = '';
+	$private = false;
+	foreach ( array_filter( $groups ) as $group => $members ) {
+		$items = '';
+		foreach ( $members as $calendar ) {
+			$url = mhm_calendar_subscribe_url( $calendar );
+			if ( ! $url ) {
+				continue;
+			}
+			$private = $private || $calendar['private'];
+			$items  .= '<li>' . mhm_source_tag( $calendar['label'], $calendar['color'] )
+				. ( $calendar['private'] ? '<span class="mhm-subscribe__note">Members only</span>' : '' )
+				. '<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">'
+				. 'Add to Google Calendar<span class="mhm-sr">: ' . esc_html( $calendar['label'] ) . '</span></a></div></li>';
+		}
+		if ( $items ) {
+			$lists .= '<h3>' . esc_html( $titles[ $group ] ) . '</h3><ul>' . $items . '</ul>';
+		}
+	}
+	if ( ! $lists ) {
+		return '';
+	}
+	wp_enqueue_style( 'wp-block-button' );
+	return '<section class="mhm-subscribe" id="' . esc_attr( $id ) . '" aria-labelledby="' . esc_attr( $id ) . '-title">'
+		. '<h2 id="' . esc_attr( $id ) . '-title">Get these dates in your own calendar</h2>'
+		. '<p>Subscribing shows a calendar’s events inside your Google Calendar. Each button opens Google Calendar in a new tab, and nothing is added until you confirm.</p>'
+		. '<ol><li>Select the button next to the calendar you want. Sign in to Google if asked.</li>'
+		. '<li>Confirm that you want to add the calendar.</li>'
+		. '<li>Find it under “Other calendars”. New and changed events arrive on their own, which can take up to 24 hours.</li></ol>'
+		. '<p>Do this on a computer or in your phone’s web browser. The Google Calendar phone app can’t add subscriptions.</p>'
+		. ( $private ? '<p>Members-only calendars also need your Google account to have been given access. If Google says you don’t have it, ask a coach or board member.</p>' : '' )
+		. $lists . '</section>';
+}
+
 /** Render the block: our calendars first, then other leagues'. */
 function mhm_render_calendar( $attrs ) {
 	$calendars = mhm_visible_calendars();
@@ -229,16 +272,21 @@ function mhm_render_calendar( $attrs ) {
 			break;
 		}
 	}
+	$subscribe_id = wp_unique_id( 'mhm-subscribe-' );
+	$subscribe    = mhm_render_calendar_subscribe( $subscribe_id, $groups, $titles );
+	if ( $subscribe ) {
+		$filters .= '<p class="mhm-calendar__jump"><a href="#' . esc_attr( $subscribe_id ) . '">Get these dates in your own calendar</a></p>';
+	}
 	$id = wp_unique_id( 'mhm-calendar-filters-' );
 	// The sidebar is hidden until the script runs, so there are never checkboxes that do nothing.
 	return '<div class="mhm-calendar-wrap"><div class="mhm-calendar-layout">'
 		. '<aside class="mhm-calendar-sidebar" aria-labelledby="' . esc_attr( $id ) . '" hidden><details open>'
 		. '<summary id="' . esc_attr( $id ) . '">' . esc_html__( 'Filter calendars', 'mid-hudson-misfits' ) . '</summary>'
 		. $filters . '</details></aside>'
-		. '<div class="mhm-calendar-main">' . $lists . '</div></div></div>';
+		. '<div class="mhm-calendar-main">' . $lists . $subscribe . '</div></div></div>';
 }
 
-/** One section: its event list and subscribe links. */
+/** One section: its event list. */
 function mhm_render_calendar_section( $group, $title, array $calendars, $days ) {
 	$tz     = new DateTimeZone( 'America/New_York' );
 	$from   = new DateTimeImmutable( 'today', $tz );
@@ -345,18 +393,6 @@ function mhm_render_calendar_section( $group, $title, array $calendars, $days ) 
 	$html .= $month ? '</ul></section>' : '';
 	$html .= '<p class="mhm-calendar__empty"' . ( $rows ? ' hidden' : '' ) . '>' . esc_html__( 'No upcoming events to show.', 'mid-hudson-misfits' ) . '</p>';
 
-	$links = '';
-	foreach ( $calendars as $calendar ) {
-		$url = mhm_calendar_subscribe_url( $calendar );
-		if ( $url ) {
-			$links .= '<li><a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">'
-				. esc_html( sprintf( 'Add %s to Google Calendar', $calendar['label'] ) ) . '</a></li>';
-		}
-	}
-	if ( $links ) {
-		$heading = 'others' === $group ? __( 'Subscribe to other leagues’ calendars', 'mid-hudson-misfits' ) : __( 'Subscribe to Misfits calendars', 'mid-hudson-misfits' );
-		$html   .= '<h3>' . esc_html( $heading ) . '</h3><ul>' . $links . '</ul>';
-	}
 	return $html . '</section>';
 }
 
