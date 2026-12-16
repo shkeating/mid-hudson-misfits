@@ -3,7 +3,7 @@ document.querySelectorAll( '.mhm-league-directory' ).forEach( ( directory ) => {
 	const sidebar = directory.querySelector( '.mhm-calendar-sidebar' );
 	const form = sidebar.querySelector( 'form' );
 	const leagues = [ ...directory.querySelectorAll( '.mhm-league' ) ];
-	const status = directory.querySelector( '[role="status"]' );
+	const status = directory.querySelector( '.mhm-league-count' );
 	const none = directory.querySelector( '.mhm-league-none' );
 
 	const update = () => {
