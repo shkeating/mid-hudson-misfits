@@ -22,8 +22,9 @@
  * Public Stave calendars are built in (see mhm_stave_calendars()). An entry in
  * MHM_CALENDARS with the same key replaces the built-in one.
  *
- * The block has two sections, "Misfits" and "Other leagues". Entries in
- * MHM_CALENDARS go under Misfits unless they set 'group' => 'others'.
+ * The block lists either our calendars or other leagues' (its "group" setting).
+ * Entries in MHM_CALENDARS count as ours unless they set 'group' => 'others'.
+ * 'area' is the city or metro shown beside a league's name.
  *
  * Each calendar has a colour ('color' => a CSS keyword or #rrggbb). A new one
  * without a colour gets a spare keyword (see mhm_all_calendars()).
@@ -32,7 +33,8 @@
  * roles, and to administrators. A private Google address with no roles set is
  * treated as administrators only.
  *
- * Block attribute: days (how far ahead to list, default 90).
+ * Block attributes: group ('misfits', the default, or 'others') and days (how
+ * far ahead to list, default 90).
  *
  * @package mid-hudson-misfits
  */
@@ -45,25 +47,26 @@ require_once get_theme_file_path( 'inc/ics.php' );
 
 /** Public Stave calendars: ours, then leagues within about three hours' drive of Accord. */
 function mhm_stave_calendars() {
-	// Name, then the league's own colour as the closest CSS keyword.
+	// Name, the league's own colour as the closest CSS keyword, and where it is based.
 	$leagues = array(
-		'mid-hudson-misfits'        => array( 'Mid-Hudson Misfits', '#a4258e' ),
-		'hudson-valley-horrors'     => array( 'Hudson Valley Horrors', 'crimson' ),
-		'ctrollerderby'             => array( 'Connecticut Roller Derby', 'royalblue' ),
-		'gotham'                    => array( 'Gotham Roller Derby', 'tomato' ),
-		'garden-state-roller-derby' => array( 'Garden State Roller Derby', 'limegreen' ),
-		'dirty-jersey'              => array( 'Dirty Jersey Roller Derby', 'mediumpurple' ),
-		'jersey-shore-roller-derby' => array( 'Jersey Shore Roller Derby', 'deepskyblue' ),
-		'ithaca-roller-derby'       => array( 'Ithaca Roller Derby', 'goldenrod' ),
-		'Black-Diamond-Rollers'     => array( 'Black Diamond Rollers', 'silver' ),
+		'mid-hudson-misfits'        => array( 'Mid-Hudson Misfits', '#a4258e', '' ),
+		'hudson-valley-horrors'     => array( 'Hudson Valley Horrors', 'crimson', 'Kingston and Hyde Park, NY' ),
+		'ctrollerderby'             => array( 'Connecticut Roller Derby', 'royalblue', 'Waterbury, CT' ),
+		'gotham'                    => array( 'Gotham Roller Derby', 'tomato', 'New York, NY' ),
+		'garden-state-roller-derby' => array( 'Garden State Roller Derby', 'limegreen', 'North Arlington, NJ' ),
+		'dirty-jersey'              => array( 'Dirty Jersey Roller Derby', 'mediumpurple', 'Hazlet, NJ' ),
+		'jersey-shore-roller-derby' => array( 'Jersey Shore Roller Derby', 'deepskyblue', 'Toms River, NJ' ),
+		'ithaca-roller-derby'       => array( 'Ithaca Roller Derby', 'goldenrod', 'Ithaca, NY' ),
+		'Black-Diamond-Rollers'     => array( 'Black Diamond Rollers', 'silver', 'Troy, PA and Elmira, NY' ),
 	);
 	$calendars = array();
-	foreach ( $leagues as $slug => list( $name, $color ) ) {
+	foreach ( $leagues as $slug => list( $name, $color, $area ) ) {
 		$calendars[ sanitize_key( $slug ) ] = array(
 			'label' => $name,
 			'ics'   => 'https://stave.app/_/' . $slug . '/calendar/',
 			'group' => 'mid-hudson-misfits' === $slug ? 'misfits' : 'others',
 			'color' => $color,
+			'area'  => $area,
 		);
 	}
 	return $calendars;
@@ -78,7 +81,13 @@ function mhm_all_calendars() {
 	$built_in = mhm_stave_calendars();
 	$all      = $built_in;
 	foreach ( defined( 'MHM_CALENDARS' ) && is_array( MHM_CALENDARS ) ? MHM_CALENDARS : array() as $key => $calendar ) {
-		$all[ $key ] = $calendar + array_intersect_key( $built_in[ $key ] ?? array(), array( 'color' => 1 ) );
+		$all[ $key ] = $calendar + array_intersect_key(
+			$built_in[ $key ] ?? array(),
+			array(
+				'color' => 1,
+				'area'  => 1,
+			)
+		);
 	}
 	// Our own two calendars use the site's colours.
 	foreach ( array( 'team' => '#df0882', 'coaching' => 'white' ) as $key => $color ) {
@@ -221,6 +230,11 @@ function mhm_description_text( $text ) {
 	return trim( preg_replace( "/\n{3,}/", "\n\n", $text ) );
 }
 
+/** The league's city or metro, or nothing. */
+function mhm_calendar_area( array $calendar ) {
+	return empty( $calendar['area'] ) ? '' : '<span class="mhm-area">' . esc_html( $calendar['area'] ) . '</span>';
+}
+
 /**
  * One place to subscribe: what the buttons do, then a button for each calendar.
  *
@@ -241,6 +255,7 @@ function mhm_render_calendar_subscribe( $id, array $groups, array $titles ) {
 			}
 			$private = $private || $calendar['private'];
 			$items  .= '<li>' . mhm_source_tag( $calendar['label'], $calendar['color'] )
+				. mhm_calendar_area( $calendar )
 				. ( $calendar['private'] ? '<span class="mhm-subscribe__note">Members only</span>' : '' )
 				. '<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">'
 				. 'Add to Google Calendar<span class="mhm-sr">: ' . esc_html( $calendar['label'] ) . '</span></a></div></li>';
@@ -264,22 +279,22 @@ function mhm_render_calendar_subscribe( $id, array $groups, array $titles ) {
 		. $lists . '</section>';
 }
 
-/** Render the block: our calendars first, then other leagues'. */
+/** Render the block for one group: our calendars, or other leagues'. */
 function mhm_render_calendar( $attrs ) {
-	$calendars = mhm_visible_calendars();
+	$only      = 'others' === ( $attrs['group'] ?? '' ) ? 'others' : 'misfits';
+	$calendars = array_filter(
+		mhm_visible_calendars(),
+		static function ( $calendar ) use ( $only ) {
+			return ( 'others' === ( $calendar['group'] ?? '' ) ) === ( 'others' === $only );
+		}
+	);
 	if ( ! $calendars ) {
 		return wp_is_serving_rest_request()
 			? '<p class="mhm-event-empty">' . esc_html__( 'No calendars to show.', 'mid-hudson-misfits' ) . '</p>'
 			: '';
 	}
 
-	$groups = array(
-		'misfits' => array(),
-		'others'  => array(),
-	);
-	foreach ( $calendars as $key => $calendar ) {
-		$groups[ 'others' === ( $calendar['group'] ?? '' ) ? 'others' : 'misfits' ][ $key ] = $calendar;
-	}
+	$groups = array( $only => $calendars );
 
 	wp_enqueue_script(
 		'mhm-calendar',
@@ -292,7 +307,7 @@ function mhm_render_calendar( $attrs ) {
 	$days   = max( 1, (int) ( $attrs['days'] ?? 90 ) );
 	$titles = array(
 		'misfits' => __( 'Misfits', 'mid-hudson-misfits' ),
-		'others'  => __( 'Other leagues', 'mid-hudson-misfits' ),
+		'others'  => __( 'Leagues', 'mid-hudson-misfits' ),
 	);
 	// Checkboxes go in a sidebar beside the lists, one set per section.
 	$filters = '';
@@ -300,21 +315,22 @@ function mhm_render_calendar( $attrs ) {
 	foreach ( array_filter( $groups ) as $group => $members ) {
 		$boxes = '';
 		foreach ( $members as $key => $calendar ) {
-			$boxes .= '<label style="' . esc_attr( mhm_source_style( $calendar['color'] ) ) . '"><input type="checkbox" value="' . esc_attr( $key ) . '"' . ( empty( $calendar['off'] ) ? ' checked' : '' ) . '> ' . esc_html( $calendar['label'] ) . '</label>';
+			$boxes .= '<label style="' . esc_attr( mhm_source_style( $calendar['color'] ) ) . '"><input type="checkbox" value="' . esc_attr( $key ) . '"' . ( empty( $calendar['off'] ) ? ' checked' : '' ) . '> <span>' . esc_html( $calendar['label'] ) . mhm_calendar_area( $calendar ) . '</span></label>';
 		}
 		$filters .= '<fieldset class="mhm-calendar__filters" data-group="' . esc_attr( $group ) . '">';
 		if ( 'others' === $group ) {
 			// One checkbox for all of them, and a button that opens the list to pick from.
 			$list_id  = wp_unique_id( 'mhm-calendar-leagues-' );
 			$filters .= '<legend class="mhm-sr">' . esc_html( $titles[ $group ] ) . '</legend>'
-				. '<div class="mhm-calendar__parent"><label><input type="checkbox" class="mhm-calendar__all" checked> ' . esc_html( $titles[ $group ] ) . '</label>'
-				. '<button type="button" aria-expanded="false" aria-controls="' . esc_attr( $list_id ) . '"><span class="mhm-sr">' . esc_html__( 'Choose leagues', 'mid-hudson-misfits' ) . '</span></button></div>'
-				. '<div class="mhm-calendar__children" id="' . esc_attr( $list_id ) . '" hidden>' . $boxes . '</div>';
+				. '<div class="mhm-calendar__parent"><label><input type="checkbox" class="mhm-calendar__all" checked> ' . esc_html__( 'All leagues', 'mid-hudson-misfits' ) . '</label>'
+				. '<button type="button" aria-expanded="true" aria-controls="' . esc_attr( $list_id ) . '"><span class="mhm-sr">' . esc_html__( 'Choose leagues', 'mid-hudson-misfits' ) . '</span></button></div>'
+				. '<div class="mhm-calendar__children" id="' . esc_attr( $list_id ) . '">' . $boxes . '</div>';
 		} else {
 			$filters .= '<legend>' . esc_html( $titles[ $group ] ) . '</legend>' . $boxes;
 		}
 		$filters .= '</fieldset>';
-		$lists   .= mhm_render_calendar_section( $group, $titles[ $group ], $members, $days );
+		$heading  = 'others' === $group ? __( 'Upcoming events', 'mid-hudson-misfits' ) : $titles[ $group ];
+		$lists   .= mhm_render_calendar_section( $group, $heading, $members, $days );
 	}
 	// One note for all the Stave feeds, in place of tagging each name.
 	foreach ( $calendars as $calendar ) {
@@ -332,7 +348,7 @@ function mhm_render_calendar( $attrs ) {
 	// The sidebar is hidden until the script runs, so there are never checkboxes that do nothing.
 	return '<div class="mhm-calendar-wrap"><div class="mhm-calendar-layout">'
 		. '<aside class="mhm-calendar-sidebar" aria-labelledby="' . esc_attr( $id ) . '" hidden><details open>'
-		. '<summary id="' . esc_attr( $id ) . '">' . esc_html__( 'Filter calendars', 'mid-hudson-misfits' ) . '</summary>'
+		. '<summary id="' . esc_attr( $id ) . '">' . esc_html( 'others' === $only ? __( 'Filter leagues', 'mid-hudson-misfits' ) : __( 'Filter calendars', 'mid-hudson-misfits' ) ) . '</summary>'
 		. $filters . '</details></aside>'
 		. '<div class="mhm-calendar-main">' . $lists . $subscribe . '</div></div></div>';
 }
@@ -356,6 +372,7 @@ function mhm_render_calendar_section( $group, $title, array $calendars, $days ) 
 				'key'      => $key,
 				'calendar' => $calendar['label'],
 				'color'    => $calendar['color'],
+				'area'     => $calendar['area'] ?? '',
 			);
 		}
 	}
@@ -429,7 +446,7 @@ function mhm_render_calendar_section( $group, $title, array $calendars, $days ) 
 					$buttons[] = array( $url, $label, ' for ' . $context, $key );
 				}
 			}
-			$tags .= '<div data-source="' . esc_attr( $key ) . '">' . mhm_source_tag( $source['calendar'], $source['color'] ) . '</div>';
+			$tags .= '<div data-source="' . esc_attr( $key ) . '">' . mhm_source_tag( $source['calendar'], $source['color'] ) . mhm_calendar_area( $source ) . '</div>';
 			// Coaching notes go on the card, open for the next event that has some.
 			$text = 'coaching' === $key ? mhm_description_text( $source['details'] ) : '';
 			if ( '' !== $text ) {
@@ -481,7 +498,12 @@ function mhm_register_calendar_block() {
 			'icon'            => 'calendar-alt',
 			'render_callback' => 'mhm_render_calendar',
 			'attributes'      => array(
-				'days' => array(
+				'group' => array(
+					'type'    => 'string',
+					'enum'    => array( 'misfits', 'others' ),
+					'default' => 'misfits',
+				),
+				'days'  => array(
 					'type'    => 'integer',
 					'default' => 90,
 				),
