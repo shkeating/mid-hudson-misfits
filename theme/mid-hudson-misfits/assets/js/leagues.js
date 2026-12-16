@@ -9,7 +9,7 @@ document.querySelectorAll( '.mhm-league-directory' ).forEach( ( directory ) => {
 	const status = directory.querySelector( '.mhm-league-count' );
 	const none = directory.querySelector( '.mhm-league-none' );
 
-	const update = () => {
+	const update = ( onLoad ) => {
 		const chosen = new FormData( form );
 		let count = 0;
 		leagues.forEach( ( league ) => {
@@ -25,11 +25,18 @@ document.querySelectorAll( '.mhm-league-directory' ).forEach( ( directory ) => {
 			state.hidden = ! state.querySelector( '.mhm-league:not([hidden])' );
 		} );
 		const message = count === leagues.length ? `${ count } teams` : `Showing ${ count } of ${ leagues.length } teams`;
-		// Emptied first, so the count is announced even when it has not changed.
-		status.textContent = '';
-		setTimeout( () => {
-			status.textContent = message;
-		}, 100 );
+		if ( onLoad ) {
+			// Nobody has pressed anything, so leave the live region alone unless it is wrong.
+			if ( status.textContent !== message ) {
+				status.textContent = message;
+			}
+		} else {
+			// Emptied first, so the count is announced even when it has not changed.
+			status.textContent = '';
+			setTimeout( () => {
+				status.textContent = message;
+			}, 100 );
+		}
 		none.hidden = count > 0;
 	};
 
@@ -38,8 +45,8 @@ document.querySelectorAll( '.mhm-league-directory' ).forEach( ( directory ) => {
 		update();
 	} );
 	// The boxes are cleared after this event, so wait a moment.
-	form.addEventListener( 'reset', () => setTimeout( update ) );
-	update();
+	form.addEventListener( 'reset', () => setTimeout( () => update() ) );
+	update( true );
 
 	// Show the sidebar now it works. On narrow screens it starts folded up.
 	const wide = directory.clientWidth >= 704;
