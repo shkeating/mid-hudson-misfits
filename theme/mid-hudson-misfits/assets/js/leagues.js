@@ -10,10 +10,10 @@ document.querySelectorAll( '.mhm-league-directory' ).forEach( ( directory ) => {
 		const chosen = new FormData( form );
 		let count = 0;
 		leagues.forEach( ( league ) => {
-			league.hidden = ! [ 'state', 'association', 'juniors' ].every( ( name ) => {
+			league.hidden = ! [ 'state', 'ruleset' ].every( ( name ) => {
 				const wanted = chosen.getAll( name );
-				// A league can belong to more than one association.
-				const has = name === 'association' ? league.dataset.association.split( ' ' ) : [ league.dataset[ name ] ];
+				// A league can play more than one ruleset.
+				const has = name === 'ruleset' ? league.dataset.ruleset.split( ' ' ) : [ league.dataset[ name ] ];
 				return ! wanted.length || has.some( ( value ) => wanted.includes( value ) );
 			} );
 			count += league.hidden ? 0 : 1;
