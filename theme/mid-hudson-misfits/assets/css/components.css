@@ -187,8 +187,8 @@ ul.mhm-leagues { display: grid; grid-template-columns: repeat(auto-fill, minmax(
 .mhm-league h3 { margin: 0.75rem 0 0; font-family: var(--wp--preset--font-family--dm-sans); font-size: 1.125rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
 .mhm-league p { margin: 0.25rem 0 0; }
 .mhm-badges, .mhm-league__social { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 0; padding: 0; list-style: none; font-size: 0.875rem; }
-.mhm-badge { border: 1px solid var(--wp--preset--color--grey); border-radius: 999px; padding: 0.1rem 0.6rem; }
-.mhm-badge--juniors { border-color: var(--wp--preset--color--brand-soft); }
+.mhm-badges .mhm-source-tag { margin: 0; font-size: 0.8125rem; }
+.mhm-league-directory .mhm-league__affiliation { font-size: 0.8125rem; line-height: 1.35; }
 .mhm-league__social { gap: 0.25rem 1rem; }
 .mhm-league__social a { display: inline-block; padding: 0.25rem 0; }
 .mhm-league[hidden], .mhm-league-state[hidden] { display: none; }

@@ -199,6 +199,22 @@ function mhm_league_filter( $name, $legend, array $options ) {
 		. '<fieldset class="mhm-calendar__filters"><legend class="mhm-sr">' . esc_html( $legend ) . '</legend>' . $boxes . '</fieldset></details>';
 }
 
+/** A ruleset or "Independent" badge: the theme's colour tag, with a fixed colour for each. */
+function mhm_league_badge( $kind ) {
+	$badges = array(
+		'wftda'       => array( 'WFTDA', '#ffc4dd' ),
+		'iorda'       => array( 'IORDA', '#aecbfa' ),
+		'usars'       => array( 'USARS', '#c8102e' ),
+		'jrda'        => array( 'Juniors', 'gold' ),
+		'independent' => array( 'Independent', 'mediumpurple' ),
+	);
+	if ( ! isset( $badges[ $kind ] ) ) {
+		return '';
+	}
+	list( $label, $color ) = $badges[ $kind ];
+	return '<span class="mhm-source-tag" style="' . esc_attr( mhm_source_style( $color ) ) . '">' . esc_html( $label ) . '</span>';
+}
+
 /** Every league and junior team, by state, with logo and links, and filters beside them. */
 function mhm_render_league_directory() {
 	$states = array_fill_keys( array( 'New York', 'Connecticut', 'Massachusetts', 'New Jersey', 'Pennsylvania' ), array() );
@@ -234,13 +250,10 @@ function mhm_render_league_directory() {
 				++$rule_counts['wftda'];
 				$rulesets = 'wftda iorda';
 			}
-			$badge = array(
-				'iorda' => '<span class="mhm-badge">IORDA</span>',
-				'usars' => '<span class="mhm-badge">USARS</span>',
-				'jrda'  => '<span class="mhm-badge mhm-badge--juniors">Juniors</span>',
-			)[ $team['rules'] ] ?? '';
+			// The ruleset the team plays, then whether a governing body lists it.
+			$badge = mhm_league_badge( $team['rules'] );
 			if ( in_array( $key, mhm_independent_teams(), true ) ) {
-				$badge .= '<span class="mhm-badge">Independent</span>';
+				$badge .= mhm_league_badge( 'independent' );
 			}
 			$links = '';
 			foreach ( $team['social'] as $site => $url ) {
@@ -250,7 +263,7 @@ function mhm_render_league_directory() {
 				. mhm_league_logo( $team['logo'], $team['name'] )
 				. '<h3><a href="' . esc_url( $team['website'] ) . '">' . esc_html( $team['name'] ) . '</a></h3>'
 				. '<p>' . esc_html( $team['town'] ) . '</p>'
-				. ( isset( $team['parent'] ) ? '<p>Junior team of <a href="' . esc_url( $team['parent'][1] ) . '">' . esc_html( $team['parent'][0] ) . '</a></p>' : '' )
+				. ( isset( $team['parent'] ) ? '<p class="mhm-league__affiliation">Affiliated with ' . esc_html( $team['parent'][0] ) . '</p>' : '' )
 				. ( $badge ? '<p class="mhm-badges">' . $badge . '</p>' : '' )
 				. ( $links ? '<ul class="mhm-league__social">' . $links . '</ul>' : '' )
 				. '</li>';
