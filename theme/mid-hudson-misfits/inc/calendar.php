@@ -171,6 +171,57 @@ function mhm_description_links( $text, array $already = array() ) {
 }
 
 /**
+ * Fold together one event that is on two calendars, such as a practice on both
+ * the team and coaching calendars: same start, and every word of the shorter
+ * name is in the longer one.
+ *
+ * @param array[] $rows Events sorted by start.
+ * @return array[] Each with the longer name, the later end and 'sources', the events it stands for.
+ */
+function mhm_merge_events( array $rows ) {
+	$words  = static function ( $title ) {
+		return preg_split( '/[^a-z0-9]+/', strtolower( $title ), -1, PREG_SPLIT_NO_EMPTY );
+	};
+	$merged = array();
+	foreach ( $rows as $row ) {
+		$mine = $words( $row['title'] );
+		foreach ( $merged as $i => $other ) {
+			if ( $other['start'] !== $row['start'] || $other['all_day'] !== $row['all_day']
+				|| in_array( $row['key'], array_column( $other['sources'], 'key' ), true ) ) {
+				continue;
+			}
+			$theirs = $words( $other['title'] );
+			if ( ! $mine || ! $theirs || ( array_diff( $mine, $theirs ) && array_diff( $theirs, $mine ) ) ) {
+				continue;
+			}
+			if ( count( $mine ) > count( $theirs ) ) {
+				$merged[ $i ]['title'] = $row['title'];
+			}
+			$merged[ $i ]['end']       = max( $other['end'], $row['end'] );
+			$merged[ $i ]['sources'][] = $row;
+			continue 2;
+		}
+		$merged[] = $row + array( 'sources' => array( $row ) );
+	}
+	return $merged;
+}
+
+/** An event description as plain text, keeping line breaks and where links go. */
+function mhm_description_text( $text ) {
+	$text = preg_replace_callback(
+		'#<a\s[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>#is',
+		static function ( $link ) {
+			$name = trim( wp_strip_all_tags( $link[2] ) );
+			return $name === $link[1] || 0 === strpos( $name, 'http' ) ? $link[1] : $name . ' ' . $link[1];
+		},
+		(string) $text
+	);
+	$text = preg_replace( '#<br\s*/?>|</(p|div|li|h[1-6])>#i', "\n", $text );
+	$text = html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES | ENT_HTML5 );
+	return trim( preg_replace( "/\n{3,}/", "\n\n", $text ) );
+}
+
+/**
  * One place to subscribe: what the buttons do, then a button for each calendar.
  *
  * @param string  $id     Element id, so the sidebar can link here.
@@ -322,9 +373,10 @@ function mhm_render_calendar_section( $group, $title, array $calendars, $days ) 
 		$html .= '<p>' . esc_html( sprintf( 'Could not load right now: %s.', implode( ', ', $failed ) ) ) . '</p>';
 	}
 
-	$month = '';
-	$used  = array();
-	foreach ( $rows as $row ) {
+	$month  = '';
+	$used   = array();
+	$opened = false;
+	foreach ( mhm_merge_events( $rows ) as $row ) {
 		$heading = wp_date( 'F Y', $row['start'], $tz );
 		if ( $heading !== $month ) {
 			$html .= ( $month ? '</ul></section>' : '' ) . '<section class="mhm-calendar__month"><h3>' . esc_html( $heading ) . '</h3><ul class="mhm-event-list">';
@@ -352,30 +404,51 @@ function mhm_render_calendar_section( $group, $title, array $calendars, $days ) 
 		$date    = wp_date( 'F j', $row['start'], $tz ) . ( $row['all_day'] ? '' : ' at ' . wp_date( 'g:ia', $row['start'], $tz ) );
 		$context = $row['title'] . ', ' . $date;
 		$buttons = array();
-		$place   = trim( $row['place'] );
-		if ( preg_match( '#^https://\S+$#', $place ) ) {
-			$buttons[] = array( $place, __( 'Join online', 'mid-hudson-misfits' ), ': ' . $context );
-			$place     = '';
-		}
-		if ( 'team' === $row['key'] ) {
-			$links = mhm_description_links( $row['details'], array( trim( $row['place'] ), $row['url'] ) );
-			foreach ( $links as $url ) {
-				$label = __( 'Details', 'mid-hudson-misfits' );
-				if ( count( $links ) > 1 ) {
-					$label .= ': ' . preg_replace( '#^www\.#', '', (string) wp_parse_url( $url, PHP_URL_HOST ) );
+		$place = '';
+		$seen  = array();
+		$tags  = '';
+		$notes = '';
+		foreach ( $row['sources'] as $source ) {
+			$key   = $source['key'];
+			$where = trim( $source['place'] );
+			if ( preg_match( '#^https://\S+$#', $where ) ) {
+				if ( ! isset( $seen[ $where ] ) ) {
+					$buttons[]      = array( $where, __( 'Join online', 'mid-hudson-misfits' ), ': ' . $context, $key );
+					$seen[ $where ] = true;
 				}
-				$buttons[] = array( $url, $label, ' for ' . $context );
+			} elseif ( '' === $place ) {
+				$place = $where;
+			}
+			if ( 'team' === $key ) {
+				$links = mhm_description_links( $source['details'], array( $where, $source['url'] ) );
+				foreach ( $links as $url ) {
+					$label = __( 'Details', 'mid-hudson-misfits' );
+					if ( count( $links ) > 1 ) {
+						$label .= ': ' . preg_replace( '#^www\.#', '', (string) wp_parse_url( $url, PHP_URL_HOST ) );
+					}
+					$buttons[] = array( $url, $label, ' for ' . $context, $key );
+				}
+			}
+			$tags .= '<div data-source="' . esc_attr( $key ) . '">' . mhm_source_tag( $source['calendar'], $source['color'] ) . '</div>';
+			// Coaching notes go on the card, open for the next event that has some.
+			$text = 'coaching' === $key ? mhm_description_text( $source['details'] ) : '';
+			if ( '' !== $text ) {
+				$open   = ! $opened && $row['end'] >= time();
+				$opened = $opened || $open;
+				$notes .= '<details class="mhm-event-row__notes" data-source="' . esc_attr( $key ) . '"' . ( $open ? ' open' : '' ) . '>'
+					. '<summary>' . esc_html__( 'Coaching notes', 'mid-hudson-misfits' ) . '<span class="mhm-sr">: ' . esc_html( $context ) . '</span></summary>'
+					. '<p>' . nl2br( make_clickable( esc_html( $text ) ) ) . '</p></details>';
 			}
 		}
 		$actions = '';
-		foreach ( $buttons as list( $url, $label, $hidden ) ) {
+		foreach ( $buttons as list( $url, $label, $hidden, $from_key ) ) {
 			// Two buttons to one site still need different names.
 			$id = $label . $hidden;
 			$used[ $id ] = ( $used[ $id ] ?? 0 ) + 1;
 			if ( $used[ $id ] > 1 ) {
 				$hidden .= ', link ' . $used[ $id ];
 			}
-			$actions .= '<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $url ) . '">'
+			$actions .= '<div class="wp-block-button" data-source="' . esc_attr( $from_key ) . '"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $url ) . '">'
 				. esc_html( $label ) . '<span class="mhm-sr">' . esc_html( $hidden ) . '</span></a></div>';
 		}
 		if ( $actions ) {
@@ -383,12 +456,12 @@ function mhm_render_calendar_section( $group, $title, array $calendars, $days ) 
 			wp_enqueue_style( 'wp-block-button' );
 			$actions = '<div class="wp-block-buttons">' . $actions . '</div>';
 		}
-		$html .= '<li class="mhm-event-row" data-calendar="' . esc_attr( $row['key'] ) . '" style="' . esc_attr( mhm_source_style( $row['color'] ) ) . '">'
+		$html .= '<li class="mhm-event-row" data-calendar="' . esc_attr( implode( ' ', array_column( $row['sources'], 'key' ) ) ) . '" style="' . esc_attr( mhm_source_style( $row['color'] ) ) . '">'
 			. mhm_event_date( $row['start'], $tz, $row['all_day'] )
 			. '<div class="mhm-event-row__text"><h4 class="mhm-event-row__title">' . $name . '</h4>'
 			. '<p class="mhm-event-row__meta">' . esc_html( $when ) . '</p>'
 			. ( '' !== $place ? '<p class="mhm-event-row__meta">' . esc_html( $place ) . '</p>' : '' )
-			. mhm_source_tag( $row['calendar'], $row['color'] ) . '</div>' . $actions . '</li>';
+			. '<div class="mhm-event-row__sources">' . $tags . '</div>' . $notes . '</div>' . $actions . '</li>';
 	}
 	$html .= $month ? '</ul></section>' : '';
 	$html .= '<p class="mhm-calendar__empty"' . ( $rows ? ' hidden' : '' ) . '>' . esc_html__( 'No upcoming events to show.', 'mid-hudson-misfits' ) . '</p>';

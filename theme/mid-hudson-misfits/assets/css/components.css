@@ -192,6 +192,11 @@ h1.wp-block-post-title { font-size: var(--wp--preset--font-size--h-1); }
 .mhm-calendar__parent button[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
 .mhm-calendar__children { padding-left: 1.5rem; }
 .mhm-calendar__children[hidden] { display: none; }
+.mhm-event-row [data-source][hidden] { display: none; }
+.mhm-event-row__sources { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.mhm-event-row__notes { margin-top: 0.75rem; }
+.mhm-event-row__notes summary { cursor: pointer; font-weight: 700; }
+.mhm-event-row__notes p { margin: 0.5rem 0 0; overflow-wrap: anywhere; }
 .mhm-calendar__jump { margin: 0 0 0.75rem; }
 .mhm-subscribe { margin-top: 4rem; scroll-margin-top: 9rem; border: 3px solid var(--wp--preset--color--brand); border-radius: 6px; background: var(--wp--preset--color--ink-soft); padding: 1.5rem; }
 .mhm-subscribe h2 { margin-top: 0; font-size: var(--wp--preset--font-size--h-3); letter-spacing: 3px; }

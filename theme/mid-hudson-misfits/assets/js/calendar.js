@@ -24,7 +24,11 @@ document.querySelectorAll( '.mhm-calendar' ).forEach( ( calendar ) => {
 	const update = () => {
 		const shown = boxes.filter( ( box ) => box.checked ).map( ( box ) => box.value );
 		events.forEach( ( event ) => {
-			event.hidden = ! shown.includes( event.dataset.calendar );
+			// A card can stand for one event on two calendars.
+			event.hidden = ! event.dataset.calendar.split( ' ' ).some( ( id ) => shown.includes( id ) );
+			event.querySelectorAll( '[data-source]' ).forEach( ( part ) => {
+				part.hidden = ! shown.includes( part.dataset.source );
+			} );
 		} );
 		calendar.querySelectorAll( '.mhm-calendar__month' ).forEach( ( month ) => {
 			month.hidden = ! month.querySelector( '[data-calendar]:not([hidden])' );
